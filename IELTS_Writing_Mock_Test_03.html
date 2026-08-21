@@ -10,7 +10,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#002d72;--red:#c62828;--gold:#f0a500;--bg:#f4f6f8;--white:#fff;--border:#dde2ea;--text:#1a1a1a}
 body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-
 /* LOGIN */
 #loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%)}
 .login-box{background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.35);padding:44px 40px 36px;max-width:460px;width:100%;}
@@ -24,7 +23,6 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 .btn-start:hover{background:#0057b7}
 .login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
 .login-note strong{color:#999}
-
 /* EXAM */
 #examScreen{display:none;flex-direction:column;min-height:100vh;}
 .exam-header{background:var(--blue);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -35,7 +33,6 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 .status-bar{background:#1a3a5c;color:#fff;padding:8px 24px;display:flex;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}
 .submit-btn-hdr{background:var(--red);color:#fff;border:none;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;margin-left:auto}
 .submit-btn-hdr:hover{background:#a00d25}
-
 /* TABS */
 .tabs-nav{background:#e8eef5;border-bottom:1px solid #c5d0dd;display:flex;padding:0 12px;}
 .tab-btn{padding:12px 20px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;color:#556;border-bottom:3px solid transparent;transition:all .2s}
@@ -43,25 +40,21 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 .tab-btn:hover:not(.active){background:rgba(0,51,102,.05)}
 .tab-content{display:none}
 .tab-content.active{display:flex}
-
 /* SPLIT LAYOUT */
 .split-wrap{display:flex;gap:0;width:100%;min-height:calc(100vh - 130px);}
 .task-panel{flex:0 0 45%;max-width:45%;padding:24px 20px;overflow-y:auto;position:sticky;top:110px;max-height:calc(100vh - 115px);border-right:2px solid #dde2ea;background:#fff;}
 .task-panel::-webkit-scrollbar{width:5px}
 .task-panel::-webkit-scrollbar-thumb{background:#c5cdd6;border-radius:3px}
 .essay-panel{flex:1;padding:24px 24px;display:flex;flex-direction:column;}
-
 @media(max-width:800px){
   .split-wrap{flex-direction:column;display:block;}
   .task-panel{position:static;max-height:none;max-width:100%;flex:none;border-right:none;border-bottom:2px solid #dde2ea;}
 }
-
 /* TASK PANEL */
 .task-label{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;letter-spacing:1px;margin-bottom:10px}
 .task-heading{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:10px;line-height:1.4}
 .task-instruction{font-size:14px;color:#333;line-height:1.7;margin-bottom:14px}
 .task-tip{font-size:13px;color:#666;background:#f9fafc;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 4px 4px 0;margin-bottom:14px;line-height:1.6}
-
 /* MULTI PIE CHART GRID (Task 1 — 3 pies) */
 .chart-title{font-size:13px;font-weight:700;text-align:center;color:#1a1a1a;margin-bottom:10px;line-height:1.4}
 .pies-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 4px;margin-bottom:6px;}
@@ -72,14 +65,12 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--te
 .pie-legend-row{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:8px;margin-bottom:14px;padding:10px 8px;background:#f9fafc;border-radius:6px;}
 .pie-legend-row .lg-item{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#1a1a1a;}
 .pie-legend-row .lg-swatch{flex:0 0 auto;width:12px;height:12px;border-radius:3px;border:1px solid #ccc;}
-
 /* ── Block writing-assistance extension overlays ── */
 grammarly-extension,grammarly-desktop-integration,grammarly-mirror,
 grammarly-popups,grammarly-card,grammarly-btn,grammarly-floating{display:none!important;pointer-events:none!important;}
 [data-grammarly-part],[data-gr-id],[class*="gr__"]{display:none!important;visibility:hidden!important;}
 ms-editor,#ms-editor-button,[class*="ms-editor"]{display:none!important;pointer-events:none!important;}
 [class*="languageTool"],[id*="languageTool"],[class*="LTMark"]{display:none!important;}
-
 /* ESSAY AREA */
 .essay-label{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px;letter-spacing:.5px}
 textarea.essay-input{flex:1;width:100%;min-height:360px;padding:16px;border:2px solid #c5d0dd;border-radius:8px;font-size:15px;line-height:1.75;resize:vertical;font-family:'Georgia',serif;color:#222;background:#fff;outline:none;transition:border-color .2s;}
@@ -89,7 +80,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
 .wc-status{font-size:12px;padding:3px 8px;border-radius:10px;background:#e8f0fe;color:#002d72}
 .wc-status.ok{background:#e8f8e8;color:#1b5e20}
 .wc-status.warn{background:#fff3cd;color:#856404}
-
 /* MODAL */
 #modalDraft{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;}
 .draft-modal{background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25);}
@@ -102,7 +92,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
 </style>
 </head>
 <body>
-
 <!-- Draft Modal -->
 <div id="modalDraft">
   <div class="draft-modal">
@@ -115,7 +104,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
     </div>
   </div>
 </div>
-
 <!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
@@ -136,7 +124,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
     </p>
   </div>
 </div>
-
 <!-- EXAM SCREEN -->
 <div id="examScreen">
   <div class="exam-header">
@@ -159,12 +146,10 @@ textarea.essay-input:focus{border-color:var(--blue)}
     <span id="statusMsg" style="font-size:14px;font-weight:600">Writing in progress</span>
     <button class="submit-btn-hdr" onclick="openSubmitModal()">⬛ SUBMIT TEST</button>
   </div>
-
   <div class="tabs-nav">
     <button class="tab-btn active" id="tabT1" onclick="switchTab('t1')">Task 1 · Pie Charts</button>
     <button class="tab-btn" id="tabT2" onclick="switchTab('t2')">Task 2 · Essay</button>
   </div>
-
   <!-- TASK 1 -->
   <div class="tab-content active" id="t1">
     <div class="split-wrap">
@@ -173,9 +158,7 @@ textarea.essay-input:focus{border-color:var(--blue)}
         <div class="task-instruction" style="font-style:italic;font-weight:600;color:#1a1a1a;margin-bottom:10px">The pie charts illustrate the proportions of different course types chosen by students in the years 1984, 1994, and 2004.</div>
         <div class="task-instruction" style="font-style:italic;font-weight:600;color:#1a1a1a;margin-bottom:14px">Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.</div>
         <div class="task-tip">You should spend about <strong>20 minutes</strong> on this task. Write <strong>at least 150 words</strong>.</div>
-
         <div class="chart-title">Distribution of the types of courses chosen by students in the years 1984, 1994, and 2004</div>
-
         <div class="pies-grid">
           <div class="pie-cell">
             <div class="pc-label">Year 1984</div>
@@ -190,7 +173,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
             <canvas id="pie2004"></canvas>
           </div>
         </div>
-
         <div class="pie-legend-row" id="pieLegendRow"></div>
       </div>
       <div class="essay-panel">
@@ -203,7 +185,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
       </div>
     </div>
   </div>
-
   <!-- TASK 2 -->
   <div class="tab-content" id="t2">
     <div class="split-wrap">
@@ -224,7 +205,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
     </div>
   </div>
 </div>
-
 <!-- SUBMIT MODAL -->
 <div id="submitModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25);">
@@ -238,7 +218,6 @@ textarea.essay-input:focus{border-color:var(--blue)}
     </div>
   </div>
 </div>
-
 <!-- RESULT SCREEN -->
 <div id="resultScreen" style="display:none;min-height:100vh;background:var(--bg);padding:24px;">
   <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;">
@@ -253,18 +232,15 @@ textarea.essay-input:focus{border-color:var(--blue)}
     </div>
   </div>
 </div>
-
 <script>
 let studentName='',studentDOB='',examStartTime='',submitTime='';
 let timeLeft=3600,timerInt=null,submitted=false;
 let draftSaveTimer=null;
 const DRAFT_KEY='ielts_writing_mock03';
-
 // ── PIE CHARTS (Task 1 — 3 years) ──
 const PIE_LABELS=['Face-to-face courses','Correspondence courses','Online courses','Mixed-media courses'];
 const PIE_COLORS=['#c9ccd1','#1a1a1a','#ffffff','#6e6e6e'];
 const PIE_BORDER='#333';
-
 const PIE_DATA={
   1984:{labels:['Face-to-face courses','Correspondence courses','Mixed-media courses'],
         values:[67,20,13],
@@ -276,7 +252,6 @@ const PIE_DATA={
         values:[40,15,35,10],
         colors:['#c9ccd1','#1a1a1a','#6e6e6e','#ffffff']}
 };
-
 function drawPie(canvasId,year){
   const cfg=PIE_DATA[year];
   const ctx=document.getElementById(canvasId).getContext('2d');
@@ -323,12 +298,10 @@ function drawPie(canvasId,year){
     }
   });
 }
-
 window.addEventListener('load',()=>{
   drawPie('pie1984',1984);
   drawPie('pie1994',1994);
   drawPie('pie2004',2004);
-
   // Shared legend row
   const box=document.getElementById('pieLegendRow');
   if(box){
@@ -336,11 +309,9 @@ window.addEventListener('load',()=>{
       `<div class="lg-item"><span class="lg-swatch" style="background:${PIE_COLORS[i]}"></span><span class="lg-label">${l}</span></div>`
     ).join('');
   }
-
   checkDraft();
   setInterval(saveDraft,30000);
 });
-
 // ── WORD COUNT ──
 function countWords(txt){return txt.trim().length===0?0:txt.trim().split(/\s+/).length;}
 function updateWC(task){
@@ -354,7 +325,6 @@ function updateWC(task){
   if(wc>=min){statEl.textContent='✓ Word count OK';statEl.className='wc-status ok';}
   else{statEl.textContent=min-wc+' more words needed';statEl.className='wc-status warn';}
 }
-
 // ── DRAFT ──
 function saveDraft(){
   if(submitted||!studentName) return;
@@ -394,11 +364,9 @@ function restoreDraft(){
   }catch(e){document.getElementById('modalDraft').style.display='none';}
 }
 function discardDraft(){clearDraft();document.getElementById('modalDraft').style.display='none';}
-
 window.addEventListener('beforeunload',e=>{
   if(studentName&&!submitted){saveDraft();e.preventDefault();return e.returnValue='';}
 });
-
 // ── EXAM ──
 function startExam(){
   const name=document.getElementById('studentName').value.trim();
@@ -421,7 +389,6 @@ function tickTimer(){
   if(timeLeft<=300) el.classList.add('urgent');
   if(timeLeft<=0){clearInterval(timerInt);submitTest();}
 }
-
 // ── TABS ──
 function switchTab(id){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -430,7 +397,6 @@ function switchTab(id){
   document.getElementById('tab'+capId).classList.add('active');
   document.getElementById(id).classList.add('active');
 }
-
 // ── SUBMIT ──
 function openSubmitModal(){
   const wc1=countWords(document.getElementById('essayT1').value);
@@ -451,7 +417,6 @@ function submitTest(){
   document.getElementById('resultInfo').textContent=studentName+' · '+examStartTime;
   setTimeout(()=>sendToTeacher(),2000);
 }
-
 // ── PDF ──
 function pdfSafe(s){
   if(!s) return '';
@@ -465,7 +430,6 @@ function pdfSafe(s){
     .replace(/[ỳýỷỹỵ]/g,'y').replace(/[ỲÝỶỸỴ]/g,'Y');
 }
 function formatDOB(d){return d?new Date(d).toLocaleDateString('en-GB'):'';}
-
 function buildPDF(){
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
@@ -474,7 +438,6 @@ function buildPDF(){
   const t1Text=document.getElementById('essayT1').value;
   const t2Text=document.getElementById('essayT2').value;
   const wc1=countWords(t1Text),wc2=countWords(t2Text);
-
   // Header
   doc.setFillColor(0,45,114);doc.rect(0,0,W,36,'F');
   doc.setFillColor(200,164,0);doc.rect(0,36,W,1.5,'F');
@@ -483,7 +446,6 @@ function buildPDF(){
   doc.setFontSize(10);doc.setFont('helvetica','normal');
   doc.text('Student Submission  ·  Huong Stella Paradigm',W/2,22,{align:'center'});
   doc.setFontSize(9);doc.text('Date: '+examStartTime+'    |    Submitted: '+submitTime,W/2,30,{align:'center'});
-
   let y=45;
   // Candidate box
   doc.setFillColor(240,244,252);doc.setDrawColor(0,45,114);doc.setLineWidth(0.6);
@@ -501,7 +463,6 @@ function buildPDF(){
     doc.setFont('helvetica','normal');doc.text(r[1],rx+lw,ry);
   });
   y+=35;
-
   // Word count summary
   doc.setFillColor(0,45,114);doc.roundedRect(M,y,CW,22,4,4,'F');
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(13);
@@ -509,7 +470,6 @@ function buildPDF(){
   doc.setFontSize(10);doc.setFont('helvetica','normal');
   doc.text('Note: Writing is assessed by teacher, not auto-scored',W/2,y+17,{align:'center'});
   y+=29;
-
   // Task 1 essay
   doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(0,45,114);
   doc.text('TASK 1 RESPONSE  ('+wc1+' words)',M,y);y+=7;
@@ -521,7 +481,6 @@ function buildPDF(){
     doc.text(ln,M,y);y+=5.5;
   }
   y+=6;
-
   // Task 2 essay
   if(y>240){doc.addPage();y=18;}
   doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(0,45,114);
@@ -533,7 +492,6 @@ function buildPDF(){
     if(y>275){doc.addPage();y=18;}
     doc.text(ln,M,y);y+=5.5;
   }
-
   // Footers
   const totalPgs=doc.internal.getNumberOfPages();
   for(let p=1;p<=totalPgs;p++){
@@ -544,9 +502,7 @@ function buildPDF(){
   }
   return doc;
 }
-
-const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxdPPd7LyO1Wr2I1GgkkHB09f0YIRD2gOCMCGmkOocpYlQov_6mPqdut9f-uxxvO448/exec';
-
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
 function sendToTeacher(){
   const doc=buildPDF();
   const pdfBase64=doc.output('datauristring').split(',')[1];
@@ -556,9 +512,11 @@ function sendToTeacher(){
   fetch(APPS_SCRIPT_URL,{
     method:'POST',
     body:JSON.stringify({
+      testType:'writing',
       name:studentName,dob:formatDOB(studentDOB),date:examStartTime,
       testName:'IELTS Writing Mock Test 3',
-      task1:t1,task2:t2,wc1:countWords(t1),wc2:countWords(t2),
+      task1:t1,task2:t2,t1text:t1,t2text:t2,t1words:countWords(t1),t2words:countWords(t2),
+      wc1:countWords(t1),wc2:countWords(t2),
       pdf:pdfBase64
     })
   })
@@ -569,7 +527,6 @@ function sendToTeacher(){
   })
   .catch(err=>{document.getElementById('emailStatus').textContent='❌ Connection error: '+err;document.getElementById('emailStatus').style.color='#c0392b';});
 }
-
 // ── BLOCK WRITING-ASSISTANCE EXTENSIONS ──────────────────────
 (function blockAssistants(){
   var BANNED=['grammarly-extension','grammarly-desktop-integration','grammarly-mirror',
@@ -602,7 +559,6 @@ function sendToTeacher(){
   });
   document.addEventListener('DOMContentLoaded',sweep);
 })();
-
 // ── TEST REGISTRATION (Ctrl+Shift+R) ──────────────────────────
 const TEST_META = {testName:"IELTS Writing Mock Test 03",skill:"Writing",mockNum:"03",file:"IELTS_Writing_Mock_Test_03.html",source:"Cam21 T4",draftKey:"ielts_writing_mock03",audio:"-"};
 document.addEventListener('keydown', function(e){
@@ -622,7 +578,6 @@ document.addEventListener('keydown', function(e){
     .catch(function(err){alert('❌ '+err);});
   }
 });
-
 </script>
 </body>
 </html>
