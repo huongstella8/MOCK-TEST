@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Mock Test 8 – Huong Stella Paradigm</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;overflow:hidden}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-card{background:#fff;border-radius:16px;padding:44px 40px 36px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.login-title{font-size:21px;font-weight:800;color:#002d72;text-align:center;margin-bottom:4px}
+.login-sub{font-size:13px;color:#888;text-align:center;margin-bottom:16px}
+.login-card label{display:block;font-size:11px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.login-card input{width:100%;padding:13px 15px;border:2px solid #dde2ea;border-radius:9px;font-size:15px;margin-bottom:18px;transition:border-color .2s,box-shadow .2s;font-family:inherit;color:#222;outline:none}
+.login-card input:focus{border-color:#0057b7;box-shadow:0 0 0 3px rgba(0,87,183,.12)}
+.btn-start{width:100%;padding:15px;background:#002d72;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:background .2s,transform .1s;margin-top:6px}
+.btn-start:hover{background:#0057b7}
+.btn-start:active{transform:scale(.98)}
+.login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
+.err{color:#dc3545;font-size:12px;margin-top:-12px;margin-bottom:10px;display:none}
+#examScreen{display:none;flex-direction:column;height:100vh}
+.top-bar{background:#001840;color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.top-bar .left-info .logo{font-size:17px;font-weight:900;letter-spacing:1px}
+.top-bar .left-info .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.timer-wrap{display:flex;align-items:center;gap:10px}
+.timer-label{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+#timerDisplay{font-size:26px;font-weight:900;font-family:monospace;letter-spacing:3px;color:#fff;transition:color .3s}
+#timerDisplay.warn{color:#ffd700}
+#timerDisplay.danger{color:#ff4444;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.btn-submit{background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.btn-submit:hover{background:rgba(255,255,255,.28);color:#fff}
+.tabs-bar{background:#00264d;display:flex;align-items:flex-end;padding:0 22px;flex-shrink:0;height:46px;gap:4px}
+.tab-btn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65);border:none;padding:7px 18px;border-radius:6px 6px 0 0;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;height:38px;display:inline-flex;align-items:center;gap:7px}
+.tab-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.tab-btn.active{background:#fff;color:#001840}
+.tab-badge{background:rgba(255,255,255,.2);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.tab-btn.active .tab-badge{background:#001840;color:#fff}
+.tab-btn.complete .tab-badge{background:#28a745;color:#fff}
+.student-bar{margin-left:auto;align-self:center;color:rgba(255,255,255,.55);font-size:11px}
+.passage-wrap{display:flex;flex:1;overflow:hidden;height:calc(100vh - 104px)}
+.left-panel{flex:0 0 58%;max-width:58%;border-right:3px solid #d4dde8;overflow-y:auto;padding:28px 32px;background:#fff;font-size:14.5px;line-height:1.85;color:#1a1a1a}
+.right-panel{flex:0 0 42%;max-width:42%;overflow-y:auto;padding:24px 20px;background:#f5f7fa}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f0f4f8}
+::-webkit-scrollbar-thumb{background:#b0c4de;border-radius:3px}
+.p-label{font-size:11px;font-weight:800;color:#0055a4;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.p-instruction{font-size:12.5px;font-style:italic;color:#555;background:#f0f5ff;border-left:3px solid #0055a4;padding:9px 13px;border-radius:0 5px 5px 0;margin-bottom:20px;line-height:1.5}
+.p-title{font-size:22px;font-weight:900;color:#001840;text-align:center;margin-bottom:6px}
+.p-subtitle{font-size:13px;font-style:italic;color:#666;text-align:center;margin-bottom:20px}
+.p-text p{margin-bottom:14px}
+.p-text strong{font-weight:normal}
+.p-text .para-id{font-weight:900;color:#0055a4;margin-right:8px;font-size:14px}
+.p-section{font-size:14px;font-weight:800;color:#001840;margin:18px 0 8px}
+.q-block{margin-bottom:28px}
+.q-head{background:#001840;color:#fff;padding:10px 15px;border-radius:7px;margin-bottom:14px}
+.q-head h3{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.q-head .q-inst{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:4px;font-style:italic;line-height:1.4}
+.q-note{font-size:13px;font-style:italic;color:#555;background:#fff;border-left:3px solid #0055a4;padding:8px 12px;border-radius:0 5px 5px 0;margin-bottom:14px;line-height:1.5}
+.q-note strong{color:#001840}
+hr.divider{border:none;border-top:2px dashed #d4dde8;margin:22px 0}
+.tfng-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:2px solid transparent;transition:border-color .2s}
+.tfng-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:1px}
+.tfng-txt{flex:1;font-size:14px;line-height:1.5}
+.tfng-opts{display:flex;gap:5px;flex-shrink:0}
+.tfng-btn{padding:5px 8px;border:2px solid #dde3ed;border-radius:5px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;transition:all .15s;white-space:nowrap}
+.tfng-btn:hover{border-color:#0055a4;color:#0055a4}
+.tfng-btn.sel{background:#001840;color:#fff;border-color:#001840}
+.yng-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:2px solid transparent}
+.yng-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:1px}
+.yng-txt{flex:1;font-size:14px;line-height:1.5}
+.yng-opts{display:flex;gap:5px;flex-shrink:0}
+.yng-btn{padding:5px 8px;border:2px solid #dde3ed;border-radius:5px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;transition:all .15s;white-space:nowrap}
+.yng-btn:hover{border-color:#0055a4;color:#0055a4}
+.yng-btn.sel{background:#001840;color:#fff;border-color:#001840}
+.match-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.match-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:2px}
+.match-txt{flex:1;font-size:14px;line-height:1.5}
+.match-sel{border:2px solid #dde3ed;border-radius:5px;padding:5px 8px;font-size:14px;font-weight:700;color:#001840;cursor:pointer;outline:none;transition:border-color .2s;min-width:56px}
+.match-sel:focus{border-color:#0055a4}
+.q-n{font-weight:800;color:#0055a4;margin-right:4px}
+.ans-input{border:none;border-bottom:2px solid #0055a4;background:transparent;font-size:14px;width:115px;padding:2px 4px;color:#001840;outline:none;font-family:inherit;transition:border-color .2s}
+.ans-input:focus{border-bottom-color:#e8380d}
+.summary-box{font-size:14px;line-height:2.2;background:#fff;padding:14px 16px;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px}
+.summary-box p{margin-bottom:10px;line-height:2.2}
+.summary-box .sum-title{font-weight:800;color:#001840;margin-bottom:8px;font-size:13.5px}
+.dev-table{width:100%;border-collapse:collapse;background:#fff;border-radius:7px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px;font-size:13px}
+.dev-table caption{font-weight:800;color:#001840;font-size:13.5px;padding:10px;text-align:left;background:#f0f5ff}
+.dev-table th{background:#001840;color:#fff;padding:8px 10px;text-align:left;font-size:12px;font-weight:700}
+.dev-table td{padding:9px 10px;border-bottom:1px solid #eef2f7;vertical-align:top;line-height:1.6}
+.dev-table tr:last-child td{border-bottom:none}
+.dev-table .ans-input{width:95px}
+.word-bank{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:14px}
+.wb-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.wb-grid{display:flex;flex-wrap:wrap;gap:5px}
+.wb-item{background:#f0f5ff;border:1px solid #b3c8e8;border-radius:4px;padding:3px 9px;font-size:13px;font-weight:700;color:#001840}
+.headings-box{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:14px}
+.headings-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.head-item{display:flex;gap:8px;padding:5px 0;font-size:13px;line-height:1.5;border-bottom:1px solid #f0f4f8}
+.head-item:last-child{border-bottom:none}
+.head-num{font-weight:800;color:#0055a4;flex-shrink:0;min-width:24px}
+.endings-box{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:14px}
+.endings-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.end-item{display:flex;gap:8px;padding:5px 0;font-size:13px;line-height:1.5;border-bottom:1px solid #f0f4f8}
+.end-item:last-child{border-bottom:none}
+.end-letter{font-weight:800;color:#0055a4;flex-shrink:0;min-width:18px}
+.mc-q{padding:10px 13px;background:#fff;border-radius:7px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.mc-q-text{font-size:14px;font-weight:700;color:#222;line-height:1.5;margin-bottom:10px}
+.mc-q-num{color:#0055a4;margin-right:6px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;transition:all .15s;line-height:1.4}
+.mc-opt:hover{border-color:#0055a4}
+.mc-opt.sel{border-color:#001840;background:#f0f4ff}
+.mc-opt input[type=radio]{margin-top:2px;cursor:pointer;flex-shrink:0}
+.mc-opt label{cursor:pointer}
+.mc-letter{font-weight:800;color:#0055a4;margin-right:5px}
+.passage-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0 6px;margin-top:10px;border-top:2px dashed #d4dde8}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid #001840;background:#fff;color:#001840;transition:all .2s}
+.nav-btn:hover{background:#001840;color:#fff}
+.nav-btn.next{background:#001840;color:#fff;border-color:#001840}
+.nav-btn.next:hover{background:#0055a4;border-color:#0055a4}
+.nav-spacer{flex:1}
+mark.hl-yellow{background:#fff176;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-green{background:#b9f6ca;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-pink{background:#fce4ec;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-blue{background:#bbdefb;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark[class^="hl-"]:hover{filter:brightness(.88)}
+.hl-toolbar{position:fixed;background:#1a1a2e;border-radius:9px;padding:7px 10px;display:none;flex-direction:row;gap:7px;align-items:center;z-index:9000;box-shadow:0 6px 24px rgba(0,0,0,.45);user-select:none}
+.hl-toolbar::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#1a1a2e;border-bottom:none}
+.hl-color{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}
+.hl-color:hover{transform:scale(1.25);border-color:#fff}
+.hl-sep{width:1px;height:18px;background:rgba(255,255,255,.2);flex-shrink:0}
+.hl-label{font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap;letter-spacing:.3px}
+.hl-erase-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.hl-erase-btn:hover{background:rgba(255,80,80,.4);border-color:rgba(255,100,100,.6)}
+.hl-hint{background:#fffde7;border:1.5px solid #f9c333;border-radius:7px;padding:8px 12px;font-size:12px;color:#555;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.hl-hint-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.hl-swatches{display:flex;gap:4px;margin-top:5px}
+.hl-swatch{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#001840;color:#fff;padding:12px 26px;border-radius:8px;font-size:13px;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;animation:fadeup .3s ease}
+@keyframes fadeup{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#confirmModal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center}
+.modal-card{background:#fff;border-radius:12px;padding:32px;width:360px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-card h2{font-size:20px;color:#001840;margin-bottom:10px}
+.modal-card p{font-size:13px;color:#666;margin-bottom:22px;line-height:1.5}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-btns button{padding:10px 24px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;border:none;transition:background .2s}
+.btn-cancel{background:#e8edf4;color:#444}
+.btn-cancel:hover{background:#d4dde8}
+.btn-confirm{background:#001840;color:#fff}
+.btn-confirm:hover{background:#0055a4}
+#timeupModal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.7);z-index:9998;align-items:center;justify-content:center}
+.timeup-card{background:#fff;border-radius:12px;padding:40px;width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.timeup-card .big{font-size:48px;margin-bottom:10px}
+.timeup-card h2{font-size:22px;color:#001840;margin-bottom:10px;font-weight:900}
+.timeup-card p{font-size:14px;color:#666;margin-bottom:24px}
+.btn-score-now{background:#e8380d;color:#fff;border:none;padding:13px 32px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;width:100%}
+.btn-score-now:hover{background:#c42d0a}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- DRAFT RESTORE MODAL -->
+<div id="modalDraft" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25)">
+    <div style="font-size:50px;margin-bottom:12px">💾</div>
+    <h3 style="margin:0 0 10px;font-size:20px;color:#001840">Unsaved answers found!</h3>
+    <p style="color:#444;font-size:14.5px;line-height:1.6;margin:0 0 22px">Found an unfinished attempt by <strong id="draftName"></strong> saved at <strong id="draftTime"></strong>.<br>Would you like to continue from where you left off?</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button onclick="discardReadingDraft()" style="padding:10px 22px;border:2px solid #bbb;border-radius:8px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-weight:600">Start Fresh</button>
+      <button onclick="restoreReadingDraft()" style="padding:10px 22px;border:none;border-radius:8px;background:#001840;color:#fff;font-size:14px;cursor:pointer;font-weight:700">Restore Answers</button>
+    </div>
+  </div>
+</div>
+
+<!-- HIGHLIGHT TOOLBAR -->
+<div class="hl-toolbar" id="hlToolbar">
+  <span class="hl-label">Highlight:</span>
+  <div class="hl-color" style="background:#fff176" onclick="applyHL('yellow')"></div>
+  <div class="hl-color" style="background:#b9f6ca" onclick="applyHL('green')"></div>
+  <div class="hl-color" style="background:#fce4ec" onclick="applyHL('pink')"></div>
+  <div class="hl-color" style="background:#bbdefb" onclick="applyHL('blue')"></div>
+  <div class="hl-sep"></div>
+  <button class="hl-erase-btn" onclick="eraseHL()">✕ Clear</button>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="confirmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center">
+  <div class="modal-card">
+    <h2>Submit Test?</h2>
+    <p>You still have <strong id="timeLeft"></strong> remaining. Are you sure you want to submit now?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeConfirm()">Continue Test</button>
+      <button class="btn-confirm" onclick="submitTest()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIME UP MODAL -->
+<div id="timeupModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,32,.7);z-index:9998;align-items:center;justify-content:center">
+  <div class="timeup-card">
+    <div class="big">⏰</div>
+    <h2>Time's Up!</h2>
+    <p>Your 60 minutes have ended. Your test will now be automatically submitted.</p>
+    <button class="btn-score-now" onclick="submitTest()">View My Results</button>
+  </div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-title">IELTS READING MOCK TEST</div>
+    <div class="login-sub">Huong Stella Paradigm</div>
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
+    <div class="err" id="nameErr">Please enter your full name.</div>
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob">
+    <div class="err" id="dobErr">Please enter your date of birth.</div>
+    <button class="btn-start" onclick="startExam()">Begin Test ›</button>
+    <p class="login-note">Results are sent to your teacher automatically</p>
+  </div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div id="examScreen" style="display:none;flex-direction:column;height:100vh">
+  <div class="top-bar">
+    <div class="left-info">
+      <div class="logo">IELTS READING MOCK TEST</div>
+      <div class="sub">Test 8</div>
+    </div>
+    <div class="timer-wrap">
+      <div>
+        <div class="timer-label">TIME REMAINING</div>
+        <div id="timerDisplay">60:00</div>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="confirmSubmit()">SUBMIT TEST ✓</button>
+  </div>
+
+  <div class="tabs-bar">
+    <button class="tab-btn active" id="tab1btn" onclick="switchTab(1)">Passage 1 · The Origin of Paper</button>
+    <button class="tab-btn" id="tab2btn" onclick="switchTab(2)">Passage 2 · Asteroid</button>
+    <button class="tab-btn" id="tab3btn" onclick="switchTab(3)">Passage 3 · Game Theory</button>
+    <div class="student-bar" id="studentBar"></div>
+  </div>
+
+  <!-- ══ PASSAGE 1 ══ -->
+  <div class="passage-wrap" id="pw1">
+    <div class="left-panel">
+      <div class="hl-hint">
+        <div class="hl-hint-icon">🖊</div>
+        <div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose colour from toolbar. Click highlight to remove.
+          <div class="hl-swatches"><div class="hl-swatch" style="background:#fff176"></div><div class="hl-swatch" style="background:#b9f6ca"></div><div class="hl-swatch" style="background:#fce4ec"></div><div class="hl-swatch" style="background:#bbdefb"></div></div>
+        </div>
+      </div>
+      <div class="p-label">Reading Passage 1</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 1–13</strong>, which are based on Reading Passage 1 below.</div>
+      <div class="p-title">The Origin of Paper</div>
+      <div class="p-text">
+        <p>The word paper derives from the Greek term for the ancient Egyptian writing material called papyrus. In about 2400 BC, the Egyptians discovered how to make a writing surface out of papyrus, a type of reed that grows along waterways in southern Europe and North Africa. The Egyptians cut the plant into strips which they softened in water. Papyrus was cross-woven into a mat and then pounded into a hard, thin sheet.</p>
+        <p>As the papyrus plant requires subtropical conditions to grow, papyrus was not much used in Europe at that time; instead, the main material used for writing was parchment. This was made from animal skin and was extremely expensive. In fact, it has been estimated that a single book written on parchment required the skins of 300 sheep. The skins had to be specially prepared by drying them and they were then stretched on a special frame. It is not known when parchment was first introduced, but it was the main writing material in Europe for hundreds of years.</p>
+        <p>Paper—made from pulp, rags and fibres of plants—seems to have been invented in China and is considered to be one of the Four Great Inventions of Ancient China. In 105 AD, under the Han-Dynasty emperor Ho-Ti, a government official in China named Ts'ai Lun was the first to start a papermaking industry. Ts'ai Lun seems to have made his paper by mixing finely chopped mulberry bark and hemp rags with water, mashing the mixture flat with a stone mortar, and then pressing out the water and letting it dry in the sun. He may have based his idea on bark cloth, which was very common in China and also made from mulberry.</p>
+        <p>Previously, during the Shang (1600-1050 BC) and Zhou (1050-256 BC) dynasties of Ancient China, documents were ordinarily written on bone or bamboo (on tablets or bamboo strips bound and rolled together into scrolls), making them very heavy and awkward to transport. The light material of silk was sometimes used, but was normally too expensive to consider. When paper was first invented, it was used for purposes of wrapping or padding protection for delicate bronze mirrors. Although paper for writing became popular by the 3rd century AD, it continued to be used for wrapping and other purposes.</p>
+        <p>During the Tang Dynasty (618-907 AD) paper was folded and sewn into square bags to preserve the flavour of tea. During the same period, according to a written account, tea was served from baskets with multi-coloured paper cups and paper napkins of different sizes and shapes. During the Chinese Song Dynasty (960-1279 AD) not only did the government produce the world's first known printed paper money, or banknote, but paper money bestowed as gifts was wrapped in special paper envelopes.</p>
+        <p>Paper spread widely outside China; other Asian cultures, even after seeing paper, could not make it themselves. Instruction in the manufacturing process was required, and the Chinese were reluctant to share their secrets. It made its true push westward in 751 AD when the Tang Dynasty was at war with the Islamic world. During a battle on the banks of the Talas River, a Chinese caravan was captured which happened to include several papermakers. They were taken away to Samarkand, which was a good place to make paper because it had an abundant supply of hemp and flax. Samarkanders changed the technology of manufacturing paper. They began to prepare it in stone mills and Samarkand became an important papermaking centre.</p>
+        <p>The rudimentary and laborious process of papermaking was refined, and bulk manufacturing of paper began in Iran, where they invented a method to make a thicker sheet of paper, which helped transform papermaking from an art into an important business.</p>
+        <p>Gradually papermakers made their way further west through the Arab world—to Baghdad, Damascus and Cairo. Finally, when the Moors from North Africa invaded Spain and Portugal, they brought the technology with them and so it was that papermaking entered Europe in the 12th century.</p>
+        <p>In Europe, the preferred medium for the artists and literati of the time was still the smooth and lustrous parchment. The notion of paper being used as a practical everyday item did not occur until the 15th century, when Johannes Gutenberg perfected movable-type printing, which included the use of metal moulds and alloys, a special press, and oil-based inks, allowing the mass production of printed books. The birth of the modern paper and printing industry is commonly marked from this date.</p>
+        <p>Printing technology rapidly developed and created an ever-increasing demand for paper. The early European papers were made from recycled cotton and linen—and a huge trade quickly developed around the trading of old rags. It is said that the disease known as the Black Death entered England from Europe on these old rags. Yet soon this source became insufficient and some curious attempts were made to find new materials. Experiments with fibres such as straw, cabbage, wasp nests and finally wood resulted in inexpensive—and replaceable—materials for papermaking. Today, the long, soft fibres of softwoods such as spruce have become the most suitable source of pulp for the mass production of paper.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <!-- Q1–7 TRUE/FALSE/NOT GIVEN -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 1–7</h3>
+          <div class="q-inst">Do the following statements agree with the information given in Reading Passage 1?</div>
+        </div>
+        <div class="q-note">
+          <strong>TRUE</strong> – if the statement agrees with the information<br>
+          <strong>FALSE</strong> – if the statement contradicts the information<br>
+          <strong>NOT GIVEN</strong> – if there is no information on this
+        </div>
+        <div class="tfng-item" id="row1"><div class="tfng-qn">1</div><div class="tfng-txt">In Ancient China, writing was occasionally done on silk.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(1,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(1,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(1,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row2"><div class="tfng-qn">2</div><div class="tfng-txt">Coloured paper was invented during the Tang Dynasty.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(2,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(2,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(2,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row3"><div class="tfng-qn">3</div><div class="tfng-txt">Papermakers from Samarkand were captured by the Chinese.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(3,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(3,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(3,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row4"><div class="tfng-qn">4</div><div class="tfng-txt">Papermaking as a large-scale industry originated in Iran.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(4,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(4,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(4,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row5"><div class="tfng-qn">5</div><div class="tfng-txt">Papermaking skills were brought to Europe via North Africa.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(5,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(5,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(5,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row6"><div class="tfng-qn">6</div><div class="tfng-txt">When Gutenberg invented movable type, paper materials were very expensive.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(6,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(6,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(6,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row7"><div class="tfng-qn">7</div><div class="tfng-txt">The end of the trade in rags was brought about by the difficulty of transporting them.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(7,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(7,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(7,'NOT GIVEN',this)">NG</button></div></div>
+      </div>
+      <hr class="divider">
+      <!-- Q8–13 Table Completion -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 8–13</h3>
+          <div class="q-inst">Complete the table below. Choose ONE WORD ONLY from the passage for each answer.</div>
+        </div>
+        <div class="q-note">Write <strong>one word only</strong> from the passage in each gap.</div>
+        <table class="dev-table">
+          <caption>The Development of Paper</caption>
+          <thead><tr><th>Place</th><th>Date</th><th>Material &amp; Process</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Egypt</td><td>about 2400 BC</td>
+              <td>a plant called papyrus; <span class="q-n">8</span><input type="text" class="ans-input" id="q8" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> of the plant were softened in water, woven and pounded</td>
+            </tr>
+            <tr>
+              <td>Europe</td><td>unknown</td>
+              <td>parchment made from the skin of animals such as <span class="q-n">9</span><input type="text" class="ans-input" id="q9" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">; the skin was dried and <span class="q-n">10</span><input type="text" class="ans-input" id="q10" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></td>
+            </tr>
+            <tr>
+              <td>China</td><td>105 AD</td>
+              <td><span class="q-n">11</span><input type="text" class="ans-input" id="q11" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> of a mulberry tree and hemp rags</td>
+            </tr>
+            <tr>
+              <td><span class="q-n">12</span><input type="text" class="ans-input" id="q12" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></td><td>751 AD</td>
+              <td>flax and hemp; mills made of <span class="q-n">13</span><input type="text" class="ans-input" id="q13" placeholder="......" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> were used</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="passage-nav">
+          <span class="nav-spacer"></span>
+          <button class="nav-btn next" onclick="switchTab(2)">Passage 2 · Asteroid &nbsp;→</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- end pw1 -->
+
+  <!-- ══ PASSAGE 2 ══ -->
+  <div class="passage-wrap" id="pw2" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">
+        <div class="hl-hint-icon">🖊</div>
+        <div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose colour from toolbar. Click highlight to remove.
+          <div class="hl-swatches"><div class="hl-swatch" style="background:#fff176"></div><div class="hl-swatch" style="background:#b9f6ca"></div><div class="hl-swatch" style="background:#fce4ec"></div><div class="hl-swatch" style="background:#bbdefb"></div></div>
+        </div>
+      </div>
+      <div class="p-label">Reading Passage 2</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 14–26</strong>, which are based on Reading Passage 2 below.</div>
+      <div class="p-title">The plan to bring an asteroid to Earth</div>
+      <div class="p-subtitle">Moving in orbit around our Sun are millions of rocks known as asteroids. Now scientists have plans to capture one.</div>
+      <div class="p-text">
+        <p><span class="para-id">A</span>Send a robot into space, catch an asteroid and bring it back to Earth's orbit. This, say scientists and engineers at the California Institute of Technology (Caltech), could be feasible. A four-day workshop was dedicated to investigating the feasibility of capturing a near-Earth asteroid, bringing it closer to our planet and using it as a base for future manned space-flight missions.</p>
+        <p>This is not something the scientists are imagining could be done someday in the future. It is possible with the technology we have today and could be accomplished within a decade. A robotic probe could anchor to an asteroid with simple magnets or grab it with specialised claws. Alternatively, a large spacecraft could use its gravitational field to shift the orbit of a larger asteroid, sending it towards Earth.</p>
+        <p>'Once you get over the initial reaction — You want to do what?! — it actually starts to seem like a reasonable idea,' says engineer John Brophy, who helped organise the workshop. In fact, many of these ideas have been on the drawing board for years as part of NASA's planetary defence programme against large space-based objects that might threaten Earth. And there's no shortage of potential targets: NASA estimates there are 19,500 asteroids at least 100 metres wide within 45 million kilometres of Earth.</p>
+        <p><span class="para-id">B</span>Though rearranging the heavens may seem an excessive undertaking, this US mission has its merits. The US already has plans to send astronauts to a near-Earth asteroid, a mission that would mean confining them in a tiny capsule for three to six months and would involve all the risks of a deep-space voyage. Instead, robots could bring an asteroid close enough for them to get there in just a month.</p>
+        <p>An asteroid would provide a stationary base from which to launch missions further into space. There are several advantages to this. For one, launching missions carrying materials from Earth requires a lot of power, fuel and, consequently, money, because of our planet's strong force of gravity. Since this would be far weaker on an asteroid, materials mined there could be more easily taken off the asteroid and shuttled around the solar system.</p>
+        <p>Many asteroids have a lot to offer. Some are rich in metals, which can be mined and used to build space-based habitats, or brought back to Earth. Others are up to one-quarter water, which could be used for life-support or broken down into hydrogen and oxygen to make fuel. Astronomers would have the chance to get a close-up look at one of the solar system's earliest relics, generating important scientific data. 'Executing the asteroid-retrieval plan would help demonstrate and greatly expand mankind's space-based engineering capabilities,' says engineer Louis Friedman, another co-organiser of the Caltech workshop. 'For instance, the mission would teach engineers how to capture an unco-operative target, which could be useful practice for planetary-defence missions in the event of a threat from a meteoroid or comet approaching our planet,' he adds.</p>
+        <p><span class="para-id">C</span>Former astronaut Rusty Schweickart, co-founder of the B612 Foundation, an organisation dedicated to protecting Earth from asteroid strikes, points out that although it would be technically feasible, shifting such a hefty and substantial target would not be easy: 'You're moving the largest mother-lode imaginable,' he says.</p>
+        <p>Engineers would need to be absolutely certain they could control such a potentially dangerous object. 'It's the opposite of planetary defence; if you do something wrong you have a Tunguska event,' says engineer Marco Tantardini from the Planetary Society, referring to the powerful 1908 explosion above a remote Russian region thought to have been caused by a meteoroid or comet.</p>
+        <p><span class="para-id">D</span>Still, these obstacles only add to the appeal of the project for engineers, who love to go over every potential difficulty in order to solve it. And if the challenges posed by a large asteroid seem too daunting, researchers could always start with a smaller asteroid, perhaps two to ten metres across. Last year, Brophy helped conduct a study to look at the feasibility of bringing a two-metre, 1,000-kilogram asteroid — of which there might conceivably be millions — to the International Space Station. The study suggested the asteroid could be captured robotically in something as simple as a large bag. Of course, such a small object might not have the same emotional impact as a larger target. 'NASA isn't going to want to go to something that is smaller than our spaceships,' says engineer Dan Mazanek from NASA's Langley Research Center.</p>
+        <p><span class="para-id">E</span>No matter the size of the asteroid, these plans would require hefty investments. Even capturing a small asteroid would consume at least a billion dollars. Convincing taxpayers to foot such a bill could be difficult. However, private industry might be interested in getting involved. One possibility would be to push the asteroid into near-Earth orbit and then invite anyone who wants to develop the capabilities to reach and mine the object.</p>
+        <p>However, although the undertaking might be scientifically exciting and provide great insight into the solar system's formation, this is not enough on its own to justify the expense of bringing an asteroid to Earth. Investigations of asteroids can be done much more cheaply with an unmanned spacecraft, says chemist Joseph A. Nuth from NASA's Goddard Space Flight Center. According to Brophy, ultimately we would be working towards bringing an asteroid closer to Earth in order to help humanity move out into the solar system.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <!-- Q14–18 Section Headings -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 14–18</h3>
+          <div class="q-inst">Reading Passage 2 has five sections, A–E. Choose the correct heading for each section from the list of headings below.</div>
+        </div>
+        <div class="headings-box">
+          <div class="headings-title">List of Headings</div>
+          <div class="head-item"><span class="head-num">i</span> The need for skill and care</div>
+          <div class="head-item"><span class="head-num">ii</span> A comparison of different capture methods</div>
+          <div class="head-item"><span class="head-num">iii</span> The origins of asteroids in the solar system</div>
+          <div class="head-item"><span class="head-num">iv</span> Obtaining support for the project</div>
+          <div class="head-item"><span class="head-num">v</span> An achievable goal, not an impossible dream</div>
+          <div class="head-item"><span class="head-num">vi</span> Doubts about the true scientific value</div>
+          <div class="head-item"><span class="head-num">vii</span> Beginning with a less challenging task</div>
+          <div class="head-item"><span class="head-num">viii</span> Practical, economic and research justifications</div>
+        </div>
+        <div class="match-item"><div class="match-qn">14</div><div class="match-txt">Section A</div><select class="match-sel" id="q14" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option></select></div>
+        <div class="match-item"><div class="match-qn">15</div><div class="match-txt">Section B</div><select class="match-sel" id="q15" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option></select></div>
+        <div class="match-item"><div class="match-qn">16</div><div class="match-txt">Section C</div><select class="match-sel" id="q16" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option></select></div>
+        <div class="match-item"><div class="match-qn">17</div><div class="match-txt">Section D</div><select class="match-sel" id="q17" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option></select></div>
+        <div class="match-item"><div class="match-qn">18</div><div class="match-txt">Section E</div><select class="match-sel" id="q18" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option></select></div>
+      </div>
+      <hr class="divider">
+      <!-- Q19–22 Expert Matching -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 19–22</h3>
+          <div class="q-inst">Look at the following experts and the list of statements below. Match each expert with the correct statement, A–G.</div>
+        </div>
+        <div class="q-note">Write the correct letter, <strong>A–G</strong>, in the box next to each expert.</div>
+        <div class="endings-box">
+          <div class="endings-title">List of Statements</div>
+          <div class="end-item"><span class="end-letter">A</span> The mission is unlikely to be completed within the estimated timeframe.</div>
+          <div class="end-item"><span class="end-letter">B</span> It might be difficult to arouse interest in an asteroid of limited size.</div>
+          <div class="end-item"><span class="end-letter">C</span> Private companies are better suited to the task than governments.</div>
+          <div class="end-item"><span class="end-letter">D</span> An asteroid's weight makes the project extremely challenging.</div>
+          <div class="end-item"><span class="end-letter">E</span> The skill gained could save Earth from future danger.</div>
+          <div class="end-item"><span class="end-letter">F</span> The dangers of the mission outweigh its potential benefits.</div>
+          <div class="end-item"><span class="end-letter">G</span> Capturing an asteroid would not be an efficient method of research.</div>
+        </div>
+        <div class="match-item"><div class="match-qn">19</div><div class="match-txt">Louis Friedman</div><select class="match-sel" id="q19" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+        <div class="match-item"><div class="match-qn">20</div><div class="match-txt">Rusty Schweickart</div><select class="match-sel" id="q20" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+        <div class="match-item"><div class="match-qn">21</div><div class="match-txt">Dan Mazanek</div><select class="match-sel" id="q21" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+        <div class="match-item"><div class="match-qn">22</div><div class="match-txt">Joseph A. Nuth</div><select class="match-sel" id="q22" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+      </div>
+      <hr class="divider">
+      <!-- Q23–26 Summary Completion -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 23–26</h3>
+          <div class="q-inst">Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.</div>
+        </div>
+        <div class="q-note">Write <strong>one word only</strong> from the passage in each gap.</div>
+        <div class="summary-box">
+          <div class="sum-title">The merits of the US mission</div>
+          <p>Capture of an asteroid would reduce the time that astronauts travelling to it needed to spend in space. An asteroid could also act as a <span class="q-n">23</span><input type="text" class="ans-input" id="q23" placeholder="........" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> for further space travel and exploration. The fact that an asteroid would have weaker <span class="q-n">24</span><input type="text" class="ans-input" id="q24" placeholder="........" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> would allow easier movement of resources. These resources include <span class="q-n">25</span><input type="text" class="ans-input" id="q25" placeholder="........" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> which could be used in space or on Earth, and <span class="q-n">26</span><input type="text" class="ans-input" id="q26" placeholder="........" oninput="updateBadge()" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> which could be consumed or used as a source of power. The mission could provide data on the history of our Sun and planets. It could also be good practice if there was a threat to Earth from a body from space.</p>
+        </div>
+        <div class="passage-nav">
+          <button class="nav-btn" onclick="switchTab(1)">← Passage 1 · The Origin of Paper</button>
+          <button class="nav-btn next" onclick="switchTab(3)">Passage 3 · Game Theory &nbsp;→</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- end pw2 -->
+
+  <!-- ══ PASSAGE 3 ══ -->
+  <div class="passage-wrap" id="pw3" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">
+        <div class="hl-hint-icon">🖊</div>
+        <div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose colour from toolbar. Click highlight to remove.
+          <div class="hl-swatches"><div class="hl-swatch" style="background:#fff176"></div><div class="hl-swatch" style="background:#b9f6ca"></div><div class="hl-swatch" style="background:#fce4ec"></div><div class="hl-swatch" style="background:#bbdefb"></div></div>
+        </div>
+      </div>
+      <div class="p-label">Reading Passage 3</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</div>
+      <div class="p-title">Game theory</div>
+      <div class="p-subtitle">Computer software that models human behaviour can make forecasts, outsmart rivals and transform negotiations</div>
+      <div class="p-text">
+        <p>According to game theory, our chances of success in negotiations are based upon the choices of others. Computer models have been developed to work out how events will unfold as people and organisations act in what they perceive to be their own best interests. Numerical values are placed on the goals, motivations and influence of 'players' and likely options are considered. Game theory software then evaluates the ability of each of those players to influence others, and hence predicts the course of events.</p>
+        <p>Although many individuals would feel uncomfortable having a computer make decisions for them, many organisations run such computer simulations for law firms, companies and governments. But feeding software with accurate data on all the players involved is especially tricky for political matters. Reinier van Oosten of Decide, a Dutch firm that models political negotiations, notes that predictions may become unreliable when people unexpectedly give in to 'non-rational emotions', such as hatred, rather than pursuing what is apparently in their best interests. However, sorting out people's motivations is much easier when making money is the main object. Accordingly, modelling behaviour using game theory is proving especially useful when applied to economics.</p>
+        <p>Using game theory software to model auctions can be very lucrative. Consulting firms are entering the market to help clients design profitable auctions, or to win them less expensively. In 2006, in the run-up to an online auction of radio-spectrum licences by America's Federal Communications Commission, Dr Paul Milgrom, a consultant and Stanford University professor in the United States, customised his game theory software to assist a consortium of bidders. He was apprehensive at first, but the result was a triumph. When the auction began, Milgrom's software tracked competitors' bids to estimate their budgets for the 1,132 licences on offer. Crucially, the software estimated the secret values bidders placed on specific licences, and determined that certain big licences were being overvalued. Milgrom's clients were then directed to obtain a collection of smaller, less expensive licences instead. Two of his clients paid about a third less than their competitors for an equivalent amount of spectrum, saving almost $1.2 billion. Such a saving makes one wonder why everyone isn't using game theory software. And, if they were, how would that affect the game?</p>
+        <p>PA Consulting, a British firm, designs models for software based on game theory to help its clients solve specific problems in areas from pharmaceuticals to the production of television shows. British government agencies have asked PA Consulting to build models to test zoning rules that govern how many of a certain type of business should be allowed to operate in one area. To give a simple example; if two competing ice-cream sellers share a long beach, they will set up stalls back-to-back in the middle and stay put, explains Dr Stephen Black, a modeller for PA. Unfortunately for potential customers at the far ends of the beach, each seller prevents the other from relocating - no other spot would be closer to more people. Introduce a third seller, however, and the stifling equilibrium is broken as relocations and pricing changes energise the market. By studying a chain of events such as this, software designers can assess the effect of change and see the patterns in possible outcomes that may occur. As a result, the use of modelling makes clients more inclined to look at future repercussions when making business decisions, Black says.</p>
+        <p>Where is all this heading? Alongside the increasingly elaborate modelling software, there are also efforts to develop software that can assist in negotiation and mediation. Two decades ago, Dr Clara Ponsati, a Spanish academic, came up with a clever idea. She accepted that, as negotiators everywhere know, the first side to disclose the maximum amount that it is willing to pay loses considerable bargaining power. Without leverage, it can be pushed backwards in the bargaining process by a clever opponent. But if neither side reveals the concessions it is prepared to make, negotiations can become very slow or collapse. However, difficult negotiations can often be pushed along by neutral mediators, especially if they are entrusted with the secret bottom lines of all parties. Ponsati's idea was that if a human mediator was not trusted, affordable, or available, a computer could do the job instead. Negotiating parties would update the software with the confidential information on their bargaining positions after each round of talks. Once positions on both sides were no longer mutually exclusive, the software would be used to split the difference and propose an agreement. Ponsati, now head of the Institute of Economic Analysis at the Autonomous University of Barcelona in Spain, says such 'mediation machines' could be employed to push negotiations forward by unlocking information that would otherwise be withheld from an opponent.</p>
+        <p>Could mediation which has been achieved using software based on game theory spread from auction bids and utility pricing to resolving political and military disputes? Today's game theory software is not yet sufficiently advanced to mediate between warring countries. But one day opponents on the brink of war might be tempted to use it to exchange information without having to engage in conflict. According to some game theorists, opponents could learn how a war would turn out, skip the fighting and strike a deal. Over-optimistic, perhaps - but game theorists do have rather an impressive track record when it comes to predicting the future.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <!-- Q27–31 Multiple Choice -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 27–31</h3>
+          <div class="q-inst">Choose the correct letter, A, B, C or D.</div>
+        </div>
+        <div class="mc-q">
+          <div class="mc-q-text"><span class="mc-q-num">27</span> What does the writer suggest about game theory software in the first paragraph?</div>
+          <label class="mc-opt" id="q27A"><input type="radio" name="q27" value="A" onchange="setMC(27,'A')"> <span><span class="mc-letter">A</span> Traditional negotiating practices should be used to supplement the software.</span></label>
+          <label class="mc-opt" id="q27B"><input type="radio" name="q27" value="B" onchange="setMC(27,'B')"> <span><span class="mc-letter">B</span> Success of the software depends on the accuracy of the assigned values.</span></label>
+          <label class="mc-opt" id="q27C"><input type="radio" name="q27" value="C" onchange="setMC(27,'C')"> <span><span class="mc-letter">C</span> This software anticipates the outcome of future events.</span></label>
+          <label class="mc-opt" id="q27D"><input type="radio" name="q27" value="D" onchange="setMC(27,'D')"> <span><span class="mc-letter">D</span> Future business negotiations will be dominated by this software.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">28</span> Reinier van Oosten says predicting what people will do works best if</div>
+          <label class="mc-opt" id="q28A"><input type="radio" name="q28" value="A" onchange="setMC(28,'A')"> <span><span class="mc-letter">A</span> participants are honest about how they feel.</span></label>
+          <label class="mc-opt" id="q28B"><input type="radio" name="q28" value="B" onchange="setMC(28,'B')"> <span><span class="mc-letter">B</span> there is a good understanding of the client's culture.</span></label>
+          <label class="mc-opt" id="q28C"><input type="radio" name="q28" value="C" onchange="setMC(28,'C')"> <span><span class="mc-letter">C</span> people strongly dislike the other party.</span></label>
+          <label class="mc-opt" id="q28D"><input type="radio" name="q28" value="D" onchange="setMC(28,'D')"> <span><span class="mc-letter">D</span> profit is the primary motivator.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">29</span> After using game theory software in 2006, Dr Milgrom instructed his clients to</div>
+          <label class="mc-opt" id="q29A"><input type="radio" name="q29" value="A" onchange="setMC(29,'A')"> <span><span class="mc-letter">A</span> buy big licences.</span></label>
+          <label class="mc-opt" id="q29B"><input type="radio" name="q29" value="B" onchange="setMC(29,'B')"> <span><span class="mc-letter">B</span> negotiate with the other parties directly.</span></label>
+          <label class="mc-opt" id="q29C"><input type="radio" name="q29" value="C" onchange="setMC(29,'C')"> <span><span class="mc-letter">C</span> make one big offer at the end of the auction.</span></label>
+          <label class="mc-opt" id="q29D"><input type="radio" name="q29" value="D" onchange="setMC(29,'D')"> <span><span class="mc-letter">D</span> purchase a mix of licences.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">30</span> The writer refers to Stephen Black's ice-cream seller example in order to</div>
+          <label class="mc-opt" id="q30A"><input type="radio" name="q30" value="A" onchange="setMC(30,'A')"> <span><span class="mc-letter">A</span> show the impact new competitors have on business.</span></label>
+          <label class="mc-opt" id="q30B"><input type="radio" name="q30" value="B" onchange="setMC(30,'B')"> <span><span class="mc-letter">B</span> highlight the importance of location on business success.</span></label>
+          <label class="mc-opt" id="q30C"><input type="radio" name="q30" value="C" onchange="setMC(30,'C')"> <span><span class="mc-letter">C</span> demonstrate that businesses must follow a strategy.</span></label>
+          <label class="mc-opt" id="q30D"><input type="radio" name="q30" value="D" onchange="setMC(30,'D')"> <span><span class="mc-letter">D</span> clarify how pricing affects sales.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">31</span> Ponsati believes business negotiations are more likely to progress if</div>
+          <label class="mc-opt" id="q31A"><input type="radio" name="q31" value="A" onchange="setMC(31,'A')"> <span><span class="mc-letter">A</span> a solution is proposed by one of the interested parties.</span></label>
+          <label class="mc-opt" id="q31B"><input type="radio" name="q31" value="B" onchange="setMC(31,'B')"> <span><span class="mc-letter">B</span> mediators or computers take over the bargaining process.</span></label>
+          <label class="mc-opt" id="q31C"><input type="radio" name="q31" value="C" onchange="setMC(31,'C')"> <span><span class="mc-letter">C</span> both parties follow the rules of negotiating.</span></label>
+          <label class="mc-opt" id="q31D"><input type="radio" name="q31" value="D" onchange="setMC(31,'D')"> <span><span class="mc-letter">D</span> sufficient time is allowed for the bargaining process.</span></label>
+        </div>
+      </div>
+      <hr class="divider">
+      <!-- Q32–35 YES/NO/NOT GIVEN -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 32–35</h3>
+          <div class="q-inst">Do the following statements agree with the claims of the writer in Reading Passage 3?</div>
+        </div>
+        <div class="q-note">
+          <strong>YES</strong> – if the statement agrees with the claims of the writer<br>
+          <strong>NO</strong> – if the statement contradicts the claims of the writer<br>
+          <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+        </div>
+        <div class="yng-item" id="row32"><div class="yng-qn">32</div><div class="yng-txt">Game theory software may be unhelpful when dealing with political issues.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(32,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(32,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(32,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row33"><div class="yng-qn">33</div><div class="yng-txt">Dr Milgrom was confident about applying his software to an auction in 2006.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(33,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(33,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(33,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row34"><div class="yng-qn">34</div><div class="yng-txt">Dr Ponsati believes 'mediation machines' are an inappropriate method of negotiation in areas other than business.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(34,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(34,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(34,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row35"><div class="yng-qn">35</div><div class="yng-txt">Military organisations refuse to accept that software based on game theory could prevent wars.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(35,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(35,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(35,'NOT GIVEN',this)">NG</button></div></div>
+      </div>
+      <hr class="divider">
+      <!-- Q36–40 Sentence Endings -->
+      <div class="q-block">
+        <div class="q-head">
+          <h3>Questions 36–40</h3>
+          <div class="q-inst">Complete each sentence with the correct ending, A–F, below.</div>
+        </div>
+        <div class="q-note">Write the correct letter, <strong>A–F</strong>, in the box next to each question.</div>
+        <div class="endings-box">
+          <div class="endings-title">List of Endings</div>
+          <div class="end-item"><span class="end-letter">A</span> something is thought to be worth more than it really is.</div>
+          <div class="end-item"><span class="end-letter">B</span> discussions between the parties begin to break down.</div>
+          <div class="end-item"><span class="end-letter">C</span> too much information is given to the other parties early on.</div>
+          <div class="end-item"><span class="end-letter">D</span> businesses consider possible future developments.</div>
+          <div class="end-item"><span class="end-letter">E</span> people allow their feelings to influence decisions.</div>
+          <div class="end-item"><span class="end-letter">F</span> a computer completely replaces a human negotiator.</div>
+        </div>
+        <div class="match-item"><div class="match-qn">36</div><div class="match-txt">According to Reinier van Oosten, game theory software fails when</div><select class="match-sel" id="q36" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">37</div><div class="match-txt">Dr Milgrom's software is successful in detecting if</div><select class="match-sel" id="q37" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">38</div><div class="match-txt">Dr Black's game theory software is a helpful tool when</div><select class="match-sel" id="q38" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">39</div><div class="match-txt">According to Dr Ponsati, negotiators fall behind if</div><select class="match-sel" id="q39" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">40</div><div class="match-txt">Dr Ponsati's mediation machine is useful when</div><select class="match-sel" id="q40" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="passage-nav">
+          <button class="nav-btn" onclick="switchTab(2)">← Passage 2 · Asteroid</button>
+          <span class="nav-spacer"></span>
+        </div>
+      </div>
+    </div>
+  </div><!-- end pw3 -->
+</div><!-- end examScreen -->
+
+<!-- RESULTS SCREEN -->
+<div id="resultsScreen" style="display:none;min-height:100vh;background:linear-gradient(145deg,#001840,#0055a4);padding:40px 20px;overflow-y:auto">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.4);max-width:520px;width:100%;text-align:center;padding:48px 40px;margin:auto">
+    <div style="font-size:64px;margin-bottom:16px">✅</div>
+    <h2 style="font-size:24px;font-weight:900;color:#001840;margin-bottom:10px">Test Completed!</h2>
+    <p id="resSubtitle" style="font-size:15px;color:#555;margin-bottom:24px"></p>
+    <div style="background:#f0f5ff;border-radius:10px;padding:18px 24px;margin-bottom:24px;font-size:15px;color:#333;line-height:1.8">
+      Your results have been recorded and<br><strong>automatically sent to your teacher</strong>.<br>
+      You will receive feedback as soon as possible.
+    </div>
+    <div id="emailStatus" style="font-size:14px;color:#888;margin-top:4px">✉ Sending results to teacher…</div>
+  </div>
+  <div style="display:none"><span id="resTotalScore"></span><span id="resBand"></span><span id="p1score"></span><span id="p2score"></span><span id="p3score"></span></div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────
+let studentName='',studentDOB='',startTime=null,examStartTime='';
+let timerInterval=null,timeLeft=3600;
+let answers={};
+let submitted=false;
+const DRAFT_KEY='ielts_reading_mock08';
+let draftSaveTimer=null;
+
+// ── DRAFT ──────────────────────────────────────────
+function saveDraft(){
+  if(submitted||!studentName) return;
+  try{
+    const saved={};
+    document.querySelectorAll('input.ans-input').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    document.querySelectorAll('select.match-sel').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({name:studentName,dob:studentDOB,timeLeft,inputs:saved,btnAnswers:{...answers},savedAt:new Date().toISOString()}));
+  }catch(e){}
+}
+function saveDraftDebounced(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(saveDraft,2000);}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+
+function checkReadingDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw) return;
+    const draft=JSON.parse(raw);
+    if(!draft||!draft.name) return;
+    const timeStr=new Date(draft.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('draftName').textContent=draft.name;
+    document.getElementById('draftTime').textContent=timeStr;
+    document.getElementById('modalDraft').style.display='flex';
+  }catch(e){}
+}
+
+function restoreReadingDraft(){
+  try{
+    const draft=JSON.parse(localStorage.getItem(DRAFT_KEY));
+    if(!draft){document.getElementById('modalDraft').style.display='none';return;}
+    document.getElementById('fullName').value=draft.name||'';
+    document.getElementById('dob').value=draft.dob||'';
+    document.getElementById('modalDraft').style.display='none';
+    startExam();
+    if(draft.timeLeft>0) timeLeft=draft.timeLeft;
+    if(draft.inputs){
+      Object.entries(draft.inputs).forEach(([id,val])=>{
+        const el=document.getElementById(id);
+        if(el) el.value=val;
+      });
+    }
+    if(draft.btnAnswers){
+      Object.assign(answers,draft.btnAnswers);
+      // Re-apply TFNG buttons Q1-7
+      for(let i=1;i<=7;i++){
+        const val=answers['q'+i]; if(!val) continue;
+        const row=document.getElementById('row'+i);
+        if(row) row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.toggle('sel',b.dataset.val===val));
+      }
+      // Re-apply MC radio Q27-31
+      for(let i=27;i<=31;i++){
+        const val=answers['q'+i]; if(!val) continue;
+        const r=document.querySelector(`input[name="q${i}"][value="${val}"]`);
+        if(r) r.checked=true;
+        ['A','B','C','D'].forEach(l=>{const el=document.getElementById('q'+i+l);if(el) el.classList.toggle('sel',l===val);});
+      }
+      // Re-apply YNG buttons Q32-35
+      for(let i=32;i<=35;i++){
+        const val=answers['q'+i]; if(!val) continue;
+        const row=document.getElementById('row'+i);
+        if(row) row.querySelectorAll('.yng-btn').forEach(b=>b.classList.toggle('sel',b.dataset.val===val));
+      }
+    }
+    updateBadge();
+  }catch(e){document.getElementById('modalDraft').style.display='none';}
+}
+function discardReadingDraft(){clearDraft();document.getElementById('modalDraft').style.display='none';}
+
+document.addEventListener('input',e=>{if(e.target.classList.contains('ans-input')) saveDraftDebounced();});
+document.addEventListener('change',e=>{if(e.target.classList.contains('match-sel')) saveDraftDebounced();});
+window.addEventListener('beforeunload',e=>{if(studentName&&!submitted){saveDraft();e.preventDefault();return e.returnValue='';}});
+window.addEventListener('load',()=>{checkReadingDraft();setInterval(saveDraft,30000);});
+
+// ── ANSWER KEY ──────────────────────────────────────
+const ANSWER_KEY={
+  q1:'TRUE',q2:'NOT GIVEN',q3:'FALSE',q4:'TRUE',q5:'TRUE',q6:'NOT GIVEN',q7:'FALSE',
+  q8:'strips',q9:'sheep',q10:'stretched',q11:'bark',q12:'Samarkand',q13:'stone',
+  q14:'v',q15:'viii',q16:'i',q17:'vii',q18:'iv',
+  q19:'E',q20:'D',q21:'B',q22:'G',
+  q23:'base',q24:'gravity',q25:'metals',q26:'water',
+  q27:'C',q28:'D',q29:'D',q30:'A',q31:'B',
+  q32:'YES',q33:'NO',q34:'NOT GIVEN',q35:'NOT GIVEN',
+  q36:'E',q37:'A',q38:'D',q39:'C',q40:'B'
+};
+
+const BAND_TABLE=[[39,9.0],[37,8.5],[35,8.0],[33,7.5],[30,7.0],[27,6.5],[23,6.0],[20,5.5],[16,5.0],[13,4.5],[10,4.0],[7,3.5],[5,3.0],[3,2.5]];
+function getBand(score){for(const[min,band]of BAND_TABLE){if(score>=min)return band.toFixed(1);}return'2.0';}
+
+// ── LOGIN ──────────────────────────────────────────
+function startExam(){
+  const name=document.getElementById('fullName').value.trim();
+  const dob=document.getElementById('dob').value;
+  let ok=true;
+  document.getElementById('nameErr').style.display='none';
+  document.getElementById('dobErr').style.display='none';
+  if(!name){document.getElementById('nameErr').style.display='block';ok=false;}
+  if(!dob){document.getElementById('dobErr').style.display='block';ok=false;}
+  if(!ok) return;
+  studentName=name; studentDOB=dob;
+  startTime=new Date();
+  examStartTime=new Date().toLocaleDateString('en-GB');
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('examScreen').style.display='flex';
+  document.getElementById('studentBar').textContent='👤 '+studentName;
+  document.querySelector('.btn-submit').style.display='none';
+  startTimer();
+  showToast('Good luck, '+studentName.split(' ')[0]+'! You have 60 minutes.');
+}
+
+// ── TIMER ──────────────────────────────────────────
+function startTimer(){
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    const disp=document.getElementById('timerDisplay');
+    disp.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    disp.className='';
+    if(timeLeft<=300) disp.classList.add('warn');
+    if(timeLeft<=60) disp.classList.add('danger');
+    if(timeLeft<=0){clearInterval(timerInterval);disp.textContent='00:00';document.getElementById('timeupModal').style.display='flex';}
+  },1000);
+}
+
+// ── TABS ──────────────────────────────────────────
+function switchTab(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('pw'+i).style.display=i===n?'flex':'none';
+    document.getElementById('tab'+i+'btn').classList.toggle('active',i===n);
+  });
+  document.querySelector('.btn-submit').style.display=n===3?'block':'none';
+}
+
+// ── TFNG ──────────────────────────────────────────
+function setTFNG(qnum,val,btn){
+  const row=document.getElementById('row'+qnum);
+  row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  answers['q'+qnum]=val;
+  saveDraftDebounced();
+  updateBadge();
+}
+
+// ── YNG ───────────────────────────────────────────
+function setYNG(qnum,val,btn){
+  const row=document.getElementById('row'+qnum);
+  row.querySelectorAll('.yng-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  answers['q'+qnum]=val;
+  saveDraftDebounced();
+  updateBadge();
+}
+
+// ── MC ────────────────────────────────────────────
+function setMC(qnum,val){
+  answers['q'+qnum]=val;
+  ['A','B','C','D'].forEach(l=>{
+    const el=document.getElementById('q'+qnum+l);
+    if(el) el.classList.toggle('sel',l===val);
+  });
+  saveDraftDebounced();
+  updateBadge();
+}
+
+// ── BADGE ─────────────────────────────────────────
+function countAnswered(){
+  let p1=0,p2=0,p3=0;
+  for(let i=1;i<=7;i++) if(answers['q'+i]) p1++;
+  for(let i=8;i<=13;i++){const el=document.getElementById('q'+i);if(el&&el.value.trim()) p1++;}
+  for(let i=14;i<=22;i++){const el=document.getElementById('q'+i);if(el&&el.value) p2++;}
+  for(let i=23;i<=26;i++){const el=document.getElementById('q'+i);if(el&&el.value.trim()) p2++;}
+  for(let i=27;i<=31;i++){const r=document.querySelector(`input[name="q${i}"]:checked`);if(r) p3++;}
+  for(let i=32;i<=35;i++) if(answers['q'+i]) p3++;
+  for(let i=36;i<=40;i++){const el=document.getElementById('q'+i);if(el&&el.value) p3++;}
+  return{p1,p2,p3};
+}
+function updateBadge(){
+  const{p1,p2,p3}=countAnswered();
+  if(p1===13) document.getElementById('tab1btn').classList.add('complete');
+  if(p2===13) document.getElementById('tab2btn').classList.add('complete');
+  if(p3===14) document.getElementById('tab3btn').classList.add('complete');
+}
+
+// ── SUBMIT ────────────────────────────────────────
+function confirmSubmit(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('timeLeft').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('confirmModal').style.display='flex';
+}
+function closeConfirm(){document.getElementById('confirmModal').style.display='none';}
+
+function submitTest(){
+  clearInterval(timerInterval);
+  document.getElementById('confirmModal').style.display='none';
+  document.getElementById('timeupModal').style.display='none';
+  document.getElementById('examScreen').style.display='none';
+  collectAllAnswers();
+  showResults();
+}
+
+// ── COLLECT ANSWERS ────────────────────────────────
+function collectAllAnswers(){
+  for(let i=8;i<=13;i++){const el=document.getElementById('q'+i);if(el) answers['q'+i]=(el.value||'').trim().toLowerCase();}
+  for(let i=14;i<=22;i++){const el=document.getElementById('q'+i);if(el) answers['q'+i]=el.value;}
+  for(let i=23;i<=26;i++){const el=document.getElementById('q'+i);if(el) answers['q'+i]=(el.value||'').trim().toLowerCase();}
+  for(let i=27;i<=31;i++){const r=document.querySelector(`input[name="q${i}"]:checked`);if(r) answers['q'+i]=r.value;}
+  for(let i=36;i<=40;i++){const el=document.getElementById('q'+i);if(el) answers['q'+i]=el.value;}
+}
+
+// ── SCORING ───────────────────────────────────────
+function scoreAnswers(){
+  let total=0,p1=0,p2=0,p3=0;
+  const results={};
+  function check(qnum,passage){
+    const k='q'+qnum;
+    const correct=ANSWER_KEY[k];
+    const student=answers[k]||'';
+    let ok=false;
+    if(Array.isArray(correct)) ok=correct.some(c=>c.toLowerCase()===student.toLowerCase());
+    else ok=(correct||'').toLowerCase()===(student||'').toLowerCase();
+    results[qnum]={student,correct:Array.isArray(correct)?correct.join('/'):correct,ok};
+    if(ok){total++;if(passage===1)p1++;else if(passage===2)p2++;else p3++;}
+  }
+  for(let i=1;i<=13;i++) check(i,1);
+  for(let i=14;i<=26;i++) check(i,2);
+  for(let i=27;i<=40;i++) check(i,3);
+  return{total,p1,p2,p3,results};
+}
+
+// ── SHOW RESULTS ──────────────────────────────────
+function showResults(){
+  submitted=true;
+  clearDraft();
+  const{total,p1,p2,p3,results}=scoreAnswers();
+  const band=getBand(total);
+  window._results={total,p1,p2,p3,band,results};
+  const rs=document.getElementById('resultsScreen');
+  rs.style.display='block';
+  document.getElementById('resSubtitle').textContent=studentName+' · '+new Date().toLocaleDateString('en-GB');
+  setTimeout(()=>sendToTeacher(),800);
+}
+
+// ── PDF ───────────────────────────────────────────
+function pdfSafe(s){
+  if(!s) return '';
+  return s.replace(/[àáảãạăằắẳẵặâầấẩẫậ]/g,'a').replace(/[ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬ]/g,'A')
+    .replace(/đ/g,'d').replace(/Đ/g,'D')
+    .replace(/[èéẻẽẹêềếểễệ]/g,'e').replace(/[ÈÉẺẼẸÊỀẾỂỄỆ]/g,'E')
+    .replace(/[ìíỉĩị]/g,'i').replace(/[ÌÍỈĨỊ]/g,'I')
+    .replace(/[òóỏõọôồốổỗộơờớởỡợ]/g,'o').replace(/[ÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢ]/g,'O')
+    .replace(/[ùúủũụưừứửữự]/g,'u').replace(/[ÙÚỦŨỤƯỪỨỬỮỰ]/g,'U')
+    .replace(/[ỳýỷỹỵ]/g,'y').replace(/[ỲÝỶỸỴ]/g,'Y');
+}
+
+function buildPDFDoc(){
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,H=297,M=18,CW=W-M*2,safeName=pdfSafe(studentName);
+  doc.setFillColor(0,45,114);doc.rect(0,0,W,36,'F');
+  doc.setFillColor(200,164,0);doc.rect(0,36,W,1.5,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);
+  doc.text('IELTS Reading Mock Test 8',W/2,13,{align:'center'});
+  doc.setFontSize(10);doc.setFont('helvetica','normal');
+  doc.text('Student Result Report  ·  Huong Stella Paradigm',W/2,22,{align:'center'});
+  doc.setFontSize(9);doc.text('Date: '+examStartTime,W/2,30,{align:'center'});
+
+  let y=45;
+  doc.setFillColor(240,244,252);doc.setDrawColor(0,45,114);doc.setLineWidth(0.6);
+  doc.roundedRect(M,y,CW,30,2,2,'FD');
+  doc.setTextColor(0,45,114);doc.setFont('helvetica','bold');doc.setFontSize(9);
+  doc.text('CANDIDATE INFORMATION',M+5,y+7);
+  doc.setTextColor(40,40,40);doc.setFontSize(10);
+  const half=CW/2;
+  [['Full Name',safeName],['Date of Birth',studentDOB?new Date(studentDOB).toLocaleDateString('en-GB'):''],
+   ['Test Date',examStartTime],['Test Name','IELTS Reading Mock Test 8']
+  ].forEach((r,i)=>{
+    const col=i<2?0:1,row=i%2,rx=M+5+col*half,ry=y+15+row*9;
+    doc.setFont('helvetica','bold');doc.text(r[0]+': ',rx,ry);
+    const lw=doc.getTextWidth(r[0]+': ');
+    doc.setFont('helvetica','normal');doc.text(r[1],rx+lw,ry);
+  });
+  y+=38;
+
+  const{total,p1,p2,p3,band}=window._results;
+  const pct=Math.round(total/40*100);
+  doc.setFillColor(0,45,114);doc.roundedRect(M,y,CW,28,4,4,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(28);
+  doc.text('Score: '+total+' / 40',W/2,y+13,{align:'center'});
+  doc.setFontSize(13);doc.text('Band: '+band+'  ·  '+pct+'%',W/2,y+23,{align:'center'});
+  y+=34;
+
+  const parts=[{qs:Array.from({length:13},(_,i)=>i+1),lbl:'Passage 1 (Q1–13)'},
+               {qs:Array.from({length:13},(_,i)=>i+14),lbl:'Passage 2 (Q14–26)'},
+               {qs:Array.from({length:14},(_,i)=>i+27),lbl:'Passage 3 (Q27–40)'}];
+  const partScores=[p1,p2,p3];
+  const colW=(CW-8)/3;
+  doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(0,51,102);
+  doc.text('PASSAGE SCORES',M,y+6);y+=10;
+  parts.forEach((pt,i)=>{
+    const x=M+i*(colW+4);
+    doc.setFillColor(240,244,248);doc.roundedRect(x,y,colW,20,3,3,'F');
+    doc.setFillColor(0,51,102);doc.rect(x,y,colW,4,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(7);
+    doc.text(pt.lbl,x+colW/2,y+2.8,{align:'center'});
+    doc.setTextColor(0,51,102);doc.setFont('helvetica','bold');doc.setFontSize(16);
+    doc.text(partScores[i]+'/'+pt.qs.length,x+colW/2,y+14,{align:'center'});
+  });
+  y+=26;
+
+  const{results}=window._results;
+  parts.forEach((pt,pi)=>{
+    if(y>255){doc.addPage();y=15;}
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(0,51,102);
+    doc.text(pt.lbl,M,y);y+=6;
+    const rowH=9,cols=5,cw2=(W-M*2)/cols;
+    const numQs=pt.qs.length;
+    const rows=Math.ceil(numQs/cols);
+    pt.qs.forEach((q,idx)=>{
+      const d=results[q]||{student:'—',correct:ANSWER_KEY['q'+q],ok:false};
+      const col=idx%cols,row=Math.floor(idx/cols);
+      const x=M+col*cw2,ady=y+row*rowH;
+      doc.setFillColor(d.ok?232:255,d.ok?245:235,d.ok?232:235);
+      doc.rect(x,ady-5,cw2-1,rowH-1,'F');
+      doc.setTextColor(d.ok?30:180,d.ok?110:30,d.ok?40:30);
+      doc.setFont('helvetica','bold');doc.setFontSize(8);
+      doc.text('Q'+q+': '+(d.student||'—').substring(0,10),x+2,ady);
+      if(!d.ok){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('✓ '+(d.correct||'').substring(0,10),x+2,ady+3.5);}
+    });
+    y+=rows*rowH+6;
+  });
+
+  const totalPgs=doc.internal.getNumberOfPages();
+  for(let p=1;p<=totalPgs;p++){
+    doc.setPage(p);doc.setFillColor(0,45,114);doc.rect(0,H-11,W,11,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8);
+    doc.text('IELTS Reading Mock Test 8  ·  Huong Stella Paradigm  ·  '+safeName,M,H-4);
+    doc.text('Page '+p+' of '+totalPgs,W-M,H-4,{align:'right'});
+  }
+  return doc;
+}
+
+// ── SEND TO TEACHER ────────────────────────────────
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
+
+function setEmailStatus(msg,color){
+  const el=document.getElementById('emailStatus');
+  if(el){el.textContent=msg;el.style.color=color||'#888';}
+}
+
+function sendToTeacher(){
+  if(!window._results) return;
+  const{total,p1,p2,p3,band,results}=window._results;
+  const details={};
+  for(let i=1;i<=40;i++){if(results[i]) details[i]=results[i];}
+  const doc=buildPDFDoc();
+  const pdfBase64=doc.output('datauristring').split(',')[1];
+  setEmailStatus('✉ Sending results to teacher…','#888');
+  fetch(APPS_SCRIPT_URL,{
+    method:'POST',
+    body:JSON.stringify({
+      name:studentName,dob:studentDOB,date:examStartTime,
+      testName:'IELTS Reading Mock Test 8',
+      raw:total,band:typeof band==='number'?band.toFixed(1):String(band),
+      pct:Math.round(total/40*100),
+      scores:{1:p1,2:p2,3:p3,4:'—'},
+      details,pdf:pdfBase64
+    })
+  })
+  .then(r=>r.json())
+  .then(res=>{
+    if(res.status==='ok') setEmailStatus('✅ Results sent to teacher successfully.','#27ae60');
+    else setEmailStatus('❌ Send failed: '+res.message,'#c0392b');
+  })
+  .catch(err=>{setEmailStatus('❌ Could not connect: '+err,'#c0392b');});
+}
+
+// ── HIGHLIGHT ─────────────────────────────────────
+let _savedRange=null;
+function makeMarkListener(mark){
+  mark.addEventListener('click',function(e){
+    e.stopPropagation();
+    const parent=this.parentNode;
+    while(this.firstChild) parent.insertBefore(this.firstChild,this);
+    parent.removeChild(this);parent.normalize();
+  });
+}
+document.addEventListener('mouseup',(e)=>{
+  if(e.target.closest('#hlToolbar')) return;
+  if(!e.target.closest('.left-panel')){hideHL();return;}
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hideHL();return;}
+  const range=sel.getRangeAt(0);
+  _savedRange=range.cloneRange();
+  const rect=range.getBoundingClientRect();
+  const bar=document.getElementById('hlToolbar');
+  bar.style.display='flex';
+  const barW=bar.offsetWidth||230;
+  let left=rect.left+rect.width/2-barW/2;
+  left=Math.max(8,Math.min(left,window.innerWidth-barW-8));
+  let top=rect.top-52+window.scrollY;
+  if(top<8) top=rect.bottom+10+window.scrollY;
+  bar.style.left=left+'px';bar.style.top=top+'px';
+});
+document.addEventListener('mousedown',(e)=>{if(!e.target.closest('#hlToolbar')) hideHL();});
+function hideHL(){document.getElementById('hlToolbar').style.display='none';_savedRange=null;}
+function applyHL(color){
+  const range=_savedRange;if(!range) return;
+  try{
+    const mark=document.createElement('mark');mark.className='hl-'+color;
+    mark.title='Click to remove highlight';makeMarkListener(mark);range.surroundContents(mark);
+  }catch(e){
+    try{
+      const frag=range.extractContents();
+      const mark=document.createElement('mark');mark.className='hl-'+color;
+      mark.title='Click to remove highlight';makeMarkListener(mark);
+      mark.appendChild(frag);range.insertNode(mark);
+    }catch(e2){showToast('Please highlight within a single paragraph.',2500);}
+  }
+  window.getSelection().removeAllRanges();hideHL();
+}
+function eraseHL(){
+  if(_savedRange){
+    const ancestor=_savedRange.commonAncestorContainer;
+    const el=ancestor.nodeType===3?ancestor.parentElement:ancestor;
+    const panel=el.closest('.left-panel');
+    if(panel){
+      [...panel.querySelectorAll('mark[class^="hl-"]')].forEach(m=>{
+        const mRange=document.createRange();mRange.selectNode(m);
+        if(_savedRange.compareBoundaryPoints(Range.END_TO_START,mRange)<=0&&
+           _savedRange.compareBoundaryPoints(Range.START_TO_END,mRange)>=0){
+          const parent=m.parentNode;
+          while(m.firstChild) parent.insertBefore(m.firstChild,m);
+          parent.removeChild(m);parent.normalize();
+        }
+      });
+    }
+  }
+  window.getSelection().removeAllRanges();hideHL();
+}
+
+// ── ANTI-CHEAT ────────────────────────────────────
+document.addEventListener('copy',e=>{
+  if(!e.target.closest('.right-panel')&&!e.target.closest('#resultsScreen')){
+    e.preventDefault();showToast('Text copying is disabled during the exam.',2000);
+  }
+});
+document.addEventListener('cut',e=>{e.preventDefault();});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.left-panel')) e.preventDefault();});
+document.addEventListener('keydown',e=>{
+  const ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl&&(e.key==='f'||e.key==='F')){e.preventDefault();showToast('🔒 Search is disabled during the exam.',2500);return;}
+  if(ctrl&&e.shiftKey&&e.key.toUpperCase()==='R'){
+    e.preventDefault();
+    if(!confirm('Register "IELTS Reading Mock Test 08" in Test Map?')) return;
+    fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'registerTest'},TEST_META))})
+    .then(r=>r.json())
+    .then(res=>alert(res.status==='ok'?'✅ Registered: IELTS Reading Mock Test 08':'❌ '+(res.message||'Error')))
+    .catch(err=>alert('❌ '+err));
+  }
+});
+
+// ── TOAST ─────────────────────────────────────────
+function showToast(msg,ms=3000){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>{t.style.display='none';},ms);
+}
+
+// ── TEST META ─────────────────────────────────────
+const TEST_META={testName:'IELTS Reading Mock Test 08',skill:'Reading',mockNum:'08',file:'IELTS_Reading_Mock_Test_08.html',source:'Various',draftKey:'ielts_reading_mock08',audio:'-'};
+</script>
+</body>
+</html>
