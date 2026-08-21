@@ -80,6 +80,8 @@ textarea.essay-input:focus{border-color:var(--blue)}
 .wc-status{font-size:12px;padding:3px 8px;border-radius:10px;background:#e8f0fe;color:#002d72}
 .wc-status.ok{background:#e8f8e8;color:#1b5e20}
 .wc-status.warn{background:#fff3cd;color:#856404}
+.nav-next-btn{margin-top:14px;background:#002d72;color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;display:inline-flex;align-items:center;gap:8px}
+.nav-next-btn:hover{background:#0057b7}
 /* MODAL */
 #modalDraft{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;}
 .draft-modal{background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25);}
@@ -182,6 +184,7 @@ textarea.essay-input:focus{border-color:var(--blue)}
           <div>Word count: <span class="wc-count" id="wcT1">0</span></div>
           <div class="wc-status" id="wcStatusT1">Minimum: 150 words</div>
         </div>
+        <div style="text-align:right"><button type="button" class="nav-next-btn" onclick="switchTab('t2')">Go to Task 2 · Essay &nbsp;→</button></div>
       </div>
     </div>
   </div>
