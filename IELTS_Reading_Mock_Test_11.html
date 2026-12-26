@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Mock Test 11 – Huong Stella Paradigm</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;overflow:hidden}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-card{background:#fff;border-radius:16px;padding:44px 40px 36px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.login-title{font-size:21px;font-weight:800;color:#002d72;text-align:center;margin-bottom:4px}
+.login-sub{font-size:13px;color:#888;text-align:center;margin-bottom:16px}
+.login-card label{display:block;font-size:11px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.login-card input{width:100%;padding:13px 15px;border:2px solid #dde2ea;border-radius:9px;font-size:15px;margin-bottom:18px;transition:border-color .2s,box-shadow .2s;font-family:inherit;color:#222;outline:none}
+.login-card input:focus{border-color:#0057b7;box-shadow:0 0 0 3px rgba(0,87,183,.12)}
+.btn-start{width:100%;padding:15px;background:#002d72;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:background .2s,transform .1s;margin-top:6px}
+.btn-start:hover{background:#0057b7}
+.btn-start:active{transform:scale(.98)}
+.login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
+.err{color:#dc3545;font-size:12px;margin-top:-12px;margin-bottom:10px;display:none}
+#examScreen{display:none;flex-direction:column;height:100vh}
+.top-bar{background:#001840;color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.top-bar .left-info .logo{font-size:17px;font-weight:900;letter-spacing:1px}
+.top-bar .left-info .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.timer-wrap{display:flex;align-items:center;gap:10px}
+.timer-label{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+#timerDisplay{font-size:26px;font-weight:900;font-family:monospace;letter-spacing:3px;color:#fff;transition:color .3s}
+#timerDisplay.warn{color:#ffd700}
+#timerDisplay.danger{color:#ff4444;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.btn-submit{background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+.btn-submit:hover{background:rgba(255,255,255,.28);color:#fff}
+.tabs-bar{background:#00264d;display:flex;align-items:flex-end;padding:0 22px;flex-shrink:0;height:46px;gap:4px}
+.tab-btn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65);border:none;padding:7px 18px;border-radius:6px 6px 0 0;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;height:38px;display:inline-flex;align-items:center;gap:7px}
+.tab-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.tab-btn.active{background:#fff;color:#001840}
+.tab-badge{background:rgba(255,255,255,.2);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.tab-btn.active .tab-badge{background:#001840;color:#fff}
+.tab-btn.complete .tab-badge{background:#28a745;color:#fff}
+.student-bar{margin-left:auto;align-self:center;color:rgba(255,255,255,.55);font-size:11px}
+.passage-wrap{display:flex;flex:1;overflow:hidden;height:calc(100vh - 104px)}
+.left-panel{flex:0 0 58%;max-width:58%;border-right:3px solid #d4dde8;overflow-y:auto;padding:28px 32px;background:#fff;font-size:14.5px;line-height:1.85;color:#1a1a1a}
+.right-panel{flex:0 0 42%;max-width:42%;overflow-y:auto;padding:24px 20px;background:#f5f7fa}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f0f4f8}
+::-webkit-scrollbar-thumb{background:#b0c4de;border-radius:3px}
+.p-label{font-size:11px;font-weight:800;color:#0055a4;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.p-instruction{font-size:12.5px;font-style:italic;color:#555;background:#f0f5ff;border-left:3px solid #0055a4;padding:9px 13px;border-radius:0 5px 5px 0;margin-bottom:20px;line-height:1.5}
+.p-title{font-size:22px;font-weight:900;color:#001840;text-align:center;margin-bottom:6px}
+.p-subtitle{font-size:13px;font-style:italic;color:#666;text-align:center;margin-bottom:20px}
+.p-text p{margin-bottom:14px}
+.p-text strong{font-weight:normal}
+.p-text .para-id{font-weight:900;color:#0055a4;margin-right:8px;font-size:14px}
+.p-section{font-size:14px;font-weight:800;color:#001840;margin:18px 0 8px}
+.q-block{margin-bottom:28px}
+.q-head{background:#001840;color:#fff;padding:10px 15px;border-radius:7px;margin-bottom:14px}
+.q-head h3{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.q-head .q-inst{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:4px;font-style:italic;line-height:1.4}
+.q-note{font-size:13px;font-style:italic;color:#555;background:#fff;border-left:3px solid #0055a4;padding:8px 12px;border-radius:0 5px 5px 0;margin-bottom:14px;line-height:1.5}
+.q-note strong{color:#001840}
+hr.divider{border:none;border-top:2px dashed #d4dde8;margin:22px 0}
+.tfng-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:2px solid transparent;transition:border-color .2s}
+.tfng-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:1px}
+.tfng-txt{flex:1;font-size:14px;line-height:1.5}
+.tfng-opts{display:flex;gap:5px;flex-shrink:0}
+.tfng-btn{padding:5px 8px;border:2px solid #dde3ed;border-radius:5px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;transition:all .15s;white-space:nowrap}
+.tfng-btn:hover{border-color:#0055a4;color:#0055a4}
+.tfng-btn.sel{background:#001840;color:#fff;border-color:#001840}
+.match-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.match-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:2px}
+.match-txt{flex:1;font-size:14px;line-height:1.5}
+.match-sel{border:2px solid #dde3ed;border-radius:5px;padding:5px 8px;font-size:14px;font-weight:700;color:#001840;cursor:pointer;outline:none;transition:border-color .2s;min-width:56px}
+.match-sel:focus{border-color:#0055a4}
+.q-n{font-weight:800;color:#0055a4;margin-right:4px}
+.ans-input{border:none;border-bottom:2px solid #0055a4;background:transparent;font-size:14px;width:125px;padding:2px 4px;color:#001840;outline:none;font-family:inherit;transition:border-color .2s}
+.ans-input:focus{border-bottom-color:#e8380d}
+.summary-box{font-size:14px;line-height:2.2;background:#fff;padding:14px 16px;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px}
+.summary-box p{margin-bottom:10px;line-height:2.2}
+.summary-box .sum-title{font-weight:800;color:#001840;margin-bottom:8px;font-size:13.5px}
+.flow-box{background:#fff;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:14px 16px;margin-bottom:12px}
+.flow-step{border:2px solid #dde3ed;border-radius:7px;padding:10px 13px;font-size:13.5px;line-height:1.7;background:#f8fbff}
+.flow-step .yr{font-weight:800;color:#0055a4;margin-right:6px}
+.flow-arrow{text-align:center;color:#0055a4;font-size:18px;line-height:1;margin:5px 0}
+.short-item{background:#fff;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:10px 13px;margin-bottom:9px}
+.short-q{font-size:14px;line-height:1.5;margin-bottom:7px}
+.short-q .q-n{font-size:15px}
+.wordlist-box{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:14px}
+.wl-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.wl-grid{display:flex;flex-wrap:wrap;gap:6px}
+.wl-item{background:#f0f5ff;border:1px solid #b3c8e8;border-radius:4px;padding:3px 10px;font-size:13px;font-weight:700;color:#001840}
+.word-bank{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:14px}
+.wb-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.people-item{display:flex;gap:8px;padding:4px 0;font-size:13px;line-height:1.5}
+.people-letter{font-weight:800;color:#0055a4;min-width:20px}
+.mc-q{padding:10px 13px;background:#fff;border-radius:7px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.mc-q-text{font-size:14px;font-weight:700;color:#222;line-height:1.5;margin-bottom:10px}
+.mc-q-num{color:#0055a4;margin-right:6px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;transition:all .15s;line-height:1.4}
+.mc-opt:hover{border-color:#0055a4}
+.mc-opt.sel{border-color:#001840;background:#f0f4ff}
+.mc-opt input[type=radio]{margin-top:2px;cursor:pointer;flex-shrink:0}
+.mc-opt label{cursor:pointer}
+.mc-letter{font-weight:800;color:#0055a4;margin-right:5px}
+.passage-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0 6px;margin-top:10px;border-top:2px dashed #d4dde8}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid #001840;background:#fff;color:#001840;transition:all .2s}
+.nav-btn:hover{background:#001840;color:#fff}
+.nav-btn.next{background:#001840;color:#fff;border-color:#001840}
+.nav-btn.next:hover{background:#0055a4;border-color:#0055a4}
+.nav-spacer{flex:1}
+mark.hl-yellow{background:#fff176;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-green{background:#b9f6ca;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-pink{background:#fce4ec;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark.hl-blue{background:#bbdefb;color:inherit;border-radius:2px;cursor:pointer;transition:filter .15s}
+mark[class^="hl-"]:hover{filter:brightness(.88)}
+.hl-toolbar{position:fixed;background:#1a1a2e;border-radius:9px;padding:7px 10px;display:none;flex-direction:row;gap:7px;align-items:center;z-index:9000;box-shadow:0 6px 24px rgba(0,0,0,.45);user-select:none}
+.hl-toolbar::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#1a1a2e;border-bottom:none}
+.hl-color{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}
+.hl-color:hover{transform:scale(1.25);border-color:#fff}
+.hl-sep{width:1px;height:18px;background:rgba(255,255,255,.2);flex-shrink:0}
+.hl-label{font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap;letter-spacing:.3px}
+.hl-erase-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+.hl-erase-btn:hover{background:rgba(255,80,80,.4);border-color:rgba(255,100,100,.6)}
+.hl-hint{background:#fffde7;border:1.5px solid #f9c333;border-radius:7px;padding:8px 12px;font-size:12px;color:#555;margin-bottom:14px;display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.hl-hint-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.hl-swatches{display:flex;gap:4px;margin-top:5px}
+.hl-swatch{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#001840;color:#fff;padding:12px 26px;border-radius:8px;font-size:13px;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;animation:fadeup .3s ease}
+@keyframes fadeup{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#confirmModal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center}
+.modal-card{background:#fff;border-radius:12px;padding:32px;width:360px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-card h2{font-size:20px;color:#001840;margin-bottom:10px}
+.modal-card p{font-size:13px;color:#666;margin-bottom:22px;line-height:1.5}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-btns button{padding:10px 24px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;border:none;transition:background .2s}
+.btn-cancel{background:#e8edf4;color:#444}
+.btn-cancel:hover{background:#d4dde8}
+.btn-confirm{background:#001840;color:#fff}
+.btn-confirm:hover{background:#0055a4}
+#timeupModal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.7);z-index:9998;align-items:center;justify-content:center}
+.timeup-card{background:#fff;border-radius:12px;padding:40px;width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.timeup-card .big{font-size:48px;margin-bottom:10px}
+.timeup-card h2{font-size:22px;color:#001840;margin-bottom:10px;font-weight:900}
+.timeup-card p{font-size:14px;color:#666;margin-bottom:24px}
+.btn-score-now{background:#e8380d;color:#fff;border:none;padding:13px 32px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;width:100%}
+.btn-score-now:hover{background:#c42d0a}
+</style>
+<style>
+mark.hl-yellow{background:#fff176}mark.hl-green{background:#b9f6ca}mark.hl-pink{background:#fce4ec}mark.hl-blue{background:#bbdefb}
+mark[class^="hl-"]{cursor:pointer;border-radius:2px;padding:0 1px}
+.hl-toolbar{position:absolute;display:none;align-items:center;gap:6px;background:#1f2937;padding:7px 10px;border-radius:10px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.hl-toolbar .hl-label{color:#fff;font-size:12px}.hl-toolbar .hl-color{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid #fff}
+.hl-toolbar .hl-sep{width:1px;height:18px;background:#666}.hl-toolbar .hl-erase-btn{background:none;border:1px solid #888;color:#fff;border-radius:6px;font-size:12px;padding:2px 8px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:10001;display:none;max-width:90vw;text-align:center}
+.notes-box{border:1px solid #b8c4d0;border-radius:8px;padding:14px 18px;background:#fbfcfe;line-height:2.15;font-size:15px}
+.notes-box h4{color:#002d72;font-size:15px;margin:6px 0 2px}.notes-box .ttl{text-align:center;font-weight:800;color:#002d72;margin-bottom:6px}
+.notes-box ul{margin:0 0 4px 20px}.notes-box li{margin:0}
+.opt-box{border:1px solid #c9d4e3;border-radius:8px;padding:10px 14px;margin:8px 0 12px;background:#f7f9fc;font-size:14px;line-height:1.7}
+.opt-box .ob-t{font-weight:800;color:#002d72;margin-bottom:4px}.opt-box .ob-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px}
+.opt-box b{color:#002d72;margin-right:6px}
+.rv{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}.rv td,.rv th{border:1px solid #d5dbe5;padding:4px 6px;text-align:left}
+.rv tr.ok td{background:#effaf1}.rv tr.no td{background:#fff1f1}
+.rel-box{margin-top:18px;padding:14px;border:1px dashed #b8c4d0;border-radius:10px;background:#fafbfd;font-size:13px;color:#555}
+.rel-box input{padding:7px 10px;border:2px solid #c5d0dd;border-radius:6px;width:180px;text-transform:uppercase}
+.rel-box button{padding:7px 14px;border:none;border-radius:6px;background:#002d72;color:#fff;font-weight:700;cursor:pointer;margin-left:6px}
+.audio-err{display:none;margin:8px 0;padding:10px 14px;border-radius:8px;background:#fdecea;color:#b3261e;font-size:14px}
+.audio-err button{margin-left:8px;padding:4px 10px;border:none;border-radius:6px;background:#b3261e;color:#fff;cursor:pointer}
+.right-panel .mc-q .mc-opt{display:flex;gap:8px;align-items:flex-start;padding:6px 10px;border-radius:8px;cursor:pointer}
+.right-panel .mc-q .mc-opt.sel{background:#e8f0fe}
+.tab-btn .tab-badge{font-size:11px;opacity:.8;margin-left:6px}
+</style>
+</head><body>
+<div id="toast"></div>
+<div id="modalDraft" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center">
+ <div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25)">
+  <div style="font-size:50px;margin-bottom:12px">💾</div><h3 style="margin:0 0 10px;font-size:20px;color:#001840">Unsaved answers found!</h3>
+  <p style="color:#444;font-size:14.5px;line-height:1.6;margin:0 0 22px">Found an unfinished attempt by <strong id="draftName"></strong> saved at <strong id="draftTime"></strong>.<br>Would you like to continue from where you left off?</p>
+  <div style="display:flex;gap:12px;justify-content:center"><button onclick="discardDraft()" style="padding:10px 22px;border:2px solid #bbb;border-radius:8px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-weight:600">Start Fresh</button>
+  <button onclick="restoreDraft()" style="padding:10px 22px;border:none;border-radius:8px;background:#001840;color:#fff;font-size:14px;cursor:pointer;font-weight:700">Restore Answers</button></div></div></div>
+<div class="hl-toolbar" id="hlToolbar"><span class="hl-label">Highlight:</span>
+<div class="hl-color" style="background:#fff176" onclick="applyHL('yellow')"></div><div class="hl-color" style="background:#b9f6ca" onclick="applyHL('green')"></div>
+<div class="hl-color" style="background:#fce4ec" onclick="applyHL('pink')"></div><div class="hl-color" style="background:#bbdefb" onclick="applyHL('blue')"></div>
+<div class="hl-sep"></div><button class="hl-erase-btn" onclick="eraseHL()">✕ Clear</button></div>
+<div id="confirmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center">
+ <div class="modal-card" style="background:#fff;border-radius:14px;padding:30px;max-width:420px;width:90%;text-align:center"><h2 style="color:#001840;margin-bottom:10px">Submit Test?</h2><p id="confirmText" style="line-height:1.7;color:#444"></p>
+ <div class="modal-btns" style="display:flex;gap:12px;justify-content:center;margin-top:18px"><button class="btn-cancel" onclick="closeConfirm()" style="padding:10px 20px;border-radius:8px;border:2px solid #bbb;background:#fff;cursor:pointer">Continue Test</button><button class="btn-confirm" onclick="submitTest()" style="padding:10px 20px;border-radius:8px;border:none;background:#001840;color:#fff;font-weight:700;cursor:pointer">Submit Now</button></div></div></div>
+<div id="timeupModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,32,.7);z-index:9998;align-items:center;justify-content:center">
+ <div class="timeup-card" style="background:#fff;border-radius:14px;padding:30px;max-width:420px;width:90%;text-align:center"><div style="font-size:54px">⏰</div><h2>Time's Up!</h2><p>Your 60 minutes have ended. Your test will now be submitted.</p><button class="btn-score-now" onclick="submitTest()" style="margin-top:14px;padding:10px 22px;border:none;border-radius:8px;background:#001840;color:#fff;font-weight:700;cursor:pointer">Submit</button></div></div>
+<div id="loginScreen"><div class="login-card login-box">
+ <div class="login-title">IELTS READING MOCK TEST</div><div class="login-sub">Huong Stella Paradigm</div>
+ <label for="fullName">Full Name</label><input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off" spellcheck="false">
+ <div class="err" id="nameErr" style="display:none;color:#c0392b;font-size:13px">Please enter your full name.</div>
+ <label for="dob">Date of Birth</label><input type="date" id="dob"><div class="err" id="dobErr" style="display:none;color:#c0392b;font-size:13px">Please enter your date of birth.</div>
+ <button class="btn-start" onclick="startExam()">Begin Test ›</button><p class="login-note">Academic Reading · 3 passages · 40 questions · 60 minutes<br>One attempt only · Results are sent to your teacher automatically</p></div></div>
+<div id="examScreen" style="display:none;flex-direction:column;height:100vh">
+ <div class="top-bar"><div class="left-info"><div class="logo">IELTS READING MOCK TEST</div><div class="sub">Test 11</div></div>
+ <div class="timer-wrap"><div><div class="timer-label">TIME REMAINING</div><div id="timerDisplay">60:00</div></div></div>
+ <button class="btn-submit" onclick="confirmSubmit()" style="display:block">SUBMIT TEST ✓</button></div>
+ <div class="tabs-bar"><button class="tab-btn active" id="tab1btn" onclick="switchTab(1)">Passage 1 · Staying young<span class="tab-badge" id="badge1">0/13</span></button><button class="tab-btn" id="tab2btn" onclick="switchTab(2)">Passage 2 · Ancient pirates<span class="tab-badge" id="badge2">0/13</span></button><button class="tab-btn" id="tab3btn" onclick="switchTab(3)">Passage 3 · Misinformation<span class="tab-badge" id="badge3">0/14</span></button><div class="student-bar" id="studentBar"></div></div>
+ <div class="passage-wrap" id="pw1" style="display:flex">
+<div class="left-panel"><div class="hl-hint"><div class="hl-hint-icon">🖊</div><div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose a colour. Click a highlight to remove it.</div></div>
+<div class="p-label">Reading Passage 1</div><div class="p-instruction">You should spend about 20 minutes on <strong>Questions 1–13</strong>, which are based on Reading Passage 1 below.</div>
+<div class="p-title">The secret of staying young</div><div class="p-text"><p>Pheidole dentata, a native ant of the south-eastern U.S., isn&#x27;t immortal. But scientists have found that it doesn&#x27;t seem to show any signs of aging. Old worker ants can do everything just as well as the youngsters, and their brains appear just as sharp. &#x27;We get a picture that these ants really don&#x27;t decline,&#x27; says Ysabel Giraldo, who studied the ants for her doctoral thesis at Boston University.</p>
+<p>Such age-defying feats are rare in the animal kingdom. Naked mole rats can live for almost 30 years and stay fit for nearly their entire lives. They can still reproduce even when old, and they never get cancer. But the vast majority of animals deteriorate with age just like people do. Like the naked mole rat, ants are social creatures that usually live in highly organised colonies. &#x27;It&#x27;s this social complexity that makes P. dentata useful for studying aging in people,&#x27; says Giraldo, now at the California Institute of Technology. Humans are also highly social, a trait that has been connected to healthier aging. By contrast, most animal studies of aging use mice, worms or fruit flies, which all lead much more isolated lives.</p>
+<p>In the lab, P. dentata worker ants typically live for around 140 days. Giraldo focused on ants at four age ranges: 20 to 22 days, 45 to 47 days, 95 to 97 days and 120 to 122 days. Unlike all previous studies, which only estimated how old the ants were, her work tracked the ants from the time the pupae became adults, so she knew their exact ages. Then she put them through a range of tests.</p>
+<p>Giraldo watched how well the ants took care of the young of the colony, recording how often each ant attended to, carried and fed them. She compared how well 20-day-old and 95-day-old ants followed the telltale scent that the insects usually leave to mark a trail to food. She tested how ants responded to light and also measured how active they were by counting how often ants in a small dish walked across a line. And she experimented with how ants react to live prey: a tethered fruit fly. Giraldo expected the older ants to perform poorly in all these tasks. But the elderly insects were all good caretakers and trail-followers—the 95-day-old ants could track the scent even longer than their younger counterparts. They all responded to light well, and the older ants were more active. And when it came to reacting to prey, the older ants attacked the poor fruit fly just as aggressively as the young ones did, flaring their mandibles or pulling at the fly&#x27;s legs.</p>
+<p>Then Giraldo compared the brains of 20-day-old and 95-day-old ants, identifying any cells that were close to death. She saw no major differences with age, nor was there any difference in the location of the dying cells, showing that age didn&#x27;t seem to affect specific brain functions. Ants and other insects have structures in their brains called mushroom bodies, which are important for processing information, learning and memory. She also wanted to see if aging affects the density of synaptic complexes within these structures—regions where neurons come together. Again, the answer was no. What was more, the old ants didn&#x27;t experience any drop in the levels of either serotonin or dopamine—brain chemicals whose decline often coincides with aging. In humans, for example, a decrease in serotonin has been linked to Alzheimer&#x27;s disease.</p>
+<p>&#x27;This is the first time anyone has looked at both behavioral and neural changes in these ants so thoroughly,&#x27; says Giraldo, who recently published the findings in the Proceedings of the Royal Society B. Scientists have looked at some similar aspects in bees, but the results of recent bee studies were mixed—some studies showed age-related declines, which biologists call senescence, and others didn&#x27;t. &#x27;For now, the study raises more questions than it answers,&#x27; Giraldo says, &#x27;including how P. dentata stays in such good shape.&#x27;</p>
+<p>Also, if the ants don&#x27;t deteriorate with age, why do they die at all? Out in the wild, the ants probably don&#x27;t live for a full 140 days thanks to predators, disease and just being in an environment that&#x27;s much harsher than the comforts of the lab. &#x27;The lucky ants that do live into old age may suffer a steep decline just before dying,&#x27; Giraldo says, but she can&#x27;t say for sure because her study wasn&#x27;t designed to follow an ant&#x27;s final moments.</p>
+<p>&#x27;It will be important to extend these findings to other species of social insects,&#x27; says Gene E. Robinson, an entomologist at the University of Illinois at Urbana-Champaign. This ant might be unique, or it might represent a broader pattern among other social bugs with possible clues to the science of aging in larger animals. Either way, it seems that for these ants, age really doesn&#x27;t matter.</p></div></div>
+<div class="right-panel"><div class="q-block"><div class="q-head"><h3>Questions 1–8</h3><div class="q-inst">Complete the notes below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div><div class="notes-box"><div class=ttl>Ysabel Giraldo's research</div><p>Focused on a total of <span class="q-n">1</span><input type="text" class="ans-input" id="q1" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> different age groups of ants, analysing</p><h4>Behaviour:</h4><ul><li>how well ants looked after their <span class="q-n">2</span><input type="text" class="ans-input" id="q2" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></li><li>their ability to locate <span class="q-n">3</span><input type="text" class="ans-input" id="q3" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> using a scent trail</li><li>the effect that <span class="q-n">4</span><input type="text" class="ans-input" id="q4" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> had on them</li><li>how <span class="q-n">5</span><input type="text" class="ans-input" id="q5" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> they attacked prey</li></ul><h4>Brains:</h4><ul><li>comparison between age and the <span class="q-n">6</span><input type="text" class="ans-input" id="q6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> of dying cells in the brains of ants</li><li>condition of synaptic complexes (areas in which <span class="q-n">7</span><input type="text" class="ans-input" id="q7" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> meet) in the brain's 'mushroom bodies'</li><li>level of two <span class="q-n">8</span><input type="text" class="ans-input" id="q8" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> in the brain associated with ageing</li></ul></div></div><hr class="divider"><div class="q-block"><div class="q-head"><h3>Questions 9–13</h3><div class="q-inst">Do the following statements agree with the information given in Reading Passage 1?</div></div><div class=q-note><strong>TRUE</strong> – if the statement agrees with the information<br><strong>FALSE</strong> – if the statement contradicts the information<br><strong>NOT GIVEN</strong> – if there is no information on this</div><div class="tfng-item" id="row9"><div class="tfng-qn">9</div><div class="tfng-txt">Pheidole dentata ants are the only known animals which remain active for almost their whole lives.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setBtn(9,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setBtn(9,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(9,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row10"><div class="tfng-qn">10</div><div class="tfng-txt">Ysabel Giraldo was the first person to study Pheidole dentata ants using precise data about the insects&#x27; ages.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setBtn(10,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setBtn(10,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(10,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row11"><div class="tfng-qn">11</div><div class="tfng-txt">The ants in Giraldo&#x27;s experiments behaved as she had predicted that they would.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setBtn(11,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setBtn(11,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(11,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row12"><div class="tfng-qn">12</div><div class="tfng-txt">The recent studies of bees used different methods of measuring age-related decline.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setBtn(12,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setBtn(12,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(12,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row13"><div class="tfng-qn">13</div><div class="tfng-txt">Pheidole dentata ants kept in laboratory conditions tend to live longer lives.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setBtn(13,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setBtn(13,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(13,'NOT GIVEN',this)">NOT GIVEN</button></div></div></div><hr class="divider"><div class="passage-nav"><span class="nav-spacer"></span><button class="nav-btn next" onclick="switchTab(2)">Passage 2 →</button></div></div></div><div class="passage-wrap" id="pw2" style="display:none">
+<div class="left-panel"><div class="hl-hint"><div class="hl-hint-icon">🖊</div><div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose a colour. Click a highlight to remove it.</div></div>
+<div class="p-label">Reading Passage 2</div><div class="p-instruction">You should spend about 20 minutes on <strong>Questions 14–26</strong>, which are based on Reading Passage 2 below.</div>
+<div class="p-title">The pirates of the ancient Mediterranean</div><div class="p-subtitle">In the first and second millennia BCE, pirates sailed around the Mediterranean, attacking ships and avoiding pursuers</div><div class="p-text"><p><span class="para-id">A</span> When one mentions pirates, an image springs to most people&#x27;s minds of a crew of misfits, daredevils and adventurers in command of a tall sailing ship in the Caribbean Sea. Yet from the first to the third millennium BCE, thousands of years before these swashbucklers began spreading fear across the Caribbean, pirates prowled the Mediterranean, raiding merchant ships and threatening vital trade routes. However, despite all efforts and the might of various ancient states, piracy could not be stopped. The situation remained unchanged for thousands of years. Only when the pirates directly threatened the interests of ancient Rome did the Roman Republic organise a massive fleet to eliminate piracy. Under the command of the Roman general Pompey, Rome eradicated piracy, transforming the Mediterranean into &#x27;Mare Nostrum&#x27; (Our Sea).</p>
+<p><span class="para-id">B</span> Although piracy in the Mediterranean is first recorded in ancient Egypt during the reign of Pharaoh Amenhotep III (c 1390-1353 BCE), it is reasonable to assume it predated this powerful civilisation. This is partly due to the great importance the Mediterranean held at this time, and partly due to its geography. While the Mediterranean region is predominantly fertile, some parts are rugged and hilly, even mountainous. In the ancient times, the inhabitants of these areas relied heavily on marine resources, including fish and salt. Most had their own boats, possessed good seafaring skills, and unsurpassed knowledge of the local coastline and sailing routes. Thus, it is not surprising that during hardships, these men turned to piracy. Geography itself further benefited the pirates, with the numerous coves along the coast providing places for them to hide their boats and strike undetected. Before the invention of ocean-going caravels in the 15th century, ships could not easily cross long distances over open water. Thus, in the ancient world most were restricted to a few well- known navigable routes that followed the coastline. Caught in a trap, a slow merchant ship laden with goods had no other option but to surrender. In addition, knowledge of the local area helped the pirates to avoid retaliation once a state fleet arrived.</p>
+<p><span class="para-id">C</span> One should also add that it was not unknown in the first and second millennia BCE for governments to resort to pirates&#x27; services, especially during wartime, employing their skills and numbers against their opponents. A pirate fleet would serve in the first wave of attack, preparing the way for the navy. Some of the regions were known for providing safe harbours to pirates, who, in return, boosted the local economy.</p>
+<p><span class="para-id">D</span> The first known record of a named group of Mediterranean pirates, made during the rule of ancient Egyptian Pharaoh Akhenaten (c 1353-1336 BCE), was in the Amarna Letters. These were extracts of diplomatic correspondence between the pharaoh and his allies, and covered many pressing issues, including piracy. It seems the pharaoh was troubled by two distinct pirate groups, the Lukka and the Sherden. Despite the Egyptian fleet&#x27;s best efforts, the pirates continued to cause substantial disruption to regional commerce. In the letters, the king of Alashiya (modern Cyprus) rejected Akhenaten&#x27;s claims of a connection with the Lukka (based in modern-day Turkey). The king assured Akhenaten he was prepared to punish any of his subjects involved in piracy.</p>
+<p><span class="para-id">E</span> The ancient Greek world&#x27;s experience of piracy was different from that of Egyptian rulers. While Egypt&#x27;s power was land-based, the ancient Greeks relied on the Mediterranean in almost all aspects of life, from trade to warfare. Interestingly, in his works the Iliad and the Odyssey, the ancient Greek writer Homer not only condones, but praises the lifestyle and actions of pirates. The opinion remained unchanged in the following centuries. The ancient Greek historian Thucydides, for instance, glorified pirates&#x27; daring attacks on ships or even cities. For Greeks, piracy was a part of everyday life. Even high-ranking members of the state were not beyond engaging in such activities. According to the Greek orator Demosthenes, in 355 BCE, Athenian ambassadors made a detour from their official travel to capture a ship sailing from Egypt, taking the wealth found onboard for themselves! The Greeks&#x27; liberal approach towards piracy does not mean they always tolerated it, but attempts to curtail piracy were hampered by the large number of pirates operating in the Mediterranean.</p>
+<p><span class="para-id">F</span> The rising power of ancient Rome required the Roman Republic to deal with piracy in the Mediterranean. While piracy was a serious issue for the Republic, Rome profited greatly from its existence. Pirate raids provided a steady source of slaves, essential for Rome&#x27;s agriculture and mining industries. But this arrangement could work only while the pirates left Roman interests alone. Pirate attacks on grain ships, which were essential to Roman citizens, led to angry voices in the Senate, demanding punishment of the culprits. Rome, however, did nothing, further encouraging piracy. By the 1st century BCE, emboldened pirates kidnapped prominent Roman dignitaries, asking for a large ransom to be paid. Their most famous hostage was none other than Julius Caesar, captured in 75 BCE.</p>
+<p><span class="para-id">G</span> By now, Rome was well aware that pirates had outlived their usefulness. The time had come for concerted action. In 67 BCE, a new law granted Pompey vast funds to combat the Mediterranean menace. Taking personal command, Pompey divided the entire Mediterranean into 13 districts, assigning a fleet and commander to each. After cleansing one district of pirates, the fleet would join another in the next district. The process continued until the entire Mediterranean was free of pirates. Although thousands of pirates died at the hands of Pompey&#x27;s troops, as a long-term solution to the problem, many more were offered land in fertile areas located far from the sea. Instead of a maritime menace, Rome got productive farmers that further boosted its economy.</p></div></div>
+<div class="right-panel"><div class="q-block"><div class="q-head"><h3>Questions 14–19</h3><div class="q-inst">Reading Passage 2 has seven paragraphs, <strong>A–G</strong>. Which paragraph contains the following information? <em>You may use any letter more than once.</em></div></div><div class="match-item"><div class="match-qn">14</div><div class="match-txt">a reference to a denial of involvement in piracy</div><select class="match-sel" id="q14"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div class="match-item"><div class="match-qn">15</div><div class="match-txt">details of how a campaign to eradicate piracy was carried out</div><select class="match-sel" id="q15"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div class="match-item"><div class="match-qn">16</div><div class="match-txt">a mention of the circumstances in which states in the ancient world would make use of pirates</div><select class="match-sel" id="q16"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div class="match-item"><div class="match-qn">17</div><div class="match-txt">a reference to how people today commonly view pirates</div><select class="match-sel" id="q17"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div class="match-item"><div class="match-qn">18</div><div class="match-txt">an explanation of how some people were encouraged not to return to piracy</div><select class="match-sel" id="q18"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div><div class="match-item"><div class="match-qn">19</div><div class="match-txt">a mention of the need for many sailing vessels to stay relatively close to land</div><select class="match-sel" id="q19"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div></div><hr class="divider"><div class="q-block"><div class="q-head"><h3>Questions 20–23</h3><div class="q-inst">Choose <strong>TWO</strong> letters, A–E, for each question.</div></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">20–21</span> Which TWO of the following statements does the writer make about inhabitants of the Mediterranean region in the ancient world?</div><label class="mc-opt"><input type="checkbox" name="q20_21" data-grp="20_21" value="A" onchange="setMulti(this,2)"><span><span class="mc-letter">A</span> They often used stolen vessels to carry out pirate attacks.</span></label><label class="mc-opt"><input type="checkbox" name="q20_21" data-grp="20_21" value="B" onchange="setMulti(this,2)"><span><span class="mc-letter">B</span> They managed to escape capture by the authorities because they knew the area so well.</span></label><label class="mc-opt"><input type="checkbox" name="q20_21" data-grp="20_21" value="C" onchange="setMulti(this,2)"><span><span class="mc-letter">C</span> They paid for information about the routes merchant ships would take.</span></label><label class="mc-opt"><input type="checkbox" name="q20_21" data-grp="20_21" value="D" onchange="setMulti(this,2)"><span><span class="mc-letter">D</span> They depended more on the sea for their livelihood than on farming.</span></label><label class="mc-opt"><input type="checkbox" name="q20_21" data-grp="20_21" value="E" onchange="setMulti(this,2)"><span><span class="mc-letter">E</span> They stored many of the goods taken in pirate attacks in coves along the coastline.</span></label></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">22–23</span> Which TWO of the following statements does the writer make about piracy and ancient Greece?</div><label class="mc-opt"><input type="checkbox" name="q22_23" data-grp="22_23" value="A" onchange="setMulti(this,2)"><span><span class="mc-letter">A</span> The state estimated that very few people were involved in piracy.</span></label><label class="mc-opt"><input type="checkbox" name="q22_23" data-grp="22_23" value="B" onchange="setMulti(this,2)"><span><span class="mc-letter">B</span> Attitudes towards piracy changed shortly after the Iliad and the Odyssey were written.</span></label><label class="mc-opt"><input type="checkbox" name="q22_23" data-grp="22_23" value="C" onchange="setMulti(this,2)"><span><span class="mc-letter">C</span> Important officials were known to occasionally take part in piracy.</span></label><label class="mc-opt"><input type="checkbox" name="q22_23" data-grp="22_23" value="D" onchange="setMulti(this,2)"><span><span class="mc-letter">D</span> Every citizen regarded pirate attacks on cities as unacceptable.</span></label><label class="mc-opt"><input type="checkbox" name="q22_23" data-grp="22_23" value="E" onchange="setMulti(this,2)"><span><span class="mc-letter">E</span> A favourable view of piracy is evident in certain ancient Greek texts.</span></label></div></div><hr class="divider"><div class="q-block"><div class="q-head"><h3>Questions 24–26</h3><div class="q-inst">Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div><div class="summary-box"><div class=sum-title>Piracy and ancient Rome</div><p style="line-height:2.3">Piracy was an issue ancient Rome had to deal with, but it also brought some benefits for Rome. For example, pirates supplied slaves that were important for Rome's industries. However, attacks on vessels transporting <span class="q-n">24</span><input type="text" class="ans-input" id="q24" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> to Rome resulted in calls for <span class="q-n">25</span><input type="text" class="ans-input" id="q25" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> for the pirates responsible. Nevertheless, piracy continued, with some pirates demanding a <span class="q-n">26</span><input type="text" class="ans-input" id="q26" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"> for the return of the Roman officials they captured.</p></div></div><hr class="divider"><div class="passage-nav"><button class="nav-btn" onclick="switchTab(1)">← Passage 1</button><button class="nav-btn next" onclick="switchTab(3)">Passage 3 →</button></div></div></div><div class="passage-wrap" id="pw3" style="display:none">
+<div class="left-panel"><div class="hl-hint"><div class="hl-hint-icon">🖊</div><div class="hl-hint-text"><strong>Highlight:</strong> Select text → choose a colour. Click a highlight to remove it.</div></div>
+<div class="p-label">Reading Passage 3</div><div class="p-instruction">You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</div>
+<div class="p-title">The persistence and peril of misinformation</div><div class="p-text"><p>Misinformation – both deliberately promoted and accidentally shared – is perhaps an inevitable part of the world in which we live, but it is not a new problem. People likely have lied to one another for roughly as long as verbal communication has existed. Deceiving others can offer an apparent opportunity to gain strategic advantage, to motivate others to action, or even to protect interpersonal bonds. Moreover, people inadvertently have been sharing inaccurate information with one another for thousands of years.</p>
+<p>However, we currently live in an era in which technology enables information to reach large audiences distributed across the globe, and thus the potential for immediate and widespread effects from misinformation now looms larger than in the past. Yet the means to correct misinformation might, over time, be found in those same patterns of mass communication and of the facilitated spread of information.</p>
+<p>The main worry regarding misinformation is its potential to unduly influence attitudes and behavior, leading people to think and act differently than they would if they were correctly informed, as suggested by the research teams of Stephan Lewandowsky of the University of Bristol and Elizabeth Marsh of Duke University, among others. In other words, we worry that misinformation might lead people to hold misperceptions (or false beliefs) and that these misperceptions, especially when they occur among large groups of people, may have detrimental, downstream consequences for health, social harmony, and the political climate.</p>
+<p>At least three observations related to misinformation in the contemporary mass-media environment warrant the attention of researchers, policy makers, and really everyone who watches television, listens to the radio, or reads information online. First of all, people who encounter misinformation tend to believe it, at least initially. Secondly, electronic and print media often do not block many types of misinformation before it appears in content available to large audiences. Thirdly, countering misinformation once it has enjoyed wide exposure can be a resource-intensive effort.</p>
+<p>Knowing what happens when people initially encounter misinformation holds tremendous importance for estimating the potential for subsequent problems. Although it is fairly routine for individuals to come across information is false, the question of exactly how – and when we mentally label information as true or false has garnered philosophical debate. The dilemma is neatly summarized by a contrast between how the 17th-century philosophers René Descartes and Baruch Spinoza described human information engagement, with conflicting predictions that only recently have been empirically tested in robust ways. Descartes argued that a person only accepts or rejects information after considering its truth or falsehood; Spinoza argued that people accept all encountered information (or misinformation) by default and then subsequently verify or reject it through a separate cognitive process. In recent decades, empirical evidence from the research teams of Erik Asp of the University of Chicago and Daniel Gilbert at Harvard University, among others, has supported Spinoza&#x27;s account: people appear to encode all new information as if it were true, even if only momentarily, and later tag the information as being either true or false, a pattern that seems consistent with the observation that mental resources for skepticism physically reside in a different part of the brain than the resources used in perceiving and encoding.</p>
+<p>What about our second observation that misinformation often can appear in electronic or print media without being preemptively blocked? In support of this, one might consider the nature of regulatory structures in the United States: regulatory agencies here tend to focus on post hoc detection of broadcast information. Organizations such as the Food and Drug Administration (FDA) offer considerable monitoring and notification functions, but these roles typically do not involve preemptive censoring. The FDA oversees direct-to-consumer prescription drug advertising, for example, and has developed mechanisms such as the &#x27;Bad Ad&#x27; program, through which people can report advertising in apparent violation of FDA guidelines on drug risks. Such programs, although laudable and useful, do not keep false advertising off the airwaves. In addition, even misinformation that is successfully corrected can continue to affect attitudes.</p>
+<p>This leads us to our third observation: a campaign to correct misinformation, even if rhetorically compelling, requires resources and planning to accomplish necessary reach and frequency. For corrective campaigns to be persuasive, audiences need to be able to comprehend them, which requires either effort to frame messages in ways that are accessible or effort to educate and sensitize audiences to the possibility of misinformation. That some audiences might be unaware of the potential for misinformation also suggests the utility of media literacy efforts as early as elementary school. Even with journalists and scholars pointing to the phenomenon of &#x27;fake news&#x27;, people do not distinguish between demonstrably false stories and those based in fact when scanning and processing written information.</p>
+<p>We live at a time when widespread misinformation is common. Yet at this time many people also are passionately developing potential solutions and remedies. The journey forward undoubtedly will be a long and arduous one. Future remedies will require not only continued theoretical consideration but also the development and maintenance of consistent monitoring tools – and a recognition among fellow members of society that claims which find prominence in the media that are insufficiently based in scientific consensus and social reality should be countered. Misinformation arises as a result of human fallibility and human information needs. To overcome the worst effects of the phenomenon, we will need coordinated efforts over time, rather than any singular one-time panacea we could hope to offer.</p></div></div>
+<div class="right-panel"><div class="q-block"><div class="q-head"><h3>Questions 27–30</h3><div class="q-inst">Choose the correct letter, <strong>A, B, C or D</strong>.</div></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">27</span> What point does the writer make about misinformation in the first paragraph?</div><label class="mc-opt"><input type="radio" name="q27" value="A" onchange="setMC(this)"><span><span class="mc-letter">A</span> Misinformation is a relatively recent phenomenon.</span></label><label class="mc-opt"><input type="radio" name="q27" value="B" onchange="setMC(this)"><span><span class="mc-letter">B</span> Some people find it easy to identify misinformation.</span></label><label class="mc-opt"><input type="radio" name="q27" value="C" onchange="setMC(this)"><span><span class="mc-letter">C</span> Misinformation changes as it is passed from one person to another.</span></label><label class="mc-opt"><input type="radio" name="q27" value="D" onchange="setMC(this)"><span><span class="mc-letter">D</span> There may be a number of reasons for the spread of misinformation.</span></label></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">28</span> What does the writer say about the role of technology?</div><label class="mc-opt"><input type="radio" name="q28" value="A" onchange="setMC(this)"><span><span class="mc-letter">A</span> It may at some point provide us with a solution to misinformation.</span></label><label class="mc-opt"><input type="radio" name="q28" value="B" onchange="setMC(this)"><span><span class="mc-letter">B</span> It could fundamentally alter the way in which people regard information.</span></label><label class="mc-opt"><input type="radio" name="q28" value="C" onchange="setMC(this)"><span><span class="mc-letter">C</span> It has changed the way in which organisations use misinformation.</span></label><label class="mc-opt"><input type="radio" name="q28" value="D" onchange="setMC(this)"><span><span class="mc-letter">D</span> It has made it easier for people to check whether information is accurate.</span></label></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">29</span> What is the writer doing in the fourth paragraph?</div><label class="mc-opt"><input type="radio" name="q29" value="A" onchange="setMC(this)"><span><span class="mc-letter">A</span> comparing the different opinions people have of misinformation</span></label><label class="mc-opt"><input type="radio" name="q29" value="B" onchange="setMC(this)"><span><span class="mc-letter">B</span> explaining how the effects of misinformation have changed over time</span></label><label class="mc-opt"><input type="radio" name="q29" value="C" onchange="setMC(this)"><span><span class="mc-letter">C</span> outlining which issues connected with misinformation are significant today</span></label><label class="mc-opt"><input type="radio" name="q29" value="D" onchange="setMC(this)"><span><span class="mc-letter">D</span> describing the attitude of policy makers towards misinformation in the media</span></label></div><div class="mc-q"><div class="mc-q-text"><span class="mc-q-num">30</span> What point does the writer make about regulation in the USA?</div><label class="mc-opt"><input type="radio" name="q30" value="A" onchange="setMC(this)"><span><span class="mc-letter">A</span> The guidelines issued by the FDA need to be simplified.</span></label><label class="mc-opt"><input type="radio" name="q30" value="B" onchange="setMC(this)"><span><span class="mc-letter">B</span> Regulation does not affect people&#x27;s opinions of new prescription drugs.</span></label><label class="mc-opt"><input type="radio" name="q30" value="C" onchange="setMC(this)"><span><span class="mc-letter">C</span> The USA has more regulatory bodies than most other countries.</span></label><label class="mc-opt"><input type="radio" name="q30" value="D" onchange="setMC(this)"><span><span class="mc-letter">D</span> Regulation fails to prevent misinformation from appearing in the media.</span></label></div></div><hr class="divider"><div class="q-block"><div class="q-head"><h3>Questions 31–36</h3><div class="q-inst">Complete the summary using the list of phrases, <strong>A–J</strong>, below.</div></div><div class="opt-box"><div class="ob-t">List of phrases</div><div class="ob-g"><div><b>A</b>constant conflict</div><div><b>B</b>additional evidence</div><div><b>C</b>different locations</div><div><b>D</b>experimental subjects</div><div><b>E</b>short period</div><div><b>F</b>extreme distrust</div><div><b>G</b>frequent exposure</div><div><b>H</b>mental operation</div><div><b>I</b>dubious reason</div><div><b>J</b>different ideas</div></div></div><div class="summary-box"><p style="line-height:2.3">Although people have <span class="q-n">31</span><select class="match-sel" id="q31"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <span class="q-n">32</span><select class="match-sel" id="q32"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <span class="q-n">33</span><select class="match-sel" id="q33"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> is involved in these stages. Recent research has provided <span class="q-n">34</span><select class="match-sel" id="q34"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <span class="q-n">35</span><select class="match-sel" id="q35"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding are in <span class="q-n">36</span><select class="match-sel" id="q36"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select> in the brain.</p></div></div><hr class="divider"><div class="q-block"><div class="q-head"><h3>Questions 37–40</h3><div class="q-inst">Do the following statements agree with the claims of the writer in Reading Passage 3?</div></div><div class=q-note><strong>YES</strong> – if the statement agrees with the claims of the writer<br><strong>NO</strong> – if the statement contradicts the claims of the writer<br><strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this</div><div class="tfng-item" id="row37"><div class="tfng-qn">37</div><div class="tfng-txt">Campaigns designed to correct misinformation will fail to achieve their purpose if people are unable to understand them.</div><div class="tfng-opts"><button class="tfng-btn" data-val="YES" onclick="setBtn(37,'YES',this)">YES</button><button class="tfng-btn" data-val="NO" onclick="setBtn(37,'NO',this)">NO</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(37,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row38"><div class="tfng-qn">38</div><div class="tfng-txt">Attempts to teach elementary school students about misinformation have been opposed.</div><div class="tfng-opts"><button class="tfng-btn" data-val="YES" onclick="setBtn(38,'YES',this)">YES</button><button class="tfng-btn" data-val="NO" onclick="setBtn(38,'NO',this)">NO</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(38,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row39"><div class="tfng-qn">39</div><div class="tfng-txt">It may be possible to overcome the problem of misinformation in a relatively short period.</div><div class="tfng-opts"><button class="tfng-btn" data-val="YES" onclick="setBtn(39,'YES',this)">YES</button><button class="tfng-btn" data-val="NO" onclick="setBtn(39,'NO',this)">NO</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(39,'NOT GIVEN',this)">NOT GIVEN</button></div></div><div class="tfng-item" id="row40"><div class="tfng-qn">40</div><div class="tfng-txt">The need to keep up with new information is hugely exaggerated in today&#x27;s world.</div><div class="tfng-opts"><button class="tfng-btn" data-val="YES" onclick="setBtn(40,'YES',this)">YES</button><button class="tfng-btn" data-val="NO" onclick="setBtn(40,'NO',this)">NO</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setBtn(40,'NOT GIVEN',this)">NOT GIVEN</button></div></div></div><hr class="divider"><div class="passage-nav"><button class="nav-btn" onclick="switchTab(2)">← Passage 2</button><button class="nav-btn next" onclick="confirmSubmit()">Submit test ✓</button></div></div></div>
+</div><div id="resultsScreen" style="display:none;min-height:100vh;background:linear-gradient(145deg,#001840,#0055a4);padding:40px 20px;overflow-y:auto">
+ <div style="background:#fff;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.4);max-width:640px;width:100%;text-align:center;padding:44px 36px;margin:auto">
+  <div style="font-size:60px;margin-bottom:14px">✅</div><h2 style="font-size:24px;font-weight:900;color:#001840;margin-bottom:10px">Test Completed!</h2>
+  <p id="resSubtitle" style="font-size:15px;color:#555;margin-bottom:22px"></p>
+  <div style="background:#f0f5ff;border-radius:10px;padding:16px 22px;margin-bottom:18px;font-size:15px;color:#333;line-height:1.8">Your results have been recorded and<br><strong>automatically sent to your teacher</strong>.<br>Answers and the answer key open only when your teacher gives the class the release code.</div>
+  <div id="emailStatus" style="font-size:14px;color:#888"></div>
+  <div class="rel-box">Release code from your teacher: <input id="relCode" type="text" autocomplete="off"><button onclick="unlockReview()">Open answers</button></div>
+  <div id="reviewBox" style="display:none;text-align:left;margin-top:14px"></div>
+ </div></div>
+<script>
+// ═══════════════ HS MOCK ENGINE v2 (data-driven, answer key encoded, one attempt, release code) ═══════════════
+const CFG = {"mode": "R", "testName": "IELTS Reading Mock Test 11", "draftKey": "ielts_reading_mock11", "doneKey": "ielts_reading_mock11_done", "salt": "314d974f398fcea4", "K": "SBMFRgMXb0RVVk0UQUlBFgcTaUgZFQZECRljRBoKFFpUE2lIGRUHRAkZY0QFCg5QEWwYRBsDFlwTYhoKCgIJQBFsGEQbAhZcE2IaBwQCE1FAQl0SXFtNRG4VGERVR1sUaBNYC1pWQA9cVxo7T0VDAxELFD8bWVETQVZWFUE4TRQRCRZeGWwWBVtcVQ8ABA1HEWwYRBsOFlwTYhogIikycRFsGEQbBgRECRljRDc3NHERbBhEGwYFRAkZY0QlJC1ndhNpSBkVBVQRAxg9QSsuYBN2fTJ8eRY7HxkaV1BHWxRoE2A2bHIWOx8ZGldXR1sUaBNwRmQbFEQCDBpcQz5DcxFsGEQbBgJECRljRCBHPBgTEwVTGw0UPRF4GjtPRUMFCxMORGIVc0RuFRhEUlxDDhNqFiYbahhGEV4KVjxXUBYJEW9GexUYRhF9GjtPRUNTAQNrVgoVDkZoG3tET0VDcRFsGEQbBQBECRljRAQXAF1dE2lIGRUGUxEDGD1BFRRaWkJcCVxZQERuFRhEUVNDDhNqFhZYWUcJXhtlSkNHUwMRCxQ/G3MWOx8ZGlRbR1sUaBN1RmQbFEQBABpcQz5DdxFsGEQbBARECRljRCdHPBgTEwdVGw0UPRF+GjtPRUMHARMORGIVfkRuFRhEUFZDDhNqFiwbahhGEQoMRFlFOhZxE2lIGRUHUxEDGD1BIENpHxEWVw8VDkZoG3tEPklBFgAGFl4ZbBY/dmoaO09FQwcLEw5EYhV6KWcZfy81IC8Wbh0URgoOFlwTYhooLEc8GBMTAFQbDRQ9EXd3MkMiKGJ2fxY5RA==", "qt": {"1": "text", "2": "text", "3": "text", "4": "text", "5": "text", "6": "text", "7": "text", "8": "text", "9": "btn", "10": "btn", "11": "btn", "12": "btn", "13": "btn", "14": "select", "15": "select", "16": "select", "17": "select", "18": "select", "19": "select", "20": "multi:20_21", "21": "multi:20_21", "22": "multi:22_23", "23": "multi:22_23", "24": "text", "25": "text", "26": "text", "27": "radio", "28": "radio", "29": "radio", "30": "radio", "31": "select", "32": "select", "33": "select", "34": "select", "35": "select", "36": "select", "37": "btn", "38": "btn", "39": "btn", "40": "btn"}, "groups": {"20_21": [20, 21], "22_23": [22, 23]}, "sections": [{"from": 1, "to": 13, "label": "Passage 1"}, {"from": 14, "to": 26, "label": "Passage 2"}, {"from": 27, "to": 40, "label": "Passage 3"}], "releaseHash": "829076944af1146da99afae4a7fd0de4f06f4ec5d17eb4ff154abef3b7e65aa8", "seconds": 3600, "audio": [], "reviewSec": 30, "meta": {"testName": "IELTS Reading Mock Test 11", "skill": "Reading", "mockNum": "11", "file": "IELTS_Reading_Mock_Test_11.html", "source": "Cambridge 14 Test 4 Passage 1 + Cambridge 19 Test 1 Passages 2-3", "draftKey": "ielts_reading_mock11", "audio": "-"}};
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
+const TEST_META = CFG.meta;
+let studentName = '', studentDOB = '', examStartTime = '', submitted = false, timerInterval = null, progressInterval = null;
+let timeLeft = CFG.seconds || 3600;
+let window_results = null;
+
+// ── key (decoded only when scoring) ──
+function _k() {
+  const b = atob(CFG.K); let s = '';
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b.charCodeAt(i) ^ CFG.salt.charCodeAt(i % CFG.salt.length));
+  return JSON.parse(decodeURIComponent(escape(s)));
+}
+// ── sha256 (for release code) ──
+function sha256(ascii) {
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  const mp = Math.pow, mw = mp(2, 32); let res = '', words = [], al = ascii.length * 8, h = [], k = [], pc = 0, ic = {};
+  for (let c = 2; pc < 64; c++) { if (!ic[c]) { for (let i = 0; i < 313; i += c) ic[i] = c; h[pc] = (mp(c, .5) * mw) | 0; k[pc++] = (mp(c, 1 / 3) * mw) | 0; } }
+  h = h.slice(0, 8); ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+  for (let i = 0; i < ascii.length; i++) { const j = ascii.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+  words[words.length] = ((al / mw) | 0); words[words.length] = al;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16), oh = h; h = h.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2], a = h[0], e = h[4];
+      const t1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h); h[4] = (h[4] + t1) | 0;
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + oh[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; res += ((b < 16) ? 0 : '') + b.toString(16); }
+  return res;
+}
+const norm = s => (s || '').toString().trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’‘]/g, "'");
+
+// ── student answer readers ──
+function readQ(n) {
+  const t = CFG.qt[n];
+  if (t === 'text' || t === 'select') { const el = document.getElementById('q' + n); return el ? el.value : ''; }
+  if (t === 'btn') { const b = document.querySelector('#row' + n + ' .sel'); return b ? b.dataset.val : ''; }
+  if (t === 'radio') { const r = document.querySelector('input[name="q' + n + '"]:checked'); return r ? r.value : ''; }
+  return '';
+}
+function readGroup(g) { return Array.from(document.querySelectorAll('input[data-grp="' + g + '"]:checked')).map(x => x.value); }
+function isAnswered(n) {
+  const t = CFG.qt[n];
+  if (t && t.startsWith('multi:')) { const g = t.slice(6); const sel = readGroup(g); const idx = CFG.groups[g].indexOf(n); return sel.length > idx; }
+  return !!norm(readQ(n));
+}
+
+// ── scoring ──
+function scoreAll() {
+  const KEY = _k(); const details = {}; const scores = {};
+  CFG.sections.forEach((s, i) => scores[i + 1] = 0);
+  const secOf = n => CFG.sections.findIndex(s => n >= s.from && n <= s.to) + 1;
+  const done = {};
+  for (let n = 1; n <= 40; n++) {
+    const t = CFG.qt[n];
+    if (t && t.startsWith('multi:')) {
+      const g = t.slice(6); if (done[g]) continue; done[g] = 1;
+      const nums = CFG.groups[g], key = KEY['g' + g], sel = readGroup(g);
+      const over = sel.length > nums.length;
+      const hits = over ? [] : sel.filter(x => key.includes(x));
+      nums.forEach((q, i) => {
+        const ok = !over && i < hits.length;
+        details[q] = { student: sel.slice().sort().join('+') || '—', correct: key.slice().sort().join('+'), ok };
+        if (ok) scores[secOf(q)]++;
+      });
+      continue;
+    }
+    const st = readQ(n), acc = KEY[n] || [];
+    const ok = acc.some(a => norm(a) === norm(st));
+    details[n] = { student: st || '—', correct: acc[0] || '', ok };
+    if (ok) scores[secOf(n)]++;
+  }
+  const raw = Object.values(scores).reduce((a, b) => a + b, 0);
+  return { scores, details, raw, band: getBand(raw) };
+}
+const BAND_TABLE = CFG.mode === 'L'
+  ? [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]]
+  : [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]];
+function getBand(raw) { for (const [m, b] of BAND_TABLE) if (raw >= m) return b.toFixed(1); return raw >= 1 ? '2.0' : '0.0'; }
+
+// ── draft ──
+function collectInputs() {
+  const o = {};
+  document.querySelectorAll('#examScreen input[type=text]').forEach(e => { if (e.id) o[e.id] = e.value; });
+  document.querySelectorAll('#examScreen select').forEach(e => { if (e.id) o[e.id] = e.value; });
+  document.querySelectorAll('#examScreen input[type=radio]:checked, #examScreen input[type=checkbox]:checked').forEach(e => { o['chk:' + e.name + ':' + e.value] = 1; });
+  document.querySelectorAll('#examScreen .tfng-btn.sel').forEach(b => { o['btn:' + b.closest('.tfng-item').id] = b.dataset.val; });
+  return o;
+}
+function saveDraft() {
+  if (submitted || !studentName) return;
+  try { localStorage.setItem(CFG.draftKey, JSON.stringify({ name: studentName, dob: studentDOB, timeLeft, inputs: collectInputs(), savedAt: new Date().toISOString(), mode: CFG.mode })); } catch (e) { }
+}
+let _dt = null; function saveDraftDebounced() { clearTimeout(_dt); _dt = setTimeout(saveDraft, 1500); }
+function clearDraft() { try { localStorage.removeItem(CFG.draftKey); } catch (e) { } }
+function applyInputs(o) {
+  Object.entries(o || {}).forEach(([k, v]) => {
+    if (k.startsWith('chk:')) { const [, name, val] = k.split(':'); const el = document.querySelector('input[name="' + name + '"][value="' + val + '"]'); if (el) { el.checked = true; el.dispatchEvent(new Event('change')); } }
+    else if (k.startsWith('btn:')) { const row = document.getElementById(k.slice(4)); if (row) row.querySelectorAll('.tfng-btn').forEach(b => b.classList.toggle('sel', b.dataset.val === v)); }
+    else { const el = document.getElementById(k); if (el) el.value = v; }
+  });
+}
+function checkDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CFG.draftKey) || 'null'); if (!d || !d.name) return;
+    document.getElementById('draftName').textContent = d.name;
+    document.getElementById('draftTime').textContent = new Date(d.savedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('modalDraft').style.display = 'flex';
+  } catch (e) { }
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CFG.draftKey) || 'null');
+    document.getElementById('modalDraft').style.display = 'none'; if (!d) return;
+    document.getElementById('fullName').value = d.name || ''; document.getElementById('dob').value = d.dob || '';
+    startExam(true);
+    if (CFG.mode === 'R' && d.timeLeft > 0) timeLeft = d.timeLeft;
+    applyInputs(d.inputs); updateBadge();
+  } catch (e) { document.getElementById('modalDraft').style.display = 'none'; }
+}
+function discardDraft() { clearDraft(); document.getElementById('modalDraft').style.display = 'none'; }
+document.addEventListener('input', saveDraftDebounced);
+document.addEventListener('change', () => { saveDraftDebounced(); updateBadge(); });
+window.addEventListener('beforeunload', e => { if (studentName && !submitted) { saveDraft(); e.preventDefault(); return e.returnValue = ''; } });
+
+// ── one attempt ──
+function doneRecord() { try { return JSON.parse(localStorage.getItem(CFG.doneKey) || 'null'); } catch (e) { return null; } }
+window.addEventListener('load', () => {
+  const d = doneRecord();
+  if (d) { showDoneScreen(d); return; }
+  checkDraft(); setInterval(saveDraft, 30000);
+});
+function showDoneScreen(d) {
+  document.getElementById('loginScreen').style.display = 'none';
+  const s = document.getElementById('resultsScreen'); s.style.display = 'block';
+  document.getElementById('resSubtitle').textContent = (d.name || '') + ' · submitted ' + (d.date || '');
+  document.getElementById('emailStatus').textContent = 'This test has already been submitted on this device. One attempt only.';
+}
+
+// ── login ──
+function startExam(fromDraft) {
+  const name = document.getElementById('fullName').value.trim(), dob = document.getElementById('dob').value;
+  const ne = document.getElementById('nameErr'), de = document.getElementById('dobErr');
+  if (ne) ne.style.display = name ? 'none' : 'block'; if (de) de.style.display = dob ? 'none' : 'block';
+  if (!name || !dob) return;
+  studentName = name; studentDOB = dob; examStartTime = new Date().toLocaleDateString('en-GB');
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('examScreen').style.display = 'flex';
+  const sb = document.getElementById('studentBar'); if (sb) sb.textContent = '👤 ' + studentName;
+  if (CFG.mode === 'R') { startTimer(); showToast('Good luck, ' + studentName.split(' ')[0] + '! You have 60 minutes.'); switchTab(1); }
+  else listeningReady();
+}
+
+// ── tabs ──
+function switchTab(n) {
+  const btn = document.getElementById('tab' + n + 'btn'); if (!btn || btn.classList.contains('locked')) return;
+  CFG.sections.forEach((s, i) => {
+    const k = i + 1, pw = document.getElementById('pw' + k);
+    pw.style.display = k === n ? (CFG.mode === 'R' ? 'flex' : 'block') : 'none';
+    document.getElementById('tab' + k + 'btn').classList.toggle('active', k === n);
+  });
+  window.scrollTo(0, 0);
+}
+function updateBadge() {
+  CFG.sections.forEach((s, i) => {
+    let c = 0; for (let n = s.from; n <= s.to; n++) if (isAnswered(n)) c++;
+    const b = document.getElementById('badge' + (i + 1)); if (b) b.textContent = c + '/' + (s.to - s.from + 1);
+    document.getElementById('tab' + (i + 1) + 'btn').classList.toggle('complete', c === s.to - s.from + 1);
+  });
+}
+function setBtn(n, val, el) { document.querySelectorAll('#row' + n + ' .tfng-btn').forEach(b => b.classList.toggle('sel', b === el)); saveDraftDebounced(); updateBadge(); }
+function setMC(el) { const grp = el.closest('.mc-q'); grp.querySelectorAll('.mc-opt').forEach(l => { const c = l.querySelector('input').checked; l.classList.toggle('sel', c); l.classList.toggle('selected', c); }); updateBadge(); }
+function setMulti(el, max) {
+  const grp = el.closest('.mc-q'); const checks = grp.querySelectorAll('input[type=checkbox]');
+  if (Array.from(checks).filter(c => c.checked).length > max) { el.checked = false; showToast('Choose ' + (max === 2 ? 'TWO' : 'THREE') + ' letters only.', 1800); }
+  grp.querySelectorAll('.mc-opt').forEach(l => { const c = l.querySelector('input').checked; l.classList.toggle('sel', c); l.classList.toggle('selected', c); }); updateBadge();
+}
+
+// ── reading timer ──
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--; const m = Math.floor(timeLeft / 60), s = timeLeft % 60, d = document.getElementById('timerDisplay');
+    d.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); d.className = '';
+    if (timeLeft <= 300) d.classList.add('warn'); if (timeLeft <= 60) d.classList.add('danger');
+    if (timeLeft <= 0) { clearInterval(timerInterval); d.textContent = '00:00'; document.getElementById('timeupModal').style.display = 'flex'; }
+  }, 1000);
+}
+function confirmSubmit() {
+  let un = 0; for (let n = 1; n <= 40; n++) if (!isAnswered(n)) un++;
+  document.getElementById('confirmText').innerHTML = (CFG.mode === 'R' ? 'Time remaining: <strong>' + String(Math.floor(timeLeft / 60)).padStart(2, '0') + ':' + String(timeLeft % 60).padStart(2, '0') + '</strong><br>' : '') + 'Unanswered questions: <strong>' + un + '</strong><br>You cannot change your answers after submitting.';
+  document.getElementById('confirmModal').style.display = 'flex';
+}
+function closeConfirm() { document.getElementById('confirmModal').style.display = 'none'; }
+
+// ── listening audio flow ──
+let audios = {};
+function listeningReady() {
+  CFG.audio.forEach((f, i) => { const a = new Audio(f); a.preload = 'auto'; a.addEventListener('error', () => audioError(i + 1)); audios[i + 1] = a; });
+  CFG.sections.forEach((s, i) => document.getElementById('tab' + (i + 1) + 'btn').classList.remove('locked'));
+  switchTab(1); setPhase('READY · PART 1');
+}
+function setPhase(t) { const p = document.getElementById('phaseBadge'); if (p) p.textContent = t; }
+function fmt(s) { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60), x = Math.floor(s % 60); return m + ':' + (x < 10 ? '0' : '') + x; }
+function audioError(part) {
+  const box = document.getElementById('audioErr' + part); if (!box) return;
+  box.style.display = 'block'; box.innerHTML = '⚠ Audio file <b>' + CFG.audio[part - 1] + '</b> could not be loaded. It must be in the same folder as this test file. <button onclick="retryAudio(' + part + ')">Retry</button>';
+}
+function retryAudio(part) { const a = audios[part]; document.getElementById('audioErr' + part).style.display = 'none'; a.load(); a.play().then(() => { }).catch(() => audioError(part)); }
+function startAudio(part) {
+  const a = audios[part]; if (!a) return;
+  const pb = document.getElementById('playBtn' + part); if (pb) { pb.disabled = true; pb.textContent = '▶ Playing…'; }
+  const st = document.getElementById('part' + part + 'Status'); if (st) st.textContent = '▶ Playing…';
+  switchTab(part); setPhase('PLAYING PART ' + part);
+  document.getElementById('audioIndicator').style.display = 'flex';
+  clearInterval(progressInterval);
+  progressInterval = setInterval(() => {
+    const d = a.duration || 1, c = a.currentTime;
+    const bar = document.getElementById('progress' + part), tm = document.getElementById('audioTime' + part);
+    if (bar) bar.style.width = (c / d * 100) + '%'; if (tm) tm.textContent = fmt(c) + ' / ' + fmt(d);
+  }, 500);
+  a.addEventListener('seeking', () => { if (Math.abs(a.currentTime - (a._lt || 0)) > 1) a.currentTime = a._lt || 0; });
+  a.addEventListener('timeupdate', () => { a._lt = a.currentTime; });
+  a.addEventListener('pause', () => { if (!a.ended && !submitted) a.play().catch(() => { }); });
+  a.addEventListener('ended', () => { clearInterval(progressInterval); const _s = document.getElementById('part' + part + 'Status') || document.getElementById('playBtn' + part); if (_s) _s.textContent = '✓ Finished'; document.getElementById('audioIndicator').style.display = 'none'; startReview(part); }, { once: true });
+  a.play().catch(() => audioError(part));
+}
+function startReview(part) {
+  const banner = document.getElementById('reviewBanner' + part), cd = document.getElementById('reviewCountdown' + part);
+  if (part === CFG.sections.length) return startFinalReview();
+  if (banner) banner.classList.add('show');
+  let t = CFG.reviewSec; cd.textContent = t; setPhase('REVIEW PART ' + part);
+  timerInterval = setInterval(() => {
+    t--; cd.textContent = t;
+    if (t <= 0) { clearInterval(timerInterval); banner.classList.remove('show'); setPhase('STARTING PART ' + (part + 1) + '…'); switchTab(part + 1); setTimeout(() => startAudio(part + 1), 1500); }
+  }, 1000);
+}
+function startFinalReview() {
+  setPhase('FINAL REVIEW'); const td = document.getElementById('timerDisplay'); td.style.display = 'flex';
+  document.getElementById('submitBtn').classList.add('show');
+  let t = 120;
+  const upd = () => { const c = document.getElementById('timerCircle'); c.textContent = fmt(t); c.classList.toggle('urgent', t <= 10); };
+  upd(); timerInterval = setInterval(() => { t--; upd(); if (t <= 0) { clearInterval(timerInterval); submitTest(); } }, 1000);
+}
+
+// ── submit ──
+function submitTest() {
+  if (submitted) return;
+  clearInterval(timerInterval); clearInterval(progressInterval);
+  Object.values(audios).forEach(a => { try { a.pause(); } catch (e) { } });
+  ['confirmModal', 'timeupModal'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  const r = scoreAll(); submitted = true; window_results = r; clearDraft();
+  try { localStorage.setItem(CFG.doneKey, JSON.stringify({ name: studentName, date: new Date().toLocaleString('en-GB'), r: { raw: r.raw, band: r.band, details: r.details } })); } catch (e) { }
+  document.getElementById('examScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+  document.getElementById('resSubtitle').textContent = studentName + ' · ' + new Date().toLocaleDateString('en-GB');
+  setTimeout(sendToTeacher, 800);
+}
+
+// ── release code → answer review ──
+function unlockReview() {
+  const code = document.getElementById('relCode').value.trim().toUpperCase();
+  if (sha256(code) !== CFG.releaseHash) { showToast('Release code not correct.', 2200); return; }
+  const d = doneRecord();
+  const box = document.getElementById('reviewBox');
+  if (!window_results && d && d.r) window_results = d.r;
+  if (!window_results) return;
+  const KEY = _k(); let h = '<table class="rv"><tr><th>Q</th><th>Your answer</th><th>Correct answer</th></tr>';
+  for (let n = 1; n <= 40; n++) {
+    const x = window_results.details[n]; if (!x) continue;
+    const t = CFG.qt[n]; const corr = (t && t.startsWith('multi:')) ? x.correct : (KEY[n] || []).join(' / ');
+    h += '<tr class="' + (x.ok ? 'ok' : 'no') + '"><td>' + n + '</td><td>' + esc(x.student) + '</td><td>' + esc(corr) + '</td></tr>';
+  }
+  box.innerHTML = '<p><b>Score: ' + window_results.raw + '/40 · Band ' + window_results.band + '</b></p>' + h + '</table>'; box.style.display = 'block';
+}
+function esc(s) { return (s || '').toString().replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ── PDF + send ──
+function pdfSafe(s) {
+  if (!s) return '';
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\x20-\x7E]/g, '');
+}
+function buildPDFDoc() {
+  const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const W = 210, H = 297, M = 18, CW = W - 2 * M, nm = pdfSafe(studentName), r = window_results;
+  doc.setFillColor(0, 45, 114); doc.rect(0, 0, W, 36, 'F'); doc.setFillColor(200, 164, 0); doc.rect(0, 36, W, 1.5, 'F');
+  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(19); doc.text(CFG.testName, W / 2, 13, { align: 'center' });
+  doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text('Student Result Report  ·  Huong Stella Paradigm', W / 2, 22, { align: 'center' });
+  doc.setFontSize(9); doc.text('Date: ' + examStartTime, W / 2, 30, { align: 'center' });
+  let y = 45; doc.setFillColor(240, 244, 252); doc.setDrawColor(0, 45, 114); doc.roundedRect(M, y, CW, 22, 2, 2, 'FD');
+  doc.setTextColor(40, 40, 40); doc.setFontSize(10);
+  [['Full Name', nm], ['Date of Birth', studentDOB ? new Date(studentDOB).toLocaleDateString('en-GB') : ''], ['Test Date', examStartTime], ['Test', CFG.testName]].forEach((x, i) => {
+    const rx = M + 5 + (i < 2 ? 0 : CW / 2), ry = y + 8 + (i % 2) * 8; doc.setFont('helvetica', 'bold'); doc.text(x[0] + ': ', rx, ry);
+    const lw = doc.getTextWidth(x[0] + ': '); doc.setFont('helvetica', 'normal'); doc.text(x[1], rx + lw, ry);
+  });
+  y += 28; doc.setFillColor(0, 45, 114); doc.roundedRect(M, y, CW, 26, 4, 4, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold');
+  doc.setFontSize(26); doc.text('Score: ' + r.raw + ' / 40', W / 2, y + 12, { align: 'center' });
+  doc.setFontSize(13); doc.text('Band: ' + r.band + '  ·  ' + Math.round(r.raw / 40 * 100) + '%', W / 2, y + 21, { align: 'center' }); y += 32;
+  const n = CFG.sections.length, cw = (CW - (n - 1) * 4) / n;
+  CFG.sections.forEach((s, i) => {
+    const x = M + i * (cw + 4); doc.setFillColor(240, 244, 248); doc.roundedRect(x, y, cw, 18, 3, 3, 'F');
+    doc.setTextColor(0, 51, 102); doc.setFontSize(7); doc.setFont('helvetica', 'bold'); doc.text(s.label + ' (Q' + s.from + '-' + s.to + ')', x + cw / 2, y + 5, { align: 'center' });
+    doc.setFontSize(15); doc.text(r.scores[i + 1] + '/' + (s.to - s.from + 1), x + cw / 2, y + 14, { align: 'center' });
+  });
+  y += 24;
+  CFG.sections.forEach(s => {
+    if (y > 250) { doc.addPage(); y = 15; }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(0, 51, 102); doc.text(s.label + ' (Q' + s.from + '-' + s.to + ')', M, y); y += 6;
+    const cols = 5, cw2 = CW / cols, rh = 9; let idx = 0;
+    for (let q = s.from; q <= s.to; q++, idx++) {
+      const d = r.details[q]; const col = idx % cols, row = Math.floor(idx / cols), x = M + col * cw2, yy = y + row * rh;
+      doc.setFillColor(d.ok ? 232 : 255, d.ok ? 245 : 235, d.ok ? 232 : 235); doc.rect(x, yy - 5, cw2 - 1, rh - 1, 'F');
+      doc.setTextColor(d.ok ? 30 : 180, d.ok ? 110 : 30, d.ok ? 40 : 30); doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+      doc.text('Q' + q + ': ' + pdfSafe(d.student).substring(0, 12), x + 2, yy);
+      if (!d.ok) { doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.text('> ' + pdfSafe(d.correct).substring(0, 16), x + 2, yy + 3.5); }
+    }
+    y += Math.ceil((s.to - s.from + 1) / cols) * rh + 6;
+  });
+  const tp = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= tp; p++) { doc.setPage(p); doc.setFillColor(0, 45, 114); doc.rect(0, H - 11, W, 11, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(8); doc.text(CFG.testName + '  ·  Huong Stella Paradigm  ·  ' + nm, M, H - 4); doc.text('Page ' + p + ' of ' + tp, W - M, H - 4, { align: 'right' }); }
+  return doc;
+}
+function setEmailStatus(m, c) { const e = document.getElementById('emailStatus'); if (e) { e.textContent = m; e.style.color = c || '#888'; } }
+function sendToTeacher() {
+  const r = window_results; if (!r) return;
+  let pdf = ''; try { pdf = buildPDFDoc().output('datauristring').split(',')[1]; } catch (e) { }
+  setEmailStatus('✉ Sending results to teacher…', '#888');
+  const sc = {}; CFG.sections.forEach((s, i) => sc[i + 1] = r.scores[i + 1]); if (CFG.sections.length === 3) sc[4] = '—';
+  fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ name: studentName, dob: studentDOB, date: examStartTime, testName: CFG.testName, raw: r.raw, band: String(r.band), pct: Math.round(r.raw / 40 * 100), scores: sc, details: r.details, pdf }) })
+    .then(x => x.json()).then(res => setEmailStatus(res.status === 'ok' ? '✅ Results sent to teacher successfully.' : '❌ Send failed: ' + res.message, res.status === 'ok' ? '#27ae60' : '#c0392b'))
+    .catch(err => setEmailStatus('❌ Could not connect: ' + err, '#c0392b'));
+}
+
+// ── highlight (passage / question area) ──
+let _savedRange = null;
+function hlScope(el) { return el && el.closest(CFG.mode === 'R' ? '.left-panel' : '.tab-content'); }
+document.addEventListener('mouseup', e => {
+  if (e.target.closest('#hlToolbar')) return;
+  if (!hlScope(e.target) || e.target.closest('input,select,button,textarea')) { hideHL(); return; }
+  const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.toString().trim()) { hideHL(); return; }
+  const range = sel.getRangeAt(0); _savedRange = range.cloneRange();
+  const rect = range.getBoundingClientRect(), bar = document.getElementById('hlToolbar'); bar.style.display = 'flex';
+  const bw = bar.offsetWidth || 230; let left = rect.left + rect.width / 2 - bw / 2; left = Math.max(8, Math.min(left, window.innerWidth - bw - 8));
+  let top = rect.top - 52 + window.scrollY; if (top < 8) top = rect.bottom + 10 + window.scrollY; bar.style.left = left + 'px'; bar.style.top = top + 'px';
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('#hlToolbar')) hideHL(); });
+function hideHL() { const b = document.getElementById('hlToolbar'); if (b) b.style.display = 'none'; }
+function wrapTextNodes(range, color) {
+  const root = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (range.intersectsNode(n) && !n.parentNode.closest('input,select,button,textarea') && n.nodeValue.trim()) ? 1 : 2 });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    let s = 0, e = n.nodeValue.length; if (n === range.startContainer) s = range.startOffset; if (n === range.endContainer) e = range.endOffset;
+    if (e <= s) return; const mid = n.splitText(s); mid.splitText(e - s);
+    const m = document.createElement('mark'); m.className = 'hl-' + color; m.title = 'Click to remove highlight';
+    m.addEventListener('click', function (ev) { ev.stopPropagation(); const p = this.parentNode; while (this.firstChild) p.insertBefore(this.firstChild, this); p.removeChild(this); p.normalize(); });
+    mid.parentNode.insertBefore(m, mid); m.appendChild(mid);
+  });
+}
+function applyHL(color) { if (!_savedRange) return; try { wrapTextNodes(_savedRange, color); } catch (e) { } window.getSelection().removeAllRanges(); hideHL(); _savedRange = null; }
+function eraseHL() {
+  if (_savedRange) { const sc = hlScope(_savedRange.commonAncestorContainer.nodeType === 3 ? _savedRange.commonAncestorContainer.parentNode : _savedRange.commonAncestorContainer); if (sc) sc.querySelectorAll('mark[class^="hl-"]').forEach(m => { if (_savedRange.intersectsNode(m)) { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); } }); }
+  window.getSelection().removeAllRanges(); hideHL();
+}
+
+// ── anti-cheat ──
+['copy', 'cut', 'paste', 'drop'].forEach(ev => document.addEventListener(ev, e => {
+  if (e.target.closest && (e.target.closest('#loginScreen') || e.target.id === 'relCode')) return;
+  e.preventDefault(); showToast('Copy and paste are turned off during the test.', 1800);
+}, true));
+document.addEventListener('contextmenu', e => { if (!e.target.closest('#loginScreen')) e.preventDefault(); });
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  const c = e.ctrlKey || e.metaKey, k = (e.key || '').toLowerCase();
+  if (c && (k === 'f' || k === 'g' || k === 'u' || k === 'p' || k === 's')) { e.preventDefault(); showToast('🔒 This shortcut is disabled during the test.', 2000); return; }
+  if (c && e.shiftKey && k === 'r') {
+    e.preventDefault(); if (!confirm('Register "' + TEST_META.testName + '" in Test Map?')) return;
+    fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action: 'registerTest' }, TEST_META)) }).then(r => r.json()).then(res => alert(res.status === 'ok' ? '✅ Registered' : '❌ ' + (res.message || 'Error'))).catch(err => alert('❌ ' + err));
+  }
+});
+function showToast(msg, ms) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms || 3000); }
+
+</script>
+</body></html>

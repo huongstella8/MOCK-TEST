@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Mock – Oct 2026 Test 1</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;overflow:hidden}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-card{background:#fff;border-radius:16px;padding:44px 40px 36px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.login-title{font-size:20px;font-weight:800;color:#002d72;text-align:center;margin-bottom:4px}
+.login-sub{font-size:13px;color:#888;text-align:center;margin-bottom:16px}
+.login-card label{display:block;font-size:11px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.login-card input{width:100%;padding:13px 15px;border:2px solid #dde2ea;border-radius:9px;font-size:15px;margin-bottom:18px;font-family:inherit;color:#222;outline:none}
+.login-card input:focus{border-color:#0057b7;box-shadow:0 0 0 3px rgba(0,87,183,.12)}
+.btn-start{width:100%;padding:15px;background:#002d72;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase}
+.btn-start:hover{background:#0057b7}
+.login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
+.err{color:#dc3545;font-size:12px;margin-top:-12px;margin-bottom:10px;display:none}
+#examScreen{display:none;flex-direction:column;height:100vh}
+.sticky-top{position:sticky;top:0;z-index:100}
+.top-bar{background:#001840;color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.top-bar .logo{font-size:16px;font-weight:900;letter-spacing:1px}
+.top-bar .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.timer-label{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+#timerDisplay{font-size:26px;font-weight:900;font-family:monospace;letter-spacing:3px;color:#fff}
+#timerDisplay.warn{color:#ffd700}
+#timerDisplay.danger{color:#ff4444;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.btn-submit{background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:rgba(255,255,255,.28);color:#fff}
+.tabs-nav{background:#00264d;display:flex;align-items:flex-end;padding:0 22px;height:46px;gap:4px}
+.tab-btn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65);border:none;padding:7px 18px;border-radius:6px 6px 0 0;font-size:12px;font-weight:700;cursor:pointer;height:38px;display:inline-flex;align-items:center;gap:7px}
+.tab-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.tab-btn.active{background:#fff;color:#001840}
+.tab-btn.complete{color:#8ef5a0}
+.student-bar{margin-left:auto;align-self:center;color:rgba(255,255,255,.55);font-size:11px}
+.passage-wrap{display:flex;flex:1;overflow:hidden;height:calc(100vh - 104px)}
+.left-panel{flex:0 0 55%;max-width:55%;border-right:3px solid #d4dde8;overflow-y:auto;padding:26px 30px;background:#fff;font-size:14.5px;line-height:1.85;color:#1a1a1a}
+.right-panel{flex:0 0 45%;max-width:45%;overflow-y:auto;padding:22px 20px;background:#f5f7fa}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#b0c4de;border-radius:3px}
+.p-label{font-size:11px;font-weight:800;color:#0055a4;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.p-instruction{font-size:12.5px;font-style:italic;color:#555;background:#f0f5ff;border-left:3px solid #0055a4;padding:9px 13px;border-radius:0 5px 5px 0;margin-bottom:18px;line-height:1.5}
+.p-title{font-size:21px;font-weight:900;color:#001840;text-align:center;margin-bottom:14px}
+.p-text p{margin-bottom:13px}
+.p-text .para-id{font-weight:900;color:#0055a4;margin-right:8px;font-size:14px}
+.q-block{margin-bottom:26px}
+.q-head{background:#001840;color:#fff;padding:10px 15px;border-radius:7px;margin-bottom:12px}
+.q-head h3{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.q-head .q-inst{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:4px;font-style:italic;line-height:1.4}
+.q-note{font-size:13px;font-style:italic;color:#555;background:#fff;border-left:3px solid #0055a4;padding:8px 12px;border-radius:0 5px 5px 0;margin-bottom:12px;line-height:1.5}
+.q-note strong{color:#001840}
+hr.divider{border:none;border-top:2px dashed #d4dde8;margin:20px 0}
+.tfng-item,.yng-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.tfng-qn,.yng-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:1px}
+.tfng-txt,.yng-txt{flex:1;font-size:14px;line-height:1.5}
+.tfng-opts,.yng-opts{display:flex;gap:5px;flex-shrink:0}
+.tfng-btn,.yng-btn{padding:5px 8px;border:2px solid #dde3ed;border-radius:5px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;white-space:nowrap}
+.tfng-btn:hover,.yng-btn:hover{border-color:#0055a4;color:#0055a4}
+.tfng-btn.sel,.yng-btn.sel{background:#001840;color:#fff;border-color:#001840}
+.match-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.match-qn{font-weight:800;color:#0055a4;min-width:24px;font-size:15px;padding-top:2px}
+.match-txt{flex:1;font-size:14px;line-height:1.5}
+.match-sel{border:2px solid #dde3ed;border-radius:5px;padding:5px 8px;font-size:14px;font-weight:700;color:#001840;cursor:pointer;outline:none;min-width:64px}
+.match-sel:focus{border-color:#0055a4}
+.q-n{font-weight:800;color:#0055a4;margin-right:4px}
+.ans-input{border:none;border-bottom:2px solid #0055a4;background:transparent;font-size:14px;width:150px;padding:2px 4px;color:#001840;outline:none;font-family:inherit}
+.ans-input:focus{border-bottom-color:#e8380d}
+.flow-box{background:#fff;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:14px 16px;margin-bottom:12px}
+.flow-step{border:2px solid #dde3ed;border-radius:7px;padding:9px 12px;font-size:13.5px;line-height:1.6;background:#f8fbff}
+.flow-arrow{text-align:center;color:#0055a4;font-size:17px;margin:4px 0}
+.summary-box{font-size:14px;line-height:2.1;background:#fff;padding:14px 16px;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px}
+.summary-box p{margin-bottom:9px;line-height:2.1}
+.headings-box,.endings-box,.word-bank{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:12px}
+.hb-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.head-item,.end-item{display:flex;gap:8px;padding:4px 0;font-size:13px;line-height:1.5;border-bottom:1px solid #f0f4f8}
+.head-item:last-child,.end-item:last-child{border-bottom:none}
+.head-num,.end-letter{font-weight:800;color:#0055a4;flex-shrink:0;min-width:26px}
+.mc-q{padding:10px 13px;background:#fff;border-radius:7px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.mc-q-text{font-size:14px;font-weight:700;color:#222;line-height:1.5;margin-bottom:10px}
+.mc-q-num{color:#0055a4;margin-right:6px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;line-height:1.4}
+.mc-opt:hover{border-color:#0055a4}
+.mc-opt.sel{border-color:#001840;background:#f0f4ff}
+.mc-opt input{margin-top:2px;flex-shrink:0}
+.mc-letter{font-weight:800;color:#0055a4;margin-right:5px}
+.chk-group{background:#fff;border-radius:7px;padding:4px 6px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:8px}
+.chk-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;line-height:1.4}
+.chk-opt:hover{border-color:#0055a4}
+.chk-opt.sel{border-color:#001840;background:#f0f4ff}
+.chk-opt input{margin-top:2px;flex-shrink:0}
+.q-hint{font-size:12px;color:#777;margin:2px 2px 10px}
+.passage-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;margin-top:8px;border-top:2px dashed #d4dde8}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid #001840;background:#fff;color:#001840}
+.nav-btn:hover{background:#001840;color:#fff}
+.nav-btn.next{background:#001840;color:#fff}
+.nav-btn.next:hover{background:#0055a4;border-color:#0055a4}
+.nav-spacer{flex:1}
+mark.hl-yellow{background:#fff176;border-radius:2px;cursor:pointer}
+mark.hl-green{background:#b9f6ca;border-radius:2px;cursor:pointer}
+mark.hl-pink{background:#fce4ec;border-radius:2px;cursor:pointer}
+mark.hl-blue{background:#bbdefb;border-radius:2px;cursor:pointer}
+mark[class^="hl-"]:hover{filter:brightness(.88)}
+.hl-toolbar{position:fixed;background:#1a1a2e;border-radius:9px;padding:7px 10px;display:none;flex-direction:row;gap:7px;align-items:center;z-index:9000;box-shadow:0 6px 24px rgba(0,0,0,.45);user-select:none}
+.hl-toolbar::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#1a1a2e;border-bottom:none}
+.hl-color{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}
+.hl-color:hover{transform:scale(1.25);border-color:#fff}
+.hl-sep{width:1px;height:18px;background:rgba(255,255,255,.2)}
+.hl-label{font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap}
+.hl-erase-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.hl-erase-btn:hover{background:rgba(255,80,80,.4)}
+.hl-hint{background:#fffde7;border:1.5px solid #f9c333;border-radius:7px;padding:7px 12px;font-size:12px;color:#555;margin-bottom:14px;display:flex;align-items:center;gap:8px;line-height:1.5}
+.hl-swatches{display:inline-flex;gap:4px}
+.hl-swatch{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#001840;color:#fff;padding:12px 26px;border-radius:8px;font-size:13px;z-index:9998;display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center}
+.modal-card{background:#fff;border-radius:12px;padding:32px;width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-card h2{font-size:20px;color:#001840;margin-bottom:10px}
+.modal-card p{font-size:13px;color:#666;margin-bottom:22px;line-height:1.5}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-btns button{padding:10px 24px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;border:none}
+.btn-cancel{background:#e8edf4;color:#444}
+.btn-confirm{background:#001840;color:#fff}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="hl-toolbar" id="hlToolbar">
+  <span class="hl-label">Highlight:</span>
+  <div class="hl-color" style="background:#fff176" onclick="applyHL('yellow')"></div>
+  <div class="hl-color" style="background:#b9f6ca" onclick="applyHL('green')"></div>
+  <div class="hl-color" style="background:#fce4ec" onclick="applyHL('pink')"></div>
+  <div class="hl-color" style="background:#bbdefb" onclick="applyHL('blue')"></div>
+  <div class="hl-sep"></div>
+  <button class="hl-erase-btn" onclick="eraseHL()">✕ Clear</button>
+</div>
+
+<!-- DRAFT MODAL -->
+<div id="modalDraft" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25)">
+    <div style="font-size:50px;margin-bottom:12px">💾</div>
+    <h3 style="margin:0 0 10px;font-size:20px;color:#001840">Unsaved answers found!</h3>
+    <p style="color:#444;font-size:14.5px;line-height:1.6;margin:0 0 22px">Found an unfinished attempt by <strong id="draftName"></strong> saved at <strong id="draftTime"></strong>.<br>Continue from where you left off?</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button onclick="discardReadingDraft()" style="padding:10px 22px;border:2px solid #bbb;border-radius:8px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-weight:600">Start Fresh</button>
+      <button onclick="restoreReadingDraft()" style="padding:10px 22px;border:none;border-radius:8px;background:#001840;color:#fff;font-size:14px;cursor:pointer;font-weight:700">Restore Answers</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal">
+  <div class="modal-card"><h2>Submit Test?</h2><p>You still have <strong id="timeLeft"></strong> remaining. Are you sure you want to submit now?</p>
+  <div class="modal-btns"><button class="btn-cancel" onclick="closeConfirm()">Continue</button><button class="btn-confirm" onclick="submitTest()">Submit Now</button></div></div>
+</div>
+<div id="timeupModal" class="modal">
+  <div class="modal-card"><div style="font-size:48px;margin-bottom:10px">⏰</div><h2>Time's Up!</h2><p>Your 60 minutes have ended. Your test will be submitted automatically.</p>
+  <button class="btn-confirm" style="width:100%;padding:13px" onclick="submitTest()">View My Results</button></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-title">IELTS MIDTERM TEST · READING</div>
+    <div class="login-sub">Huong Stella Paradigm</div>
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off" spellcheck="false">
+    <div class="err" id="nameErr">Please enter your full name.</div>
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob">
+    <div class="err" id="dobErr">Please enter your date of birth.</div>
+    <button class="btn-start" onclick="startExam()">Begin Test ›</button>
+    <p class="login-note">Reading Module · 3 Passages · 40 Questions · 60 minutes<br>Results are sent to your teacher automatically</p>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examScreen">
+  <div class="sticky-top">
+    <div class="top-bar">
+      <div><div class="logo">IELTS READING MOCK · OCT 2026 · TEST 1</div><div class="sub">Huong Stella Paradigm</div></div>
+      <div style="text-align:center"><div class="timer-label">TIME REMAINING</div><div id="timerDisplay">60:00</div></div>
+      <button class="btn-submit" onclick="confirmSubmit()">SUBMIT TEST ✓</button>
+    </div>
+    <div class="tabs-nav">
+      <button class="tab-btn active" id="tab1btn" onclick="switchTab(1)">Passage 1 · Roman Rhône</button>
+      <button class="tab-btn" id="tab2btn" onclick="switchTab(2)">Passage 2 · Talbot Park</button>
+      <button class="tab-btn" id="tab3btn" onclick="switchTab(3)">Passage 3 · John Franklin</button>
+      <div class="student-bar" id="studentBar"></div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 1 ===== -->
+  <div class="passage-wrap" id="pw1">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 1</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 1–13</strong>, which are based on Reading Passage 1 below.</div>
+      <div class="p-title">A River Reveals Its Roman Past</div>
+      <div class="p-text">
+        <p>2,000 years ago, the town of Arles, in what is now south-western France, was a busy gateway to the area of the Roman Empire known as Gaul. Goods from all over the Mediterranean were transferred there to barges – long, shallow riverboats – then pulled up the Rhône river to supply the northern half of the great empire. Today, Arles is a small, quiet place, and the Rhône is polluted and mostly ignored.</p>
+        <p>Archaeologist Luc Long is a native of Arles. He had already worked on sunken ships all over the Mediterranean when, in 1986, a friend persuaded him to dive for the first time in his home river. Long reluctantly agreed. The two men entered the river on a chilly November morning, when the water was around 8°C, thick, cloudy and foul-smelling. They could see no more than a metre ahead through the murky water. At a depth of about six metres, Long saw a sunken truck. To his surprise, he discovered an ancient Roman jar – known as an amphora – on the driver's seat. These containers were used throughout the Roman Empire to transport olive oil, fish sauce, and other products. When empty, they would simply be discarded. Within a short time the divers found themselves swimming over a vast field of amphorae. Long had never seen so many intact ones, and he has been mapping this Roman rubbish dump ever since.</p>
+        <p>For the first 20 years or so, no one paid much attention to what Long was doing. When, in 2004, one of his colleagues came across a 34-metre-long Roman barge, Long doubted that there would ever be enough money available to raise it. In 2007, Long handed over the study of this wreck – which he named Arles-Rhône 3 – to three younger archaeologists, and continued his survey of the rest of the dump, around 50 metres upstream. This was where he started finding pieces of the Roman town of Arles, including statues. Word began to leak out. The French customs police warned Long that antiquities thieves might be watching his operation. So when his divers found a two-metre statue of the god Neptune, they brought it to the surface at night.</p>
+        <p>Before the diving season was over, divers had discovered a rare marble bust of the Roman emperor Julius Caesar. An exhibition was built around the statue, and news of it spread around the world. 'The exhibition's success was astonishing,' said Claude Sintes, director of Arles' local antiquities museum, where the exhibition was held. 'When a modest town like ours gets 400,000 visitors, the politicians understood that the economic return was strong.' By the autumn of 2010, the Caesar exhibition was nearing its end, and some politicians were looking for more culture to invest in, because the European Union had designated the region around Arles a 2013 European Capital of Culture. Suddenly nine million euros became available to build a new wing on the museum and put a Roman barge into it. There was just one small problem. The project would need to be completed by 2013. That meant the barge needed to be extracted by the end of the diving season in 2011. This was because although the wood of the boat had suffered no microbial decay, water had filled its cells, leaving the whole structure soft and spongy. If that were to evaporate, the boat would collapse. The solution was to bathe the wood for months in a polymer called polyethylene glycol, then freeze-dry it in small sections – gradually infusing it with the polymer before extracting the water. The process would take nearly two years.</p>
+        <p>So there was only one diving season to extract the boat from the Rhône. 'We thought the project was doomed to fail,' said Benoît Poinard, a professional diver and the site foreman. Normally, Poinard explained, the Rhône is safe for diving only from late June to October; otherwise the current is too strong. Only three or four months would not be enough to excavate Arles-Rhône 3. Then 2011 arrived. It hardly snowed in the Alps that winter and that spring it barely rained. The Rhône's current was so gentle that the team got in the water by early May. The team worked straight into November, losing only a single week to bad weather – and completed the job. 'Two hours after we finished,' Poinard said, 'the Rhône became undiveable for the whole winter.'</p>
+        <p>When Arles-Rhône 3 sank, it was carrying 33 tons of stone for building work. It had come from a quarry just north of Arles, and was probably heading towards a construction site further down the river. The boat was pointed upstream, though, rather than downstream, indicating it had been moored at the quay when it sank. A flash flood had probably swamped it. As soon as the flood subsided, the barge would have been covered in a coating of fine clay no more than 20 cm thick. This was where the archaeologists discovered the personal effects that the crew had left on the boat, including cooking utensils and plates. When the restorers were taking the boat apart, they also found a silver coin sealed between two planks of wood; it had been put there to bring good luck. And it did – 2,000 years later. Arles-Rhône 3 was able to take its place in the new wing of the museum, on schedule, just over two years after re-emerging from the cloudy depths of the Rhône.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 1–6</h3><div class="q-inst">Do the following statements agree with the information given in Reading Passage 1?</div></div>
+        <div class="q-note"><strong>TRUE</strong> – if the statement agrees with the information<br><strong>FALSE</strong> – if the statement contradicts the information<br><strong>NOT GIVEN</strong> – if there is no information on this</div>
+        <div class="tfng-item" id="row1"><div class="tfng-qn">1</div><div class="tfng-txt">In 1986 Luc Long had been looking for an opportunity to dive in the Rhône for some time.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(1,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(1,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(1,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row2"><div class="tfng-qn">2</div><div class="tfng-txt">Long and his friend were the first divers to find Roman remains in the Rhône.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(2,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(2,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(2,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row3"><div class="tfng-qn">3</div><div class="tfng-txt">Long's work in the Rhône attracted immediate interest.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(3,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(3,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(3,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row4"><div class="tfng-qn">4</div><div class="tfng-txt">It was thought that the Neptune statue would be of interest to thieves.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(4,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(4,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(4,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row5"><div class="tfng-qn">5</div><div class="tfng-txt">Benoît Poinard doubted that the barge could be raised in one diving season.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(5,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(5,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(5,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row6"><div class="tfng-qn">6</div><div class="tfng-txt">The restorers were surprised to discover a silver coin in the barge.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(6,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(6,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(6,'NOT GIVEN',this)">NG</button></div></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 7–13</h3><div class="q-inst">Complete the notes below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div>
+        <div class="q-note" style="text-align:center;font-weight:700;color:#001840">The Roman barge Arles-Rhône 3</div>
+        <div class="summary-box">
+          <p>The barge was 34 metres long and was found by one of Long's <span class="q-n">7</span><input type="text" class="ans-input" id="q7" placeholder="......" oninput="updateBadge()" spellcheck="false"> in 2004.</p>
+          <p>The wood had not decayed, but water had filled its cells, making the structure soft and <span class="q-n">8</span><input type="text" class="ans-input" id="q8" placeholder="......" oninput="updateBadge()" spellcheck="false">.</p>
+          <p>Normally, the Rhône is safe for diving only from late June to <span class="q-n">9</span><input type="text" class="ans-input" id="q9" placeholder="......" oninput="updateBadge()" spellcheck="false">.</p>
+          <p>In 2011, because it hardly snowed in the Alps, the river's <span class="q-n">10</span><input type="text" class="ans-input" id="q10" placeholder="......" oninput="updateBadge()" spellcheck="false"> was very gentle.</p>
+          <p>The diving team lost only one <span class="q-n">11</span><input type="text" class="ans-input" id="q11" placeholder="......" oninput="updateBadge()" spellcheck="false"> to bad weather.</p>
+          <p>The barge was carrying 33 tons of <span class="q-n">12</span><input type="text" class="ans-input" id="q12" placeholder="......" oninput="updateBadge()" spellcheck="false"> for building work.</p>
+          <p>Under the floorboards, restorers found a silver <span class="q-n">13</span><input type="text" class="ans-input" id="q13" placeholder="......" oninput="updateBadge()" spellcheck="false">.</p>
+        </div>
+        <div class="passage-nav"><span class="nav-spacer"></span><button class="nav-btn next" onclick="switchTab(2)">Passage 2 &nbsp;→</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 2 ===== -->
+  <div class="passage-wrap" id="pw2" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 2</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 14–26</strong>, which are based on Reading Passage 2 below.</div>
+      <div class="p-title">A New Look For Talbot Park</div>
+      <div class="p-text">
+        <p>Talbot Park, a housing project in Auckland, New Zealand, was once described as a ghetto, troubled by high rates of crime and vandalism. However, it has just been rebuilt at a cost of $48 million and the project reflects some new thinking about urban design.</p>
+        <p><span class="para-id">A</span>The new Talbot Park is immediately eye-catching because the buildings look quite different to other state-housing projects in Auckland. 'There is no reason why state housing should look cheap in my view,' says architect Neil Cotton, one of the design team. 'In fact, I was anticipating a backlash by those who objected to the quality of what is provided with government money.' The tidy brick and wood apartments and townhouses would not look out of place in some of the city's most affluent suburbs, and this is a central theme of the Talbot Park philosophy.</p>
+        <p><span class="para-id">B</span>Talbot Park is a triangle of government-owned land, which in the early 1960s was developed for state housing built around a linear garden that ran through the middle. Initially, there was a strong sense of neighbourliness. Former residents recall how the garden played a big part in their childhoods — a place where kids came together to play softball, cricket and bullrush. 'We had respect for our neighbours and addressed them by title — Mr and Mrs so-and-so,' recalls Georgie Thompson, who grew up there in the 1960s.</p>
+        <p><span class="para-id">C</span>Exactly what went wrong with Talbot Park is unclear. The community began to change in the late 1970s as more immigrants moved in. The new arrivals didn't always integrate with the community and a 'them and us' mentality developed. In the process, standards dropped and the neighbourhood began to look shabbier. The buildings themselves were also deteriorating and becoming run-down, petty crime was on the rise and the garden was considered unsafe. In 2002, Housing New Zealand decided the properties needed upgrading. The question was, how to avoid repeating the mistakes of the past?</p>
+        <p><span class="para-id">D</span>One controversial aspect of the upgrade is that the new development has actually made the density of housing in Talbot Park greater, putting 52 more homes on the same site. Doing this required a fresh approach that can be summed up as 'mix and match'. The first priority was to mix up the housing by employing a variety of plans by different architects: some of the accommodation is free-standing houses, some semi-detached, some low-level, multi-apartment blocks. By doing this, the development avoids the uniform appearance of so many state-housing projects, which residents complain denies them any sense of individual identity. The next goal was to prevent overspending by using efficient designs to maximise the sense of space from minimum room sizes. There was also a no-frills, industrial approach to kitchens, bathrooms and flooring, to optimise durability and ensure the project did not go over budget. Architecturally, the buildings are relatively conservative: fairly plain houses standing in a small garden. There's a slight reflection of the traditional Pacific beach house (a fale) but it's not over-played. 'It seems to us that low-cost housing is about getting as much amenity as you can for the money,' says architect Michael Thompson. Another key aspect of the 'mix and match' approach is openness: one that not only lets residents see what is going on but also lets them know they are seen. The plan ensures there are no cul-de-sacs or properties hidden from view, that the gardens are not enclosed by trees and that most boundary fences are see-through — a community contained but without walls.</p>
+        <p><span class="para-id">E</span>The population today is cosmopolitan: 50% Pacific Islanders, 20% Māori, 15% Asian, 10% New Zealand European and the rest composed of immigrants from Russia, Ukraine and Iran. 'It was important that the buildings were sufficiently flexible to cater for the needs of people from a wide variety of cultural backgrounds,' explains designer James Lundy.</p>
+        <p><span class="para-id">F</span>Despite the quality of the buildings, however, there should be no doubt that Talbot Park and its surrounding suburb of Tāmaki are low socio-economic areas. Of the 5,000 houses there, 55% are state houses, 28% privately owned (compared to about 65% nationally) and 17% private rental. The area has a high density of households with incomes in the $5,000 to $15,000 range and very few with an income over $70,000. That's in sharp contrast to the more affluent suburbs in Auckland.</p>
+        <p><span class="para-id">G</span>Another important part of the new development is what Housing New Zealand calls 'intensive tenancy management'. Opponents of the project call it social control. 'The focus is on frequent inspections and setting clear guidelines and boundaries regarding the sort of behaviour we expect from tenants,' says Graham Bodman, Housing New Zealand's regional manager. The result is a code of sometimes strict rules: no loud parties after 10 pm; no washing hung over balcony rails; and a requirement to mow lawns and keep the property tidy. The Tenancy Manager walks the site every day, knows everyone by name and deals with problems quickly. 'It's all based on the intensification,' says project manager Stuart Bracey. 'We acknowledge that if you are going to ask people to live in these quite tightly-packed communities, you have to actually help them to get to know each other by organising morning teas and street barbecues.' So far it seems to be working and many involved in the project believe Talbot Park represents the way forward for state housing.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 14–20</h3><div class="q-inst">Reading Passage 2 has seven paragraphs, <strong>A–G</strong>. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, <strong>i–x</strong>.</div></div>
+        <div class="headings-box">
+          <div class="hb-title">List of Headings</div>
+          <div class="head-item"><span class="head-num">i</span> Some of the problems that developed at Talbot Park</div>
+          <div class="head-item"><span class="head-num">ii</span> Where the residents lived while the work was being completed</div>
+          <div class="head-item"><span class="head-num">iii</span> The ethnic makeup of the new Talbot Park</div>
+          <div class="head-item"><span class="head-num">iv</span> The unexpectedly high standard of the housing</div>
+          <div class="head-item"><span class="head-num">v</span> Financial hardship in Talbot Park and a neighbouring community</div>
+          <div class="head-item"><span class="head-num">vi</span> The experiences of one family living at Talbot Park today</div>
+          <div class="head-item"><span class="head-num">vii</span> How to co-ordinate and assist the people who live at Talbot Park</div>
+          <div class="head-item"><span class="head-num">viii</span> Raising the money to pay for the makeover</div>
+          <div class="head-item"><span class="head-num">ix</span> A close community in the original Talbot Park development</div>
+          <div class="head-item"><span class="head-num">x</span> Details of the style of buildings used in the makeover</div>
+        </div>
+        <div class="match-item"><div class="match-qn">14</div><div class="match-txt">Paragraph A</div><select class="match-sel" id="q14" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">15</div><div class="match-txt">Paragraph B</div><select class="match-sel" id="q15" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">16</div><div class="match-txt">Paragraph C</div><select class="match-sel" id="q16" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">17</div><div class="match-txt">Paragraph D</div><select class="match-sel" id="q17" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">18</div><div class="match-txt">Paragraph E</div><select class="match-sel" id="q18" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">19</div><div class="match-txt">Paragraph F</div><select class="match-sel" id="q19" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+        <div class="match-item"><div class="match-qn">20</div><div class="match-txt">Paragraph G</div><select class="match-sel" id="q20" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option></select></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 21–23</h3><div class="q-inst">Look at the following people (Questions 21–23) and the list of ideas below. Match each person with the correct idea, <strong>A–F</strong>.</div></div>
+        <div class="endings-box">
+          <div class="hb-title">List of Ideas</div>
+          <div class="end-item"><span class="end-letter">A</span> Good tenant management involves supervision and regulation.</div>
+          <div class="end-item"><span class="end-letter">B</span> State housing must be built at minimum expense to the public.</div>
+          <div class="end-item"><span class="end-letter">C</span> Organising social events helps tenants to live close together.</div>
+          <div class="end-item"><span class="end-letter">D</span> Mixed-race communities require adaptable and responsive designs.</div>
+          <div class="end-item"><span class="end-letter">E</span> Complaints were expected about the high standard of the development.</div>
+          <div class="end-item"><span class="end-letter">F</span> Too many rules and regulations will cause resentment from tenants.</div>
+        </div>
+        <div class="match-item"><div class="match-qn">21</div><div class="match-txt">James Lundy</div><select class="match-sel" id="q21" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">22</div><div class="match-txt">Graham Bodman</div><select class="match-sel" id="q22" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+        <div class="match-item"><div class="match-qn">23</div><div class="match-txt">Stuart Bracey</div><select class="match-sel" id="q23" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 24–26</h3><div class="q-inst">Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div>
+        <div class="q-note" style="text-align:center;font-weight:700;color:#001840">The 'mix and match' strategy</div>
+        <div class="summary-box">
+          <p>One aspect of the Talbot Park project that some critics are concerned about is that the higher <span class="q-n">24</span><input type="text" class="ans-input" id="q24" placeholder="......" oninput="updateBadge()" spellcheck="false"> of accommodation would lead to the old social problems returning.</p>
+          <p>To prevent this, a team of various <span class="q-n">25</span><input type="text" class="ans-input" id="q25" placeholder="......" oninput="updateBadge()" spellcheck="false"> worked on the project to ensure the buildings were not uniform.</p>
+          <p>Further, they created pleasant, functional interiors that could still be built within their <span class="q-n">26</span><input type="text" class="ans-input" id="q26" placeholder="......" oninput="updateBadge()" spellcheck="false">.</p>
+        </div>
+        <div class="passage-nav"><button class="nav-btn" onclick="switchTab(1)">← Passage 1</button><button class="nav-btn next" onclick="switchTab(3)">Passage 3 &nbsp;→</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 3 ===== -->
+  <div class="passage-wrap" id="pw3" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 3</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</div>
+      <div class="p-title">John Franklin and the Quality of Slowness</div>
+      <div class="p-text">
+        <p><span class="para-id">A</span>The English explorer and writer John Franklin (1786–1847) joined the Navy at the age of 14, and fought at the battle of Trafalgar. When peace came, he turned his attention to Arctic exploration, and in particular to solving the conundrum of the Northwest Passage, a mythical clear-water route through the ice which would, if it existed, link the Pacific Ocean on America's West Coast with the Atlantic on its East. The first expedition Franklin led to the Arctic was an arduous overland journey lasting from 1819 to 1822, in which he and his twenty-strong team covered 8,880 kilometres on foot. Their expedition was a triumph of surveying – they managed to chart hundreds of kilometres of previously unknown coastline – but food ran out on their journey back to civilisation, and the men were forced to eat their belts and their boots (which they boiled up to make leather soup).</p>
+        <p><span class="para-id">B</span>There followed a career as a travel writer and public speaker ('the man who ate his boots' was Franklin's tag-line). Then in 1845, Franklin set off back to the Arctic with two ships – the Erebus and the Terror – and 129 men. Nothing was heard of them for 14 years, although more than 30 expeditions were dispatched in search of them. Eventually it was discovered that Franklin and all his team had perished after their ships were trapped in the ice.</p>
+        <p><span class="para-id">C</span>In his personal correspondence and published memoirs, Franklin comes across as a man dedicated to the external duties of war and exploration, who kept introspection and self-analysis to a minimum. His blandness makes him an amenably malleable subject for a novelist, and Sten Nadolny has taken full advantage of this in his book. Most important, Nadolny has endowed John Franklin with a defining trait for which there is no historical evidence: Langsamkeit ('slowness', or 'calmness').</p>
+        <p><span class="para-id">D</span>Slowness influences not only Franklin's behaviour, but also his vision, his thought and his speech. The opening scene of The Discovery of Slowness depicts Franklin as a young boy, failing to catch a ball because his reaction time is too slow. Despite the bullying of his peers, Franklin resolves not to fall into step with 'their way of doing things'. For Nadolny, Franklin's fascination with the Arctic stems from his desire to find an environment suited to his peculiar slowness. He describes Franklin as a boy dreaming of the 'time without hours and days' which exists in the far north, a place 'where nobody would find him too slow'.</p>
+        <p><span class="para-id">E</span>Ice is a slow mover. The compressed blue ice inside an Alpine crevasse will have fallen as snow several decades earlier. Polar pack ice takes at least two years to form. The film of crystals which first appears on the surface of the sea thickens into a silkily pliant layer called nilas; this in turn consolidates into young ice, which then deepens during several seasons to become pack. Ice demands a corresponding patience from those who venture onto it. The explorers who have thrived at high latitudes and at high altitudes haven't usually been men of great speed. They have tended instead to demonstrate unusual self-possession, a considerable capacity for boredom, and a talent for the uncomplaining endurance of suffering.</p>
+        <p><span class="para-id">F</span>These were all qualities which the historical Franklin possessed in abundance, and so Nadolny's exaggeration of them isn't unreasonable. Even as an adult, Franklin's slowness of thought means that he is unable to speak fluently, so he learns by heart 'entire fleets of words and batteries of responses', and speaks a languid, bric-à-brac language. In the Navy, his method of thinking first and acting later initially provokes mockery from his fellow sailors. But Franklin persists in doing things his way, and gradually earns the respect of those around him. To a commodore who tells him to speed up his report of an engagement, he replies: 'When I tell something, sir, I use my own rhythm.' A lieutenant says approvingly of him: 'Because Franklin is so slow, he never loses time.'</p>
+        <p><span class="para-id">G</span>Nadolny also brings his central metaphor of slowness to bear on the novel's language. The chapters describing Franklin's early years are a medley of separate fragments, rhetorical questions, associative jumps and exclamation marks. In the later sections recounting Franklin's first Arctic expedition, Nadolny brilliantly sets the narrative pace to the rhythms of the frozen landscape, and to the 'slowness which is bred by hunger'.</p>
+        <p><span class="para-id">H</span>Since it was first published in Germany in 1983, The Discovery of Slowness has sold more than a million copies and been translated into 15 languages. It has been adopted as a manual and manifesto by European pressure groups and institutions representing causes as diverse as sustainable development, management science and motoring policy, even becoming involved in the debate about speed limits on German roads. The various groups that have taken the novel up have one thing in common: a dislike of the high-speed culture of Post-modernity. Nadolny's Franklin appeals to them because he is immune to 'the compulsion to be constantly occupied', and to the idea that 'someone was better if he could do the same thing fast'. It's easy to see where the attraction lies for those in management. The novel is crammed with quotations about time-efficiency, punctiliousness and profitability: 'What did "too late" mean? They hadn't waited for it long enough, that's what it meant.'</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 27–31</h3><div class="q-inst">Reading Passage 3 has eight paragraphs, <strong>A–H</strong>. Which paragraph contains the following information? Write the correct letter, <strong>A–H</strong>.</div></div>
+        <div class="match-item"><div class="match-qn">27</div><div class="match-txt">a summary of Franklin's occupation in the period before his first expedition</div><select class="match-sel" id="q27" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+        <div class="match-item"><div class="match-qn">28</div><div class="match-txt">a reference to a feature of Franklin's character in Nadolny's novel that has no definite basis in fact</div><select class="match-sel" id="q28" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+        <div class="match-item"><div class="match-qn">29</div><div class="match-txt">a connection between the central theme of the novel and an environmental process</div><select class="match-sel" id="q29" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+        <div class="match-item"><div class="match-qn">30</div><div class="match-txt">a reference to the widespread appeal of Nadolny's novel</div><select class="match-sel" id="q30" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+        <div class="match-item"><div class="match-qn">31</div><div class="match-txt">a summary of events following Franklin's return from his first expedition</div><select class="match-sel" id="q31" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 32–35</h3><div class="q-inst">Complete the summary using the list of words, <strong>A–L</strong>, below. Write the correct letter, <strong>A–L</strong>.</div></div>
+        <div class="endings-box">
+          <div class="hb-title">List of Words</div>
+          <div class="end-item"><span class="end-letter">A</span> a bully &nbsp;·&nbsp; <span class="end-letter">B</span> discoveries &nbsp;·&nbsp; <span class="end-letter">C</span> educational &nbsp;·&nbsp; <span class="end-letter">D</span> family</div>
+          <div class="end-item"><span class="end-letter">E</span> isolation &nbsp;·&nbsp; <span class="end-letter">F</span> an outsider &nbsp;·&nbsp; <span class="end-letter">G</span> personality &nbsp;·&nbsp; <span class="end-letter">H</span> problems</div>
+          <div class="end-item"><span class="end-letter">I</span> remoteness &nbsp;·&nbsp; <span class="end-letter">J</span> a scholar &nbsp;·&nbsp; <span class="end-letter">K</span> sporting &nbsp;·&nbsp; <span class="end-letter">L</span> timelessness</div>
+        </div>
+        <div class="summary-box">
+          <p>Little is known from Franklin's correspondence and published writings about his <span class="q-n">32</span><select class="match-sel" id="q32" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option></select>.</p>
+          <p>The author, Nadolny, suggests that Franklin's whole life can be explained by the quality of 'slowness'. He begins the book by showing how this affects the young Franklin's <span class="q-n">33</span><select class="match-sel" id="q33" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option></select> activities, and makes him become <span class="q-n">34</span><select class="match-sel" id="q34" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option></select>.</p>
+          <p>As a child, it is the quality of <span class="q-n">35</span><select class="match-sel" id="q35" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option></select> that attracts Franklin to the Arctic.</p>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 36–40</h3><div class="q-inst">Choose the correct letter, <strong>A, B, C or D</strong>.</div></div>
+        <div class="mc-q">
+          <div class="mc-q-text"><span class="mc-q-num">36</span> In paragraph E, the writer describes different types of ice in order to illustrate</div>
+          <label class="mc-opt" id="q36A"><input type="radio" name="q36" value="A" onchange="setMC(36,'A')"> <span><span class="mc-letter">A</span> the extreme conditions that Polar explorers have to face.</span></label>
+          <label class="mc-opt" id="q36B"><input type="radio" name="q36" value="B" onchange="setMC(36,'B')"> <span><span class="mc-letter">B</span> the unusual quality of the beauty of Polar regions.</span></label>
+          <label class="mc-opt" id="q36C"><input type="radio" name="q36" value="C" onchange="setMC(36,'C')"> <span><span class="mc-letter">C</span> the vital importance of preserving the Arctic environment.</span></label>
+          <label class="mc-opt" id="q36D"><input type="radio" name="q36" value="D" onchange="setMC(36,'D')"> <span><span class="mc-letter">D</span> the personal qualities required of an explorer in Arctic conditions.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">37</span> What is said about the way Franklin communicates?</div>
+          <label class="mc-opt" id="q37A"><input type="radio" name="q37" value="A" onchange="setMC(37,'A')"> <span><span class="mc-letter">A</span> He expresses a very limited range of ideas.</span></label>
+          <label class="mc-opt" id="q37B"><input type="radio" name="q37" value="B" onchange="setMC(37,'B')"> <span><span class="mc-letter">B</span> He is only willing to discuss things he is familiar with.</span></label>
+          <label class="mc-opt" id="q37C"><input type="radio" name="q37" value="C" onchange="setMC(37,'C')"> <span><span class="mc-letter">C</span> He uses words and phrases that he has previously memorised.</span></label>
+          <label class="mc-opt" id="q37D"><input type="radio" name="q37" value="D" onchange="setMC(37,'D')"> <span><span class="mc-letter">D</span> He is only fluent when talking about naval matters.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">38</span> How does the attitude of the other sailors change towards Franklin?</div>
+          <label class="mc-opt" id="q38A"><input type="radio" name="q38" value="A" onchange="setMC(38,'A')"> <span><span class="mc-letter">A</span> They no longer notice his slowness.</span></label>
+          <label class="mc-opt" id="q38B"><input type="radio" name="q38" value="B" onchange="setMC(38,'B')"> <span><span class="mc-letter">B</span> They start to copy his approach to work.</span></label>
+          <label class="mc-opt" id="q38C"><input type="radio" name="q38" value="C" onchange="setMC(38,'C')"> <span><span class="mc-letter">C</span> They begin to recognise his efforts to overcome his problems.</span></label>
+          <label class="mc-opt" id="q38D"><input type="radio" name="q38" value="D" onchange="setMC(38,'D')"> <span><span class="mc-letter">D</span> They eventually appreciate his good qualities.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">39</span> The chapters of The Discovery of Slowness which describe Franklin's early years contain</div>
+          <label class="mc-opt" id="q39A"><input type="radio" name="q39" value="A" onchange="setMC(39,'A')"> <span><span class="mc-letter">A</span> text from a wide variety of sources.</span></label>
+          <label class="mc-opt" id="q39B"><input type="radio" name="q39" value="B" onchange="setMC(39,'B')"> <span><span class="mc-letter">B</span> short, disconnected pieces of text.</span></label>
+          <label class="mc-opt" id="q39C"><input type="radio" name="q39" value="C" onchange="setMC(39,'C')"> <span><span class="mc-letter">C</span> descriptions of the Arctic landscape.</span></label>
+          <label class="mc-opt" id="q39D"><input type="radio" name="q39" value="D" onchange="setMC(39,'D')"> <span><span class="mc-letter">D</span> information about other explorers like Franklin.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">40</span> The Discovery of Slowness has achieved widespread popularity because</div>
+          <label class="mc-opt" id="q40A"><input type="radio" name="q40" value="A" onchange="setMC(40,'A')"> <span><span class="mc-letter">A</span> it reflects many people's concern about one aspect of modern life.</span></label>
+          <label class="mc-opt" id="q40B"><input type="radio" name="q40" value="B" onchange="setMC(40,'B')"> <span><span class="mc-letter">B</span> it offers achievable solutions to many of the problems of today.</span></label>
+          <label class="mc-opt" id="q40C"><input type="radio" name="q40" value="C" onchange="setMC(40,'C')"> <span><span class="mc-letter">C</span> it tells the story of someone's triumph over personal problems.</span></label>
+          <label class="mc-opt" id="q40D"><input type="radio" name="q40" value="D" onchange="setMC(40,'D')"> <span><span class="mc-letter">D</span> it shows how life in the past was less pressured than it is now.</span></label>
+        </div>
+        <div class="passage-nav"><button class="nav-btn" onclick="switchTab(2)">← Passage 2</button><span class="nav-spacer"></span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end examScreen -->
+
+<!-- RESULTS -->
+<div id="resultsScreen" style="display:none;min-height:100vh;background:linear-gradient(145deg,#001840,#0055a4);padding:40px 20px;overflow-y:auto">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.4);max-width:520px;width:100%;text-align:center;padding:48px 40px;margin:auto">
+    <div style="font-size:64px;margin-bottom:16px">✅</div>
+    <h2 style="font-size:24px;font-weight:900;color:#001840;margin-bottom:10px">Test Completed!</h2>
+    <p id="resSubtitle" style="font-size:15px;color:#555;margin-bottom:24px"></p>
+    <div style="background:#f0f5ff;border-radius:10px;padding:18px 24px;margin-bottom:24px;font-size:15px;color:#333;line-height:1.8">
+      Your results have been recorded and<br><strong>automatically sent to your teacher</strong>.<br>You will receive feedback as soon as possible.
+    </div>
+    <div id="emailStatus" style="font-size:14px;color:#888">✉ Sending results to teacher…</div>
+  </div>
+</div>
+
+<script>
+let studentName='',studentDOB='',examStartTime='';
+let timerInterval=null,timeLeft=3600;
+let answers={};
+let submitted=false;
+const DRAFT_KEY='ielts_reading_mock_2026_10_t1';
+let draftSaveTimer=null;
+
+function saveDraft(){
+  if(submitted||!studentName) return;
+  try{
+    const saved={};
+    document.querySelectorAll('input.ans-input').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    document.querySelectorAll('select.match-sel').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({name:studentName,dob:studentDOB,timeLeft,inputs:saved,btnAnswers:{...answers},savedAt:new Date().toISOString()}));
+  }catch(e){}
+}
+function saveDraftDebounced(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(saveDraft,2000);}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+function checkReadingDraft(){
+  try{const raw=localStorage.getItem(DRAFT_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||!d.name)return;
+    const t=new Date(d.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('draftName').textContent=d.name;document.getElementById('draftTime').textContent=t;
+    document.getElementById('modalDraft').style.display='flex';}catch(e){}
+}
+function restoreReadingDraft(){
+  try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(!d){document.getElementById('modalDraft').style.display='none';return;}
+    document.getElementById('fullName').value=d.name||'';document.getElementById('dob').value=d.dob||'';
+    document.getElementById('modalDraft').style.display='none';startExam();
+    if(d.timeLeft>0)timeLeft=d.timeLeft;
+    if(d.inputs){Object.entries(d.inputs).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});}
+    if(d.btnAnswers){Object.assign(answers,d.btnAnswers);
+      for(let i=1;i<=6;i++){const v=answers['q'+i];if(!v)continue;const row=document.getElementById('row'+i);if(row)row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.toggle('sel',b.dataset.val===v));}
+      [36,37,38,39,40].forEach(i=>{const v=answers['q'+i];if(!v)return;const r=document.querySelector('input[name="q'+i+'"][value="'+v+'"]');if(r)r.checked=true;['A','B','C','D'].forEach(l=>{const el=document.getElementById('q'+i+l);if(el)el.classList.toggle('sel',l===v);});});
+    }
+    updateBadge();
+  }catch(e){document.getElementById('modalDraft').style.display='none';}
+}
+function discardReadingDraft(){clearDraft();document.getElementById('modalDraft').style.display='none';}
+document.addEventListener('input',e=>{if(e.target.classList.contains('ans-input'))saveDraftDebounced();});
+document.addEventListener('change',e=>{if(e.target.classList.contains('match-sel'))saveDraftDebounced();});
+window.addEventListener('beforeunload',e=>{if(studentName&&!submitted){saveDraft();e.preventDefault();return e.returnValue='';}});
+window.addEventListener('load',()=>{checkReadingDraft();setInterval(saveDraft,30000);});
+
+const ANSWER_KEY={
+  q1:'FALSE',q2:'NOT GIVEN',q3:'FALSE',q4:'TRUE',q5:'TRUE',q6:'NOT GIVEN',
+  q7:['colleague','colleagues'],q8:'spongy',q9:'october',q10:'current',q11:'week',q12:'stone',q13:'coin',
+  q14:'iv',q15:'ix',q16:'i',q17:'x',q18:'iii',q19:'v',q20:'vii',
+  q21:'D',q22:'A',q23:'C',
+  q24:'density',q25:'architects',q26:'budget',
+  q27:'A',q28:'C',q29:'E',q30:'H',q31:'B',
+  q32:'G',q33:'K',q34:'F',q35:'L',
+  q36:'D',q37:'C',q38:'D',q39:'B',q40:'A'
+};
+const BAND_TABLE=[[39,9.0],[37,8.5],[35,8.0],[33,7.5],[30,7.0],[27,6.5],[23,6.0],[19,5.5],[15,5.0],[13,4.5],[10,4.0],[8,3.5],[6,3.0],[4,2.5]];
+function getBand(s){for(const[min,b]of BAND_TABLE){if(s>=min)return b.toFixed(1);}return'2.0';}
+
+function startExam(){
+  const name=document.getElementById('fullName').value.trim();const dob=document.getElementById('dob').value;
+  let ok=true;document.getElementById('nameErr').style.display='none';document.getElementById('dobErr').style.display='none';
+  if(!name){document.getElementById('nameErr').style.display='block';ok=false;}
+  if(!dob){document.getElementById('dobErr').style.display='block';ok=false;}
+  if(!ok)return;
+  studentName=name;studentDOB=dob;examStartTime=new Date().toLocaleString('en-GB');
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('examScreen').style.display='flex';
+  document.getElementById('studentBar').textContent='👤 '+studentName;
+  startTimer();showToast('Good luck, '+studentName.split(' ')[0]+'! You have 60 minutes.',3000);
+}
+function startTimer(){
+  timerInterval=setInterval(()=>{
+    timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;const d=document.getElementById('timerDisplay');
+    d.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');d.className='';
+    if(timeLeft<=300)d.classList.add('warn');if(timeLeft<=60)d.classList.add('danger');
+    if(timeLeft<=0){clearInterval(timerInterval);d.textContent='00:00';document.getElementById('timeupModal').style.display='flex';}
+  },1000);
+}
+function switchTab(n){[1,2,3].forEach(i=>{document.getElementById('pw'+i).style.display=i===n?'flex':'none';document.getElementById('tab'+i+'btn').classList.toggle('active',i===n);});}
+function setTFNG(q,v,btn){const row=document.getElementById('row'+q);row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');answers['q'+q]=v;saveDraftDebounced();updateBadge();}
+function setYNG(q,v,btn){const row=document.getElementById('row'+q);row.querySelectorAll('.yng-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');answers['q'+q]=v;saveDraftDebounced();updateBadge();}
+function setMC(q,v){answers['q'+q]=v;['A','B','C','D'].forEach(l=>{const el=document.getElementById('q'+q+l);if(el)el.classList.toggle('sel',l===v);});saveDraftDebounced();updateBadge();}
+function updateCheck(grp,el,max){
+  const c=document.getElementById('group'+grp);const checks=c.querySelectorAll('input[type=checkbox]');
+  const selected=Array.from(checks).filter(x=>x.checked);
+  if(selected.length>max&&el.checked){el.checked=false;}
+  c.querySelectorAll('.chk-opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+  answers[grp]=Array.from(c.querySelectorAll('input:checked')).map(i=>i.value);
+  saveDraftDebounced();updateBadge();
+}
+
+function countAnswered(){
+  let p1=0,p2=0,p3=0;
+  for(let i=1;i<=6;i++)if(answers['q'+i])p1++;
+  [7,8,9,10,11,12,13].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value.trim())p1++;});
+  [14,15,16,17,18,19,20,21,22,23].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value)p2++;});
+  [24,25,26].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value.trim())p2++;});
+  [27,28,29,30,31,32,33,34,35].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value)p3++;});
+  [36,37,38,39,40].forEach(i=>{if(document.querySelector('input[name="q'+i+'"]:checked'))p3++;});
+  return{p1,p2,p3};
+}
+function updateBadge(){const{p1,p2,p3}=countAnswered();
+  if(p1===13)document.getElementById('tab1btn').classList.add('complete');
+  if(p2===13)document.getElementById('tab2btn').classList.add('complete');
+  if(p3===14)document.getElementById('tab3btn').classList.add('complete');}
+
+function confirmSubmit(){const m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timeLeft').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');document.getElementById('confirmModal').style.display='flex';}
+function closeConfirm(){document.getElementById('confirmModal').style.display='none';}
+function submitTest(){
+  clearInterval(timerInterval);document.getElementById('confirmModal').style.display='none';document.getElementById('timeupModal').style.display='none';
+  document.getElementById('examScreen').style.display='none';collectAllAnswers();showResults();
+}
+function collectAllAnswers(){
+  [7,8,9,10,11,12,13,24,25,26].forEach(i=>{const el=document.getElementById('q'+i);if(el)answers['q'+i]=(el.value||'').trim().toLowerCase();});
+  [14,15,16,17,18,19,20,21,22,23,27,28,29,30,31,32,33,34,35].forEach(i=>{const el=document.getElementById('q'+i);if(el)answers['q'+i]=el.value;});
+  [36,37,38,39,40].forEach(i=>{const r=document.querySelector('input[name="q'+i+'"]:checked');if(r)answers['q'+i]=r.value;});
+}
+function scoreAnswers(){
+  let total=0,p1=0,p2=0,p3=0;const results={};
+  function chk(q,passage){
+    const k='q'+q;const correct=ANSWER_KEY[k];const student=answers[k]||'';let ok=false;
+    if(Array.isArray(correct))ok=correct.some(c=>c.toLowerCase()===student.toLowerCase());
+    else ok=(correct||'').toLowerCase()===(student||'').toLowerCase();
+    results[q]={student,correct:Array.isArray(correct)?correct.join(' / '):correct,ok};
+    if(ok){total++;if(passage===1)p1++;else if(passage===2)p2++;else p3++;}
+  }
+  for(let i=1;i<=13;i++)chk(i,1);
+  for(let i=14;i<=26;i++)chk(i,2);
+  for(let i=27;i<=40;i++)chk(i,3);
+  return{total,p1,p2,p3,results};
+}
+function showResults(){
+  submitted=true;clearDraft();
+  const{total,p1,p2,p3,results}=scoreAnswers();const band=getBand(total);
+  window._results={total,p1,p2,p3,band,results};
+  document.getElementById('resultsScreen').style.display='block';
+  document.getElementById('resSubtitle').textContent=studentName+' · '+new Date().toLocaleDateString('en-GB');
+  setTimeout(()=>sendToTeacher(),1000);
+}
+function pdfSafe(s){if(!s)return '';return s
+  .replace(/[àáảãạăằắẳẵặâầấẩẫậ]/g,'a').replace(/[ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬ]/g,'A').replace(/đ/g,'d').replace(/Đ/g,'D')
+  .replace(/[èéẻẽẹêềếểễệ]/g,'e').replace(/[ÈÉẺẼẸÊỀẾỂỄỆ]/g,'E').replace(/[ìíỉĩị]/g,'i').replace(/[ÌÍỈĨỊ]/g,'I')
+  .replace(/[òóỏõọôồốổỗộơờớởỡợ]/g,'o').replace(/[ÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢ]/g,'O')
+  .replace(/[ùúủũụưừứửữự]/g,'u').replace(/[ÙÚỦŨỤƯỪỨỬỮỰ]/g,'U').replace(/[ỳýỷỹỵ]/g,'y').replace(/[ỲÝỶỸỴ]/g,'Y');}
+function formatDOB(d){return d?new Date(d).toLocaleDateString('en-GB'):'';}
+function buildPDFDoc(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,H=297,M=18,CW=W-M*2,safeName=pdfSafe(studentName);
+  doc.setFillColor(0,45,114);doc.rect(0,0,W,36,'F');doc.setFillColor(200,164,0);doc.rect(0,36,W,1.5,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text('IELTS Reading Mock - Oct 2026 Test 1',W/2,13,{align:'center'});
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Student Result Report  ·  Huong Stella Paradigm',W/2,22,{align:'center'});
+  doc.setFontSize(9);doc.text('Date: '+examStartTime,W/2,30,{align:'center'});
+  let y=45;doc.setFillColor(240,244,252);doc.setDrawColor(0,45,114);doc.setLineWidth(0.6);doc.roundedRect(M,y,CW,30,2,2,'FD');
+  doc.setTextColor(0,45,114);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CANDIDATE INFORMATION',M+5,y+7);
+  doc.setTextColor(40,40,40);doc.setFontSize(10);const half=CW/2;
+  [['Full Name',safeName],['Date of Birth',formatDOB(studentDOB)],['Test Date',examStartTime.split(',')[0]||examStartTime],['Test Name','IELTS Reading Mock - Oct 2026 Test 1']].forEach((r,i)=>{
+    const col=i<2?0:1,row=i%2,rx=M+5+col*half,ry=y+15+row*9;doc.setFont('helvetica','bold');doc.text(r[0]+': ',rx,ry);
+    const lw=doc.getTextWidth(r[0]+': ');doc.setFont('helvetica','normal');doc.text(r[1],rx+lw,ry);});
+  y+=38;const{total,p1,p2,p3,band}=window._results;const pct=Math.round(total/40*100);
+  doc.setFillColor(0,45,114);doc.roundedRect(M,y,CW,28,4,4,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(28);
+  doc.text('Score: '+total+' / 40',W/2,y+13,{align:'center'});doc.setFontSize(13);doc.text('Band: '+band+'  ·  '+pct+'%',W/2,y+23,{align:'center'});
+  y+=34;const parts=[{qs:13,lbl:'Passage 1 (Q1–13)',sc:p1},{qs:13,lbl:'Passage 2 (Q14–26)',sc:p2},{qs:14,lbl:'Passage 3 (Q27–40)',sc:p3}];
+  const colW=(CW-8)/3;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(0,51,102);doc.text('PASSAGE SCORES',M,y+6);y+=10;
+  parts.forEach((pt,i)=>{const x=M+i*(colW+4);doc.setFillColor(240,244,248);doc.roundedRect(x,y,colW,20,3,3,'F');doc.setFillColor(0,51,102);doc.rect(x,y,colW,4,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(7);doc.text(pt.lbl,x+colW/2,y+2.8,{align:'center'});doc.setTextColor(0,51,102);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(pt.sc+'/'+pt.qs,x+colW/2,y+14,{align:'center'});});
+  y+=26;const{results}=window._results;
+  const blocks=[{from:1,to:13,label:'Passage 1 – Q1–13'},{from:14,to:26,label:'Passage 2 – Q14–26'},{from:27,to:40,label:'Passage 3 – Q27–40'}];
+  blocks.forEach(({from,to,label})=>{
+    if(y>255){doc.addPage();y=15;}
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(0,51,102);doc.text(label,M,y);y+=6;
+    const rowH=9,cols=5,cw=(W-M*2)/cols;let idx=0;
+    for(let q=from;q<=to;q++){const d=results[q]||{student:'—',correct:'',ok:false};const col=idx%cols,row=Math.floor(idx/cols);const x=M+col*cw;
+      if(y+row*rowH>265&&col===0&&row>0){doc.addPage();y=15;}
+      const ady=y+row*rowH;doc.setFillColor(d.ok?232:255,d.ok?245:235,d.ok?232:235);doc.rect(x,ady-5,cw-1,rowH-1,'F');
+      doc.setTextColor(d.ok?30:180,d.ok?110:30,d.ok?40:30);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Q'+q+': '+(d.student||'—').substring(0,20),x+2,ady);
+      if(!d.ok){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('✓ '+(d.correct||'').substring(0,22),x+2,ady+3.5);}idx++;}
+    const rows=Math.ceil((to-from+1)/cols);y+=rows*rowH+6;
+  });
+  const tp=doc.internal.getNumberOfPages();for(let p=1;p<=tp;p++){doc.setPage(p);doc.setFillColor(0,45,114);doc.rect(0,H-11,W,11,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8);
+    doc.text('IELTS Reading Mock - Oct 2026 Test 1  ·  Huong Stella Paradigm  ·  '+safeName,M,H-4);doc.text('Page '+p+' of '+tp,W-M,H-4,{align:'right'});}
+  return doc;
+}
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
+function setEmailStatus(msg,color){const el=document.getElementById('emailStatus');if(el){el.textContent=msg;el.style.color=color||'#888';}}
+function sendToTeacher(){
+  if(!window._results)return;const{total,p1,p2,p3,band,results}=window._results;const details={};
+  for(let i=1;i<=40;i++){if(results[i])details[i]=results[i];}
+  const doc=buildPDFDoc();const pdfBase64=doc.output('datauristring').split(',')[1];
+  setEmailStatus('✉ Sending results to teacher…','#888');
+  fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({
+    name:studentName,dob:studentDOB,date:examStartTime,testName:'IELTS Reading Mock - Oct 2026 Test 1',
+    raw:total,band:String(band),pct:Math.round(total/40*100),scores:{1:p1,2:p2,3:p3,4:'—'},details,pdf:pdfBase64
+  })}).then(r=>r.json()).then(res=>{
+    if(res.status==='ok')setEmailStatus('✅ Results sent to teacher successfully.','#27ae60');
+    else setEmailStatus('❌ Send failed: '+res.message,'#c0392b');
+  }).catch(err=>setEmailStatus('❌ Could not connect: '+err,'#c0392b'));
+}
+
+// ── HIGHLIGHT ──
+let _savedRange=null;
+function showToast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>{t.style.display='none';},ms||2500);}
+function makeMarkListener(mark){mark.addEventListener('click',function(e){e.stopPropagation();const p=this.parentNode;while(this.firstChild)p.insertBefore(this.firstChild,this);p.removeChild(this);p.normalize();});}
+document.addEventListener('mouseup',e=>{
+  if(e.target.closest('#hlToolbar'))return;
+  if(!e.target.closest('.left-panel')){hideHL();return;}
+  const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.toString().trim()){hideHL();return;}
+  const range=sel.getRangeAt(0);_savedRange=range.cloneRange();const rect=range.getBoundingClientRect();
+  const bar=document.getElementById('hlToolbar');bar.style.display='flex';const barW=bar.offsetWidth||230;
+  let left=rect.left+rect.width/2-barW/2;left=Math.max(8,Math.min(left,window.innerWidth-barW-8));
+  let top=rect.top-52+window.scrollY;if(top<8)top=rect.bottom+10+window.scrollY;
+  bar.style.left=left+'px';bar.style.top=top+'px';
+});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#hlToolbar'))hideHL();});
+function hideHL(){document.getElementById('hlToolbar').style.display='none';_savedRange=null;}
+function applyHL(color){const range=_savedRange;if(!range)return;
+  try{const mark=document.createElement('mark');mark.className='hl-'+color;mark.title='Click to remove';makeMarkListener(mark);range.surroundContents(mark);}
+  catch(e){try{const frag=range.extractContents();const mark=document.createElement('mark');mark.className='hl-'+color;mark.title='Click to remove';makeMarkListener(mark);mark.appendChild(frag);range.insertNode(mark);}catch(e2){showToast('Please highlight within a single paragraph.',2500);}}
+  window.getSelection().removeAllRanges();hideHL();}
+function eraseHL(){if(_savedRange){const anc=_savedRange.commonAncestorContainer;const el=anc.nodeType===3?anc.parentElement:anc;const panel=el.closest('.left-panel');
+  if(panel){[...panel.querySelectorAll('mark[class^="hl-"]')].forEach(m=>{const mR=document.createRange();mR.selectNode(m);
+    if(_savedRange.compareBoundaryPoints(Range.END_TO_START,mR)<=0&&_savedRange.compareBoundaryPoints(Range.START_TO_END,mR)>=0){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}});}}
+  window.getSelection().removeAllRanges();hideHL();}
+
+// ── ANTI-CHEAT ──
+document.addEventListener('copy',e=>{if(!e.target.closest('.right-panel')&&!e.target.closest('#resultsScreen')){e.preventDefault();showToast('Text copying is disabled during the exam.',2000);}});
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.left-panel'))e.preventDefault();});
+document.addEventListener('keydown',e=>{const ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl&&(e.key==='f'||e.key==='F')){e.preventDefault();showToast('🔒 Search is disabled during the exam.',2500);return;}
+  if(ctrl&&e.shiftKey&&e.key.toUpperCase()==='R'){e.preventDefault();if(!confirm('Register "'+TEST_META.testName+'" in Test Map?'))return;
+    fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'registerTest'},TEST_META))}).then(r=>r.json()).then(res=>alert(res.status==='ok'?'✅ Registered':'❌ '+(res.message||'Error'))).catch(err=>alert('❌ '+err));}
+});
+const TEST_META={testName:"IELTS Reading Mock - Oct 2026 Test 1",skill:"Reading",mockNum:"RM-2026-10-1",file:"IELTS_Reading_Mock_2026-10-T1.html",source:"ieltsactualtests.com — Oct 2026 Test 1 (recall-based)",draftKey:"ielts_reading_mock_2026_10_t1",audio:"-"};
+</script>
+</body>
+</html>

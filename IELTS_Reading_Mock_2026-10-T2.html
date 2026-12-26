@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Mock – Oct 2026 Test 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f0f4f8;overflow:hidden}
+#loginScreen{position:fixed;inset:0;background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-card{background:#fff;border-radius:16px;padding:44px 40px 36px;width:100%;max-width:460px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.login-title{font-size:20px;font-weight:800;color:#002d72;text-align:center;margin-bottom:4px}
+.login-sub{font-size:13px;color:#888;text-align:center;margin-bottom:16px}
+.login-card label{display:block;font-size:11px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.login-card input{width:100%;padding:13px 15px;border:2px solid #dde2ea;border-radius:9px;font-size:15px;margin-bottom:18px;font-family:inherit;color:#222;outline:none}
+.login-card input:focus{border-color:#0057b7;box-shadow:0 0 0 3px rgba(0,87,183,.12)}
+.btn-start{width:100%;padding:15px;background:#002d72;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase}
+.btn-start:hover{background:#0057b7}
+.login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
+.err{color:#dc3545;font-size:12px;margin-top:-12px;margin-bottom:10px;display:none}
+#examScreen{display:none;flex-direction:column;height:100vh}
+.sticky-top{position:sticky;top:0;z-index:100}
+.top-bar{background:#001840;color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:58px;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.top-bar .logo{font-size:16px;font-weight:900;letter-spacing:1px}
+.top-bar .sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.timer-label{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px}
+#timerDisplay{font-size:26px;font-weight:900;font-family:monospace;letter-spacing:3px;color:#fff}
+#timerDisplay.warn{color:#ffd700}
+#timerDisplay.danger{color:#ff4444;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.btn-submit{background:rgba(255,255,255,.18);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:rgba(255,255,255,.28);color:#fff}
+.tabs-nav{background:#00264d;display:flex;align-items:flex-end;padding:0 22px;height:46px;gap:4px}
+.tab-btn{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65);border:none;padding:7px 18px;border-radius:6px 6px 0 0;font-size:12px;font-weight:700;cursor:pointer;height:38px;display:inline-flex;align-items:center;gap:7px}
+.tab-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+.tab-btn.active{background:#fff;color:#001840}
+.tab-btn.complete{color:#8ef5a0}
+.student-bar{margin-left:auto;align-self:center;color:rgba(255,255,255,.55);font-size:11px}
+.passage-wrap{display:flex;flex:1;overflow:hidden;height:calc(100vh - 104px)}
+.left-panel{flex:0 0 55%;max-width:55%;border-right:3px solid #d4dde8;overflow-y:auto;padding:26px 30px;background:#fff;font-size:14.5px;line-height:1.85;color:#1a1a1a}
+.right-panel{flex:0 0 45%;max-width:45%;overflow-y:auto;padding:22px 20px;background:#f5f7fa}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#b0c4de;border-radius:3px}
+.p-label{font-size:11px;font-weight:800;color:#0055a4;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.p-instruction{font-size:12.5px;font-style:italic;color:#555;background:#f0f5ff;border-left:3px solid #0055a4;padding:9px 13px;border-radius:0 5px 5px 0;margin-bottom:18px;line-height:1.5}
+.p-title{font-size:21px;font-weight:900;color:#001840;text-align:center;margin-bottom:14px}
+.p-text p{margin-bottom:13px}
+.p-text .para-id{font-weight:900;color:#0055a4;margin-right:8px;font-size:14px}
+.q-block{margin-bottom:26px}
+.q-head{background:#001840;color:#fff;padding:10px 15px;border-radius:7px;margin-bottom:12px}
+.q-head h3{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.q-head .q-inst{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:4px;font-style:italic;line-height:1.4}
+.q-note{font-size:13px;font-style:italic;color:#555;background:#fff;border-left:3px solid #0055a4;padding:8px 12px;border-radius:0 5px 5px 0;margin-bottom:12px;line-height:1.5}
+.q-note strong{color:#001840}
+hr.divider{border:none;border-top:2px dashed #d4dde8;margin:20px 0}
+.tfng-item,.yng-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.tfng-qn,.yng-qn{font-weight:800;color:#0055a4;min-width:22px;font-size:15px;padding-top:1px}
+.tfng-txt,.yng-txt{flex:1;font-size:14px;line-height:1.5}
+.tfng-opts,.yng-opts{display:flex;gap:5px;flex-shrink:0}
+.tfng-btn,.yng-btn{padding:5px 8px;border:2px solid #dde3ed;border-radius:5px;font-size:11px;font-weight:800;cursor:pointer;background:#fff;white-space:nowrap}
+.tfng-btn:hover,.yng-btn:hover{border-color:#0055a4;color:#0055a4}
+.tfng-btn.sel,.yng-btn.sel{background:#001840;color:#fff;border-color:#001840}
+.match-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#fff;border-radius:7px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.match-qn{font-weight:800;color:#0055a4;min-width:24px;font-size:15px;padding-top:2px}
+.match-txt{flex:1;font-size:14px;line-height:1.5}
+.match-sel{border:2px solid #dde3ed;border-radius:5px;padding:5px 8px;font-size:14px;font-weight:700;color:#001840;cursor:pointer;outline:none;min-width:64px}
+.match-sel:focus{border-color:#0055a4}
+.q-n{font-weight:800;color:#0055a4;margin-right:4px}
+.ans-input{border:none;border-bottom:2px solid #0055a4;background:transparent;font-size:14px;width:150px;padding:2px 4px;color:#001840;outline:none;font-family:inherit}
+.ans-input:focus{border-bottom-color:#e8380d}
+.flow-box{background:#fff;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:14px 16px;margin-bottom:12px}
+.flow-step{border:2px solid #dde3ed;border-radius:7px;padding:9px 12px;font-size:13.5px;line-height:1.6;background:#f8fbff}
+.flow-arrow{text-align:center;color:#0055a4;font-size:17px;margin:4px 0}
+.summary-box{font-size:14px;line-height:2.1;background:#fff;padding:14px 16px;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:12px}
+.summary-box p{margin-bottom:9px;line-height:2.1}
+.headings-box,.endings-box,.word-bank{background:#fff;border:2px solid #dde3ed;border-radius:7px;padding:11px 13px;margin-bottom:12px}
+.hb-title{font-size:12px;font-weight:800;color:#0055a4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+.head-item,.end-item{display:flex;gap:8px;padding:4px 0;font-size:13px;line-height:1.5;border-bottom:1px solid #f0f4f8}
+.head-item:last-child,.end-item:last-child{border-bottom:none}
+.head-num,.end-letter{font-weight:800;color:#0055a4;flex-shrink:0;min-width:26px}
+.mc-q{padding:10px 13px;background:#fff;border-radius:7px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.mc-q-text{font-size:14px;font-weight:700;color:#222;line-height:1.5;margin-bottom:10px}
+.mc-q-num{color:#0055a4;margin-right:6px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;line-height:1.4}
+.mc-opt:hover{border-color:#0055a4}
+.mc-opt.sel{border-color:#001840;background:#f0f4ff}
+.mc-opt input{margin-top:2px;flex-shrink:0}
+.mc-letter{font-weight:800;color:#0055a4;margin-right:5px}
+.chk-group{background:#fff;border-radius:7px;padding:4px 6px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:8px}
+.chk-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:2px solid #e8edf4;border-radius:5px;margin-bottom:5px;cursor:pointer;font-size:14px;line-height:1.4}
+.chk-opt:hover{border-color:#0055a4}
+.chk-opt.sel{border-color:#001840;background:#f0f4ff}
+.chk-opt input{margin-top:2px;flex-shrink:0}
+.q-hint{font-size:12px;color:#777;margin:2px 2px 10px}
+.passage-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;margin-top:8px;border-top:2px dashed #d4dde8}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:2px solid #001840;background:#fff;color:#001840}
+.nav-btn:hover{background:#001840;color:#fff}
+.nav-btn.next{background:#001840;color:#fff}
+.nav-btn.next:hover{background:#0055a4;border-color:#0055a4}
+.nav-spacer{flex:1}
+mark.hl-yellow{background:#fff176;border-radius:2px;cursor:pointer}
+mark.hl-green{background:#b9f6ca;border-radius:2px;cursor:pointer}
+mark.hl-pink{background:#fce4ec;border-radius:2px;cursor:pointer}
+mark.hl-blue{background:#bbdefb;border-radius:2px;cursor:pointer}
+mark[class^="hl-"]:hover{filter:brightness(.88)}
+.hl-toolbar{position:fixed;background:#1a1a2e;border-radius:9px;padding:7px 10px;display:none;flex-direction:row;gap:7px;align-items:center;z-index:9000;box-shadow:0 6px 24px rgba(0,0,0,.45);user-select:none}
+.hl-toolbar::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#1a1a2e;border-bottom:none}
+.hl-color{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}
+.hl-color:hover{transform:scale(1.25);border-color:#fff}
+.hl-sep{width:1px;height:18px;background:rgba(255,255,255,.2)}
+.hl-label{font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap}
+.hl-erase-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.hl-erase-btn:hover{background:rgba(255,80,80,.4)}
+.hl-hint{background:#fffde7;border:1.5px solid #f9c333;border-radius:7px;padding:7px 12px;font-size:12px;color:#555;margin-bottom:14px;display:flex;align-items:center;gap:8px;line-height:1.5}
+.hl-swatches{display:inline-flex;gap:4px}
+.hl-swatch{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#001840;color:#fff;padding:12px 26px;border-radius:8px;font-size:13px;z-index:9998;display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,32,.6);z-index:9997;align-items:center;justify-content:center}
+.modal-card{background:#fff;border-radius:12px;padding:32px;width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-card h2{font-size:20px;color:#001840;margin-bottom:10px}
+.modal-card p{font-size:13px;color:#666;margin-bottom:22px;line-height:1.5}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-btns button{padding:10px 24px;border-radius:7px;font-size:14px;font-weight:800;cursor:pointer;border:none}
+.btn-cancel{background:#e8edf4;color:#444}
+.btn-confirm{background:#001840;color:#fff}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="hl-toolbar" id="hlToolbar">
+  <span class="hl-label">Highlight:</span>
+  <div class="hl-color" style="background:#fff176" onclick="applyHL('yellow')"></div>
+  <div class="hl-color" style="background:#b9f6ca" onclick="applyHL('green')"></div>
+  <div class="hl-color" style="background:#fce4ec" onclick="applyHL('pink')"></div>
+  <div class="hl-color" style="background:#bbdefb" onclick="applyHL('blue')"></div>
+  <div class="hl-sep"></div>
+  <button class="hl-erase-btn" onclick="eraseHL()">✕ Clear</button>
+</div>
+
+<!-- DRAFT MODAL -->
+<div id="modalDraft" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25)">
+    <div style="font-size:50px;margin-bottom:12px">💾</div>
+    <h3 style="margin:0 0 10px;font-size:20px;color:#001840">Unsaved answers found!</h3>
+    <p style="color:#444;font-size:14.5px;line-height:1.6;margin:0 0 22px">Found an unfinished attempt by <strong id="draftName"></strong> saved at <strong id="draftTime"></strong>.<br>Continue from where you left off?</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button onclick="discardReadingDraft()" style="padding:10px 22px;border:2px solid #bbb;border-radius:8px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-weight:600">Start Fresh</button>
+      <button onclick="restoreReadingDraft()" style="padding:10px 22px;border:none;border-radius:8px;background:#001840;color:#fff;font-size:14px;cursor:pointer;font-weight:700">Restore Answers</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal">
+  <div class="modal-card"><h2>Submit Test?</h2><p>You still have <strong id="timeLeft"></strong> remaining. Are you sure you want to submit now?</p>
+  <div class="modal-btns"><button class="btn-cancel" onclick="closeConfirm()">Continue</button><button class="btn-confirm" onclick="submitTest()">Submit Now</button></div></div>
+</div>
+<div id="timeupModal" class="modal">
+  <div class="modal-card"><div style="font-size:48px;margin-bottom:10px">⏰</div><h2>Time's Up!</h2><p>Your 60 minutes have ended. Your test will be submitted automatically.</p>
+  <button class="btn-confirm" style="width:100%;padding:13px" onclick="submitTest()">View My Results</button></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-title">IELTS MIDTERM TEST · READING</div>
+    <div class="login-sub">Huong Stella Paradigm</div>
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off" spellcheck="false">
+    <div class="err" id="nameErr">Please enter your full name.</div>
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob">
+    <div class="err" id="dobErr">Please enter your date of birth.</div>
+    <button class="btn-start" onclick="startExam()">Begin Test ›</button>
+    <p class="login-note">Reading Module · 3 Passages · 40 Questions · 60 minutes<br>Results are sent to your teacher automatically</p>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examScreen">
+  <div class="sticky-top">
+    <div class="top-bar">
+      <div><div class="logo">IELTS READING MOCK · OCT 2026 · TEST 2</div><div class="sub">Huong Stella Paradigm</div></div>
+      <div style="text-align:center"><div class="timer-label">TIME REMAINING</div><div id="timerDisplay">60:00</div></div>
+      <button class="btn-submit" onclick="confirmSubmit()">SUBMIT TEST ✓</button>
+    </div>
+    <div class="tabs-nav">
+      <button class="tab-btn active" id="tab1btn" onclick="switchTab(1)">Passage 1 · Cane Toad</button>
+      <button class="tab-btn" id="tab2btn" onclick="switchTab(2)">Passage 2 · Spider Silk</button>
+      <button class="tab-btn" id="tab3btn" onclick="switchTab(3)">Passage 3 · Evolutionary Psychology</button>
+      <div class="student-bar" id="studentBar"></div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 1 ===== -->
+  <div class="passage-wrap" id="pw1">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 1</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 1–13</strong>, which are based on Reading Passage 1 below.</div>
+      <div class="p-title">Australia's cane toad problem</div>
+      <div class="p-text">
+        <p>In the north of Australia there are many sugar cane plantations, which early in the 20th century were being damaged by a particular pest. This was a species of beetle whose larvae, the infant form of the beetle, lived underground in the soil in the sugar cane fields. The sugar cane plants were weakened or died because their roots were eaten by the larvae. This had serious economic consequences for sugar cane farmers. Modern pesticides were not developed until the 1940s, so farmers had to use what was available at the time. Chemicals like arsenic and copper were used, but these were not only expensive but also stayed in the environment and were poisonous to people, plants and animals. It was generally acknowledged by government, farmers and scientists that cheaper and safer methods of pest control had to be found.</p>
+        <p>A promising replacement for copper and arsenic was the use of biological control. Farmers already used some forms of biological pest control in the form of predatory and parasitic wasps and flies, insect-eating birds, and plants from different regions or countries to control pests. Common practice was to release these introduced agents into new environments, the expectation being that they would destroy resident pests. Some species of toad already had successful records as agents of biological control in gardens. For example, in 19th century France toads were sold to gardeners at markets in Paris to eat insect pests in their gardens. In the early 20th century French sugar cane farmers first took giant toads from South America to control pests in their Caribbean sugar cane plantations. Although there is no evidence that these toads did help to control pests, sugar cane scientists then carried some of these toads from Jamaica and Barbados to Puerto Rico and from there to Hawaii.</p>
+        <p>The idea of biological control of pests was not new to Australia. For example, in 1926 there had been a highly successful prevention of the increase of the exotic prickly-pear cactus by the introduction of a moth from Argentina. This success added strength to the argument that biological control was the answer to the sugar cane industry's pest problems. Accordingly, in the early 1930s a decision was taken to introduce the giant South American toads, which in Australia are now commonly called cane toads, into Australian sugar cane plantations.</p>
+        <p>In 1935, an Australian entomologist brought 101 cane toads from Hawaii and released them in sugar cane plantations in the north of Australia. However, over the following years it became clear that the cane toads were a failure. There was a fatal flaw in the plan to use them as a form of biological control. This was that earthbound cane toads were expected to eat the mostly flying adult beetles in order to eliminate the soil-dwelling beetle larvae that ate the roots of the cane sugar plants. This, of course, cane toads could not do.</p>
+        <p>Prior to their introduction in Australia, there had been very few opponents and only one made his views public. He was a retired former Chief Entomologist from the state government of New South Wales named Walter Froggatt. He forecast that cane toads might become as great a pest in Australia as rabbits. However, Froggatt's peers rebuked him and eminent scientists branded his views 'decidedly pessimistic'. It is estimated that today as many as a hundred million cane toads form a toxic infestation which is slowly spreading throughout the land.</p>
+        <p>Cane toads are large, heavily built amphibians. Average-sized adults are 10-15 cm long and weigh more than a kilo. They have large swellings on each shoulder from which they squirt poison when they are threatened. This venom contains 14 different chemicals, but they do not appear to be harmful to humans as no-one has died in Australia from cane toad poison. Until recently there was no understanding of the toxicity of cane toad poison, but it is now clear that freshwater crocodiles, goannas (large lizards) and dingoes (wild dogs) have died after eating cane toads. Cane toads compete with native Australian fauna for food, and eat the eggs and young of ground-nesting birds. As their numbers increase, they are taking over more and more of the land where native Australian fauna live.</p>
+        <p>The lesson that can be learned from the introduction of cane toads is important. It is wrong to think that such an awful biological event could not be repeated. In this instance, the catalyst was the overwhelming consensus of support for introducing cane toads to Australia. The error was that there was little or no testing of these biological agents before they were introduced to see what unplanned effects they might have on the environment.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 1–7</h3><div class="q-inst">Complete the notes below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div>
+        <div class="q-note" style="text-align:center;font-weight:700;color:#001840">Pest control</div>
+        <div class="summary-box">
+          <p>The larvae of a type of <span class="q-n">1</span><input type="text" class="ans-input" id="q1" placeholder="......" oninput="updateBadge()" spellcheck="false"> were a serious pest in sugar cane fields.</p>
+          <p>Its larvae ate the <span class="q-n">2</span><input type="text" class="ans-input" id="q2" placeholder="......" oninput="updateBadge()" spellcheck="false"> of the plant.</p>
+          <p>Chemical pesticides were unsatisfactory because they were poisonous, <span class="q-n">3</span><input type="text" class="ans-input" id="q3" placeholder="......" oninput="updateBadge()" spellcheck="false">, and difficult to remove from the ground.</p>
+          <p>In the 19th century, French <span class="q-n">4</span><input type="text" class="ans-input" id="q4" placeholder="......" oninput="updateBadge()" spellcheck="false"> used toads.</p>
+          <p>In Australia, a <span class="q-n">5</span><input type="text" class="ans-input" id="q5" placeholder="......" oninput="updateBadge()" spellcheck="false"> stopped the spread of prickly-pear cactus.</p>
+          <p>Cane toads were brought to Australia from <span class="q-n">6</span><input type="text" class="ans-input" id="q6" placeholder="......" oninput="updateBadge()" spellcheck="false">.</p>
+          <p>Cane toads proved to be a <span class="q-n">7</span><input type="text" class="ans-input" id="q7" placeholder="......" oninput="updateBadge()" spellcheck="false"> as pest control.</p>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 8–13</h3><div class="q-inst">Do the following statements agree with the information given in Reading Passage 1?</div></div>
+        <div class="q-note"><strong>TRUE</strong> – if the statement agrees with the information<br><strong>FALSE</strong> – if the statement contradicts the information<br><strong>NOT GIVEN</strong> – if there is no information on this</div>
+        <div class="tfng-item" id="row8"><div class="tfng-qn">8</div><div class="tfng-txt">The outcome of the introduction of cane toads was immediately obvious.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(8,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(8,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(8,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row9"><div class="tfng-qn">9</div><div class="tfng-txt">Rabbits were introduced to Australia to control weeds.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(9,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(9,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(9,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row10"><div class="tfng-qn">10</div><div class="tfng-txt">Walter Froggatt was criticised for his efforts to stop the introduction of the cane toad to Australia.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(10,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(10,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(10,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row11"><div class="tfng-qn">11</div><div class="tfng-txt">The average size of cane toads has increased since their introduction.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(11,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(11,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(11,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row12"><div class="tfng-qn">12</div><div class="tfng-txt">Australian animals can eat cane toads safely.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(12,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(12,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(12,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="tfng-item" id="row13"><div class="tfng-qn">13</div><div class="tfng-txt">In many places cane toads are gaining control of the habitats of Australian fauna.</div><div class="tfng-opts"><button class="tfng-btn" data-val="TRUE" onclick="setTFNG(13,'TRUE',this)">TRUE</button><button class="tfng-btn" data-val="FALSE" onclick="setTFNG(13,'FALSE',this)">FALSE</button><button class="tfng-btn" data-val="NOT GIVEN" onclick="setTFNG(13,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="passage-nav"><span class="nav-spacer"></span><button class="nav-btn next" onclick="switchTab(2)">Passage 2 &nbsp;→</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 2 ===== -->
+  <div class="passage-wrap" id="pw2" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 2</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 14–26</strong>, which are based on Reading Passage 2 below.</div>
+      <div class="p-title">A Unique Golden Textile</div>
+      <div class="p-text">
+        <p><span class="para-id">A</span>A rare textile made from the silk of more than a million wild spiders has been on display at the American Museum of Natural History in New York City. To produce this golden cloth, 70 people spent four years collecting golden-orb spiders from telephone poles in Madagascar, while another dozen workers carefully extracted about 80 feet of silk filament from each of the arachnids. The resulting 11-foot-by-4-foot textile is the only large piece of cloth made from natural spider silk in the world today.</p>
+        <p><span class="para-id">B</span>Spider silk is very elastic and strong compared with steel or Kevlar, said textile expert Simon Peers, who co-led the project. Kevlar is a lightweight synthetic fabric, chemically related to nylon, that is used in bullet-proof vests. Kevlar is resistant to wear, tear and heat and has virtually no melting point. But the tensile strength of spider silk is even greater than Kevlar's aramid filaments and higher than that of high-grade steel. Most importantly, spider silk is extremely lightweight: a strand long enough to circle the Earth would weigh less than 500 grams (18 oz). It is also especially ductile, able to stretch up to 140 percent of its length without breaking and to retain its strength below –40 °C, giving it toughness equal to that of leading commercial fibres.</p>
+        <p><span class="para-id">C</span>Researchers have long been intrigued by the unique properties of spider silk. Unfortunately, spider silk is extremely hard to mass-produce. Unlike silkworms—easy to raise in captivity—spiders have a habit of biting off each other's heads when housed together. According to Peers, there is intensive research worldwide aimed at replicating spider-silk tensile properties for use in medicine and industry, but no-one has yet reproduced all the qualities of natural silk.</p>
+        <p><span class="para-id">D</span>Peers conceived the idea of weaving spider silk after reading about French missionary Jacob Paul Camboué, who worked with spiders in Madagascar during the 1880s and 1890s. Camboué built a small hand-driven machine to extract silk from up to 24 spiders at once, without harming them: the spiders were briefly restrained, their silk collected, then released. Peers built a replica of this 24-spider "silking" machine, said co-leader Nicholas Godley. As a test the pair collected about 20 spiders. "When we stuck them in the machine and started turning it, lo and behold, this beautiful gold-coloured silk started coming out," Godley recalled.</p>
+        <p><span class="para-id">E</span>To make a textile of any significant size, the scale had to increase dramatically. Fourteen thousand spiders yield about an ounce of silk, Godley said, and the finished textile weighs about 2.6 pounds. By the end, handlers had worked with more than one million female golden-orb spiders—abundant in Madagascar and famed for their golden thread. Because the spiders produce silk only in the rainy season, all were collected between October and June. An additional 12 workers used hand-powered machines to extract the silk and twist it into 96-filament yarn. After "silking", the spiders were released; within a week they regenerate their silk, allowing the same individuals to be used again—"the gift that never stops giving," said Godley.</p>
+        <p><span class="para-id">F</span>Spending four years to produce a single piece of cloth is hardly practical for scientists or companies hoping to exploit spider silk in biomedicine or as a Kevlar alternative. Several groups have inserted spider genes into bacteria and even goats to make silk, but results have been only partly successful. One reason is that spider silk begins as a liquid protein produced in a special gland in the abdomen. Using the spinneret, the spider applies force that rearranges the protein's molecular structure, transforming it into solid fibre. "When we talk about a spider spinning silk, we're talking about how it applies forces to convert liquid to solid," explained spider-silk expert Todd Blackledge of the University of Akron, who was not involved in the project. "Every year we get closer to mass production, but we're not there yet." For now, we must be content with one extraordinarily beautiful cloth—courtesy of more than a million spiders.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 14–19</h3><div class="q-inst">Reading Passage 2 has six paragraphs, <strong>A–F</strong>. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, <strong>i–ix</strong>.</div></div>
+        <div class="headings-box">
+          <div class="hb-title">List of Headings</div>
+          <div class="head-item"><span class="head-num">i</span> Experimenting with an old idea</div>
+          <div class="head-item"><span class="head-num">ii</span> Life cycle of Madagascar spiders</div>
+          <div class="head-item"><span class="head-num">iii</span> Advances in the textile industry</div>
+          <div class="head-item"><span class="head-num">iv</span> Resources needed to meet the project's demands</div>
+          <div class="head-item"><span class="head-num">v</span> The physical properties of spider silk</div>
+          <div class="head-item"><span class="head-num">vi</span> A scientific analysis of spider silk</div>
+          <div class="head-item"><span class="head-num">vii</span> A unique work of art</div>
+          <div class="head-item"><span class="head-num">viii</span> Importance of the silk-textile market</div>
+          <div class="head-item"><span class="head-num">ix</span> Difficulties of raising spiders in captivity</div>
+        </div>
+        <div class="match-item"><div class="match-qn">14</div><div class="match-txt">Paragraph A</div><select class="match-sel" id="q14" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+        <div class="match-item"><div class="match-qn">15</div><div class="match-txt">Paragraph B</div><select class="match-sel" id="q15" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+        <div class="match-item"><div class="match-qn">16</div><div class="match-txt">Paragraph C</div><select class="match-sel" id="q16" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+        <div class="match-item"><div class="match-qn">17</div><div class="match-txt">Paragraph D</div><select class="match-sel" id="q17" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+        <div class="match-item"><div class="match-qn">18</div><div class="match-txt">Paragraph E</div><select class="match-sel" id="q18" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+        <div class="match-item"><div class="match-qn">19</div><div class="match-txt">Paragraph F</div><select class="match-sel" id="q19" onchange="updateBadge()"><option value="">—</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 20–23</h3><div class="q-inst">Look at the following statements (Questions 20–23) and the list of researchers below. Match each statement with the correct researcher, <strong>A, B or C</strong>. <strong>NB</strong> You may use any letter more than once.</div></div>
+        <div class="endings-box">
+          <div class="hb-title">List of Researchers</div>
+          <div class="end-item"><span class="end-letter">A</span> Simon Peers</div>
+          <div class="end-item"><span class="end-letter">B</span> Nicholas Godley</div>
+          <div class="end-item"><span class="end-letter">C</span> Todd Blackledge</div>
+        </div>
+        <div class="match-item"><div class="match-qn">20</div><div class="match-txt">It takes a tremendous number of spiders to make a small amount of silk.</div><select class="match-sel" id="q20" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
+        <div class="match-item"><div class="match-qn">21</div><div class="match-txt">Scientists want to use the qualities of spider silk for medical purposes.</div><select class="match-sel" id="q21" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
+        <div class="match-item"><div class="match-qn">22</div><div class="match-txt">Scientists are making some progress in their efforts to manufacture spider silk.</div><select class="match-sel" id="q22" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
+        <div class="match-item"><div class="match-qn">23</div><div class="match-txt">Spider silk compares favourably to materials known for their strength.</div><select class="match-sel" id="q23" onchange="updateBadge()"><option value="">—</option><option>A</option><option>B</option><option>C</option></select></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 24–26</h3><div class="q-inst">Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</div></div>
+        <div class="q-note" style="text-align:center;font-weight:700;color:#001840">Producing spider silk in the lab</div>
+        <div class="summary-box">
+          <p>Some researchers have tried to grow silk by introducing genetic material into <span class="q-n">24</span><input type="text" class="ans-input" id="q24" placeholder="......" oninput="updateBadge()" spellcheck="false"> and some animals.</p>
+          <p>It is difficult to make spider silk in a lab because the silk comes from a liquid protein made in a <span class="q-n">25</span><input type="text" class="ans-input" id="q25" placeholder="......" oninput="updateBadge()" spellcheck="false"> inside the spider's body.</p>
+          <p>When a spider spins silk, it applies <span class="q-n">26</span><input type="text" class="ans-input" id="q26" placeholder="......" oninput="updateBadge()" spellcheck="false"> that turns this liquid into solid silk.</p>
+        </div>
+        <div class="passage-nav"><button class="nav-btn" onclick="switchTab(1)">← Passage 1</button><button class="nav-btn next" onclick="switchTab(3)">Passage 3 &nbsp;→</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PASSAGE 3 ===== -->
+  <div class="passage-wrap" id="pw3" style="display:none">
+    <div class="left-panel">
+      <div class="hl-hint">🖊 <strong>Highlight:</strong> select text → choose a colour. Click a highlight to remove.
+        <span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span>
+      </div>
+      <div class="p-label">Reading Passage 3</div>
+      <div class="p-instruction">You should spend about 20 minutes on <strong>Questions 27–40</strong>, which are based on Reading Passage 3 below.</div>
+      <div class="p-title">Darwin and Evolutionary Psychology</div>
+      <div class="p-text">
+        <p>Charles Darwin, the brilliant anthropologist and creator of the theory of evolution, is not normally associated with the modern business world. Nevertheless, Darwinian evolutionary theory is the foundation of a new wave of ideas about human behaviour in general and particularly the way people behave in the workplace; these ideas have given the title of 'evolutionary psychology'. Evolutionary psychology revolves around the notion that our brains, like our bodies, have an inherited evolutionary design that has scarcely changed for 10,000 years. As respected evolutionary psychology experts Leda Cosmides and John Tooby comment, 'our modern skulls house a Stone Age mind'. The US biologist Edward O. Wilson sees evolutionary psychology as being a discipline which is based on both sociobiology, which is the study of the biological basis of social behaviour, and psychology, which is the systematic study of human behaviour.</p>
+        <p>Nigel Nicholson, an organisational psychologist from the London Business School, is a strong supporter of evolutionary psychology and on this subject has published Managing the Human Animal. His book takes the reader on a journey from the Stone Age plains of the savannah to the modern office, and includes a discussion of Darwinism and behavioural psychology, together with a dissection of dysfunctional organisational behaviour. It is an effective approach explaining why people behave as they do, particularly at work. Evolutionary psychology is increasingly being cited in management circles, where managers are trying to understand puzzling aspects of human behaviour and, by doing so, improve the workplace. Nicholson believes that evolutionary psychology can help managers understand what goes wrong in organisational life and what they can do about it.</p>
+        <p>Nicholson maintains that evolutionary psychology dismisses the long-held assumption that our minds are like blank pages just waiting for culture and experience to write on them and shape our nature. He points out that sophisticated research shows the brain actually houses a store of knowledge when we are born, and now genetic research is establishing there are certain genes that account for abilities, tastes and tendencies. The stored knowledge in the human brain has not changed much since the Stone Age. As Tooby and Cosmides stress, there have not been enough generations for a brain that is well-adapted to our post-industrial life to evolve through natural selection.</p>
+        <p>The evolutionary psychology version of human nature revolves around some key elements which we have inherited from our hunter-gatherer minds. One key element is emotion. Emotion was originally essential to keep early man alive and safe from predators. Emotion was, and continues to be, our radar, guiding us throughout today's techno-defined business world. Despite this, the business world emphasises rational, not emotional, behaviour, and does not admit the importance of emotion. We still use the emotional part of our minds to make sense of other people's behaviour and to create an impression, so we can often be taken in by appearances. This mental predisposition actually works best in small communities (the tribe), not in much larger environments filled with people we barely know (the modern workplace). Our minds naturally try to re-create our ancestral communities with networks of no more than 150 people, where there are clear hierarchies and leaders. As a consequence, it takes very little to trigger people's innate distrust of others because our safety in antiquity depended on supporting our near family and friends, whom we valued more than other people.</p>
+        <p>So what advice does Nicholson have for the corporate world? He thinks that by knowing the reasons for people's behaviour it is possible to mould corporate environments into places that have more chance of working efficiently and being pleasant places to work in. Nicholson admits that not everybody in the business world agrees with his belief in the effectiveness of evolutionary psychology in the workplace. One group that resists the theory of evolutionary psychology is young MBA graduates who are just beginning their careers and feel that evolutionary psychology will make their lives at work more difficult. Older and wiser executives point out that they still tend to cling to the idea of a magic formula to bring people into line with corporate strategy. But that is back-to-front thinking, according to Nicholson, who contends that we should be reinventing our business structures, not our fundamental human nature.</p>
+        <p>At the end of his book, Nicholson gives his forecast of what will and will not change in the business world. He believes that most people will still prefer more traditional forms of work and throughout their lives will continue to aim at lifelong status advancement. He also maintains that the line between work and home will be less defined, but that people will prefer traditional working patterns if working from home leaves them isolated from their work community. He doubts that the high-tech ideas of virtual companies will ever be very successful because people will still want to meet each other face-to-face. Nicholson describes his ideal organisation in the future: it would be decentralised, with small sub-units; the staff would be from diverse backgrounds and be allowed a high degree of self-determination. New endeavours and creativity would replace systems and rationality. Nicholson acknowledges that there is a long way to go in terms of the translation of his ideas of evolutionary psychology into practical propositions, but he is confident more and more people will come round to his way of thinking.</p>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 27–31</h3><div class="q-inst">Choose the correct letter, <strong>A, B, C or D</strong>.</div></div>
+        <div class="mc-q">
+          <div class="mc-q-text"><span class="mc-q-num">27</span> The writer's purpose in the first paragraph is to</div>
+          <label class="mc-opt" id="q27A"><input type="radio" name="q27" value="A" onchange="setMC(27,'A')"> <span><span class="mc-letter">A</span> oppose the views of Charles Darwin.</span></label>
+          <label class="mc-opt" id="q27B"><input type="radio" name="q27" value="B" onchange="setMC(27,'B')"> <span><span class="mc-letter">B</span> compare experts' opinions of Darwin's theory.</span></label>
+          <label class="mc-opt" id="q27C"><input type="radio" name="q27" value="C" onchange="setMC(27,'C')"> <span><span class="mc-letter">C</span> explain the theory of evolutionary psychology.</span></label>
+          <label class="mc-opt" id="q27D"><input type="radio" name="q27" value="D" onchange="setMC(27,'D')"> <span><span class="mc-letter">D</span> name experts in the field of evolutionary psychology.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">28</span> In the third paragraph, which view about evolutionary psychology matches Nicholson's opinion?</div>
+          <label class="mc-opt" id="q28A"><input type="radio" name="q28" value="A" onchange="setMC(28,'A')"> <span><span class="mc-letter">A</span> Our characters determine our career choices.</span></label>
+          <label class="mc-opt" id="q28B"><input type="radio" name="q28" value="B" onchange="setMC(28,'B')"> <span><span class="mc-letter">B</span> We begin life without any preconceived notions.</span></label>
+          <label class="mc-opt" id="q28C"><input type="radio" name="q28" value="C" onchange="setMC(28,'C')"> <span><span class="mc-letter">C</span> Our interests and skills depend on our environment.</span></label>
+          <label class="mc-opt" id="q28D"><input type="radio" name="q28" value="D" onchange="setMC(28,'D')"> <span><span class="mc-letter">D</span> We inherit ideas and characteristics from our ancestors.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">29</span> The writer discusses the key element of emotion in order to</div>
+          <label class="mc-opt" id="q29A"><input type="radio" name="q29" value="A" onchange="setMC(29,'A')"> <span><span class="mc-letter">A</span> criticise primitive survival strategies.</span></label>
+          <label class="mc-opt" id="q29B"><input type="radio" name="q29" value="B" onchange="setMC(29,'B')"> <span><span class="mc-letter">B</span> explain attitudes and actions at work.</span></label>
+          <label class="mc-opt" id="q29C"><input type="radio" name="q29" value="C" onchange="setMC(29,'C')"> <span><span class="mc-letter">C</span> demonstrate the slowness of evolution.</span></label>
+          <label class="mc-opt" id="q29D"><input type="radio" name="q29" value="D" onchange="setMC(29,'D')"> <span><span class="mc-letter">D</span> suggest companies today are poorly structured.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">30</span> Which of the following does Nicholson predict will happen in the business world?</div>
+          <label class="mc-opt" id="q30A"><input type="radio" name="q30" value="A" onchange="setMC(30,'A')"> <span><span class="mc-letter">A</span> Companies will remain in city centres.</span></label>
+          <label class="mc-opt" id="q30B"><input type="radio" name="q30" value="B" onchange="setMC(30,'B')"> <span><span class="mc-letter">B</span> Promotion will no longer motivate people.</span></label>
+          <label class="mc-opt" id="q30C"><input type="radio" name="q30" value="C" onchange="setMC(30,'C')"> <span><span class="mc-letter">C</span> Employees will be less independent than now.</span></label>
+          <label class="mc-opt" id="q30D"><input type="radio" name="q30" value="D" onchange="setMC(30,'D')"> <span><span class="mc-letter">D</span> Social interaction will remain important to workers.</span></label>
+        </div>
+        <div class="mc-q" style="margin-top:10px">
+          <div class="mc-q-text"><span class="mc-q-num">31</span> Which of the following is the most suitable title for Reading Passage 3?</div>
+          <label class="mc-opt" id="q31A"><input type="radio" name="q31" value="A" onchange="setMC(31,'A')"> <span><span class="mc-letter">A</span> How successful companies manage change.</span></label>
+          <label class="mc-opt" id="q31B"><input type="radio" name="q31" value="B" onchange="setMC(31,'B')"> <span><span class="mc-letter">B</span> Understanding the origins of workplace behaviour.</span></label>
+          <label class="mc-opt" id="q31C"><input type="radio" name="q31" value="C" onchange="setMC(31,'C')"> <span><span class="mc-letter">C</span> Darwin's theories rejected by modern management.</span></label>
+          <label class="mc-opt" id="q31D"><input type="radio" name="q31" value="D" onchange="setMC(31,'D')"> <span><span class="mc-letter">D</span> Why post-industrial organisations need to evolve more quickly.</span></label>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 32–35</h3><div class="q-inst">Do the following statements agree with the claims of the writer in Reading Passage 3?</div></div>
+        <div class="q-note"><strong>YES</strong> – if the statement agrees with the claims of the writer<br><strong>NO</strong> – if the statement contradicts the claims of the writer<br><strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this</div>
+        <div class="yng-item" id="row32"><div class="yng-qn">32</div><div class="yng-txt">Nicholson makes a persuasive argument in his book.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(32,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(32,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(32,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row33"><div class="yng-qn">33</div><div class="yng-txt">Tooby and Cosmides believe natural selection through the generations has prepared us for modern times.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(33,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(33,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(33,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row34"><div class="yng-qn">34</div><div class="yng-txt">Our reliance on technology causes emotional problems in the workplace.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(34,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(34,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(34,'NOT GIVEN',this)">NG</button></div></div>
+        <div class="yng-item" id="row35"><div class="yng-qn">35</div><div class="yng-txt">People today are more trusting than they used to be.</div><div class="yng-opts"><button class="yng-btn" data-val="YES" onclick="setYNG(35,'YES',this)">YES</button><button class="yng-btn" data-val="NO" onclick="setYNG(35,'NO',this)">NO</button><button class="yng-btn" data-val="NOT GIVEN" onclick="setYNG(35,'NOT GIVEN',this)">NG</button></div></div>
+      </div>
+      <hr class="divider">
+      <div class="q-block">
+        <div class="q-head"><h3>Questions 36–40</h3><div class="q-inst">Complete the summary using the list of words, <strong>A–I</strong>, below. Write the correct letter, <strong>A–I</strong>.</div></div>
+        <div class="endings-box">
+          <div class="hb-title">List of Words</div>
+          <div class="end-item"><span class="end-letter">A</span> business leaders &nbsp;·&nbsp; <span class="end-letter">B</span> MBA graduates &nbsp;·&nbsp; <span class="end-letter">C</span> promotion structures</div>
+          <div class="end-item"><span class="end-letter">D</span> reward strategy &nbsp;·&nbsp; <span class="end-letter">E</span> magic formula &nbsp;·&nbsp; <span class="end-letter">F</span> strategic planning</div>
+          <div class="end-item"><span class="end-letter">G</span> back-to-front thinking &nbsp;·&nbsp; <span class="end-letter">H</span> business environments &nbsp;·&nbsp; <span class="end-letter">I</span> human nature</div>
+        </div>
+        <div class="q-note" style="text-align:center;font-weight:700;color:#001840">Nicholson's advice to the corporate world</div>
+        <div class="summary-box">
+          <p>Nicholson believes that if we know why people act the way they do, we can change <span class="q-n">36</span><select class="match-sel" id="q36" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select> so employees will work more efficiently.</p>
+          <p>Nicholson's ideas are unwelcome to <span class="q-n">37</span><select class="match-sel" id="q37" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>, but some executives are more open to what evolutionary psychology says.</p>
+          <p>However, these executives still believe that there is a <span class="q-n">38</span><select class="match-sel" id="q38" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select> that will make employees act according to the company's practices.</p>
+          <p>According to Nicholson, these senior executives are engaging in <span class="q-n">39</span><select class="match-sel" id="q39" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select>, and we should not try to change <span class="q-n">40</span><select class="match-sel" id="q40" onchange="updateBadge()" style="min-width:60px"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option></select> but instead we should change our business structures.</p>
+        </div>
+        <div class="passage-nav"><button class="nav-btn" onclick="switchTab(2)">← Passage 2</button><span class="nav-spacer"></span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end examScreen -->
+
+<!-- RESULTS -->
+<div id="resultsScreen" style="display:none;min-height:100vh;background:linear-gradient(145deg,#001840,#0055a4);padding:40px 20px;overflow-y:auto">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.4);max-width:520px;width:100%;text-align:center;padding:48px 40px;margin:auto">
+    <div style="font-size:64px;margin-bottom:16px">✅</div>
+    <h2 style="font-size:24px;font-weight:900;color:#001840;margin-bottom:10px">Test Completed!</h2>
+    <p id="resSubtitle" style="font-size:15px;color:#555;margin-bottom:24px"></p>
+    <div style="background:#f0f5ff;border-radius:10px;padding:18px 24px;margin-bottom:24px;font-size:15px;color:#333;line-height:1.8">
+      Your results have been recorded and<br><strong>automatically sent to your teacher</strong>.<br>You will receive feedback as soon as possible.
+    </div>
+    <div id="emailStatus" style="font-size:14px;color:#888">✉ Sending results to teacher…</div>
+  </div>
+</div>
+
+<script>
+let studentName='',studentDOB='',examStartTime='';
+let timerInterval=null,timeLeft=3600;
+let answers={};
+let submitted=false;
+const DRAFT_KEY='ielts_reading_mock_2026_10_t2';
+let draftSaveTimer=null;
+
+function saveDraft(){
+  if(submitted||!studentName) return;
+  try{
+    const saved={};
+    document.querySelectorAll('input.ans-input').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    document.querySelectorAll('select.match-sel').forEach(el=>{if(el.id) saved[el.id]=el.value;});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({name:studentName,dob:studentDOB,timeLeft,inputs:saved,btnAnswers:{...answers},savedAt:new Date().toISOString()}));
+  }catch(e){}
+}
+function saveDraftDebounced(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(saveDraft,2000);}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+function checkReadingDraft(){
+  try{const raw=localStorage.getItem(DRAFT_KEY);if(!raw)return;const d=JSON.parse(raw);if(!d||!d.name)return;
+    const t=new Date(d.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('draftName').textContent=d.name;document.getElementById('draftTime').textContent=t;
+    document.getElementById('modalDraft').style.display='flex';}catch(e){}
+}
+function restoreReadingDraft(){
+  try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(!d){document.getElementById('modalDraft').style.display='none';return;}
+    document.getElementById('fullName').value=d.name||'';document.getElementById('dob').value=d.dob||'';
+    document.getElementById('modalDraft').style.display='none';startExam();
+    if(d.timeLeft>0)timeLeft=d.timeLeft;
+    if(d.inputs){Object.entries(d.inputs).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});}
+    if(d.btnAnswers){Object.assign(answers,d.btnAnswers);
+      for(let i=8;i<=13;i++){const v=answers['q'+i];if(!v)continue;const row=document.getElementById('row'+i);if(row)row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.toggle('sel',b.dataset.val===v));}
+      for(let i=32;i<=35;i++){const v=answers['q'+i];if(!v)continue;const row=document.getElementById('row'+i);if(row)row.querySelectorAll('.yng-btn').forEach(b=>b.classList.toggle('sel',b.dataset.val===v));}
+      [27,28,29,30,31].forEach(i=>{const v=answers['q'+i];if(!v)return;const r=document.querySelector('input[name="q'+i+'"][value="'+v+'"]');if(r)r.checked=true;['A','B','C','D'].forEach(l=>{const el=document.getElementById('q'+i+l);if(el)el.classList.toggle('sel',l===v);});});
+    }
+    updateBadge();
+  }catch(e){document.getElementById('modalDraft').style.display='none';}
+}
+function discardReadingDraft(){clearDraft();document.getElementById('modalDraft').style.display='none';}
+document.addEventListener('input',e=>{if(e.target.classList.contains('ans-input'))saveDraftDebounced();});
+document.addEventListener('change',e=>{if(e.target.classList.contains('match-sel'))saveDraftDebounced();});
+window.addEventListener('beforeunload',e=>{if(studentName&&!submitted){saveDraft();e.preventDefault();return e.returnValue='';}});
+window.addEventListener('load',()=>{checkReadingDraft();setInterval(saveDraft,30000);});
+
+const ANSWER_KEY={
+  q1:['beetle','beetles'],q2:'roots',q3:'expensive',q4:'gardeners',q5:'moth',q6:'hawaii',q7:'failure',
+  q8:'FALSE',q9:'NOT GIVEN',q10:'TRUE',q11:'NOT GIVEN',q12:'FALSE',q13:'TRUE',
+  q14:'vii',q15:'v',q16:'ix',q17:'i',q18:'iv',q19:'vi',
+  q20:'B',q21:'A',q22:'C',q23:'A',
+  q24:'bacteria',q25:'gland',q26:'force',
+  q27:'C',q28:'D',q29:'B',q30:'D',q31:'B',
+  q32:'YES',q33:'NO',q34:'NOT GIVEN',q35:'NO',
+  q36:'H',q37:'B',q38:'E',q39:'G',q40:'I'
+};
+const BAND_TABLE=[[39,9.0],[37,8.5],[35,8.0],[33,7.5],[30,7.0],[27,6.5],[23,6.0],[19,5.5],[15,5.0],[13,4.5],[10,4.0],[8,3.5],[6,3.0],[4,2.5]];
+function getBand(s){for(const[min,b]of BAND_TABLE){if(s>=min)return b.toFixed(1);}return'2.0';}
+
+function startExam(){
+  const name=document.getElementById('fullName').value.trim();const dob=document.getElementById('dob').value;
+  let ok=true;document.getElementById('nameErr').style.display='none';document.getElementById('dobErr').style.display='none';
+  if(!name){document.getElementById('nameErr').style.display='block';ok=false;}
+  if(!dob){document.getElementById('dobErr').style.display='block';ok=false;}
+  if(!ok)return;
+  studentName=name;studentDOB=dob;examStartTime=new Date().toLocaleString('en-GB');
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('examScreen').style.display='flex';
+  document.getElementById('studentBar').textContent='👤 '+studentName;
+  startTimer();showToast('Good luck, '+studentName.split(' ')[0]+'! You have 60 minutes.',3000);
+}
+function startTimer(){
+  timerInterval=setInterval(()=>{
+    timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;const d=document.getElementById('timerDisplay');
+    d.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');d.className='';
+    if(timeLeft<=300)d.classList.add('warn');if(timeLeft<=60)d.classList.add('danger');
+    if(timeLeft<=0){clearInterval(timerInterval);d.textContent='00:00';document.getElementById('timeupModal').style.display='flex';}
+  },1000);
+}
+function switchTab(n){[1,2,3].forEach(i=>{document.getElementById('pw'+i).style.display=i===n?'flex':'none';document.getElementById('tab'+i+'btn').classList.toggle('active',i===n);});}
+function setTFNG(q,v,btn){const row=document.getElementById('row'+q);row.querySelectorAll('.tfng-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');answers['q'+q]=v;saveDraftDebounced();updateBadge();}
+function setYNG(q,v,btn){const row=document.getElementById('row'+q);row.querySelectorAll('.yng-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');answers['q'+q]=v;saveDraftDebounced();updateBadge();}
+function setMC(q,v){answers['q'+q]=v;['A','B','C','D'].forEach(l=>{const el=document.getElementById('q'+q+l);if(el)el.classList.toggle('sel',l===v);});saveDraftDebounced();updateBadge();}
+function updateCheck(grp,el,max){
+  const c=document.getElementById('group'+grp);const checks=c.querySelectorAll('input[type=checkbox]');
+  const selected=Array.from(checks).filter(x=>x.checked);
+  if(selected.length>max&&el.checked){el.checked=false;}
+  c.querySelectorAll('.chk-opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+  answers[grp]=Array.from(c.querySelectorAll('input:checked')).map(i=>i.value);
+  saveDraftDebounced();updateBadge();
+}
+
+function countAnswered(){
+  let p1=0,p2=0,p3=0;
+  [1,2,3,4,5,6,7].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value.trim())p1++;});
+  for(let i=8;i<=13;i++)if(answers['q'+i])p1++;
+  [14,15,16,17,18,19,20,21,22,23].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value)p2++;});
+  [24,25,26].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value.trim())p2++;});
+  [27,28,29,30,31].forEach(i=>{if(document.querySelector('input[name="q'+i+'"]:checked'))p3++;});
+  for(let i=32;i<=35;i++)if(answers['q'+i])p3++;
+  [36,37,38,39,40].forEach(i=>{const el=document.getElementById('q'+i);if(el&&el.value)p3++;});
+  return{p1,p2,p3};
+}
+function updateBadge(){const{p1,p2,p3}=countAnswered();
+  if(p1===13)document.getElementById('tab1btn').classList.add('complete');
+  if(p2===13)document.getElementById('tab2btn').classList.add('complete');
+  if(p3===14)document.getElementById('tab3btn').classList.add('complete');}
+
+function confirmSubmit(){const m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timeLeft').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');document.getElementById('confirmModal').style.display='flex';}
+function closeConfirm(){document.getElementById('confirmModal').style.display='none';}
+function submitTest(){
+  clearInterval(timerInterval);document.getElementById('confirmModal').style.display='none';document.getElementById('timeupModal').style.display='none';
+  document.getElementById('examScreen').style.display='none';collectAllAnswers();showResults();
+}
+function collectAllAnswers(){
+  [1,2,3,4,5,6,7,24,25,26].forEach(i=>{const el=document.getElementById('q'+i);if(el)answers['q'+i]=(el.value||'').trim().toLowerCase();});
+  [14,15,16,17,18,19,20,21,22,23,36,37,38,39,40].forEach(i=>{const el=document.getElementById('q'+i);if(el)answers['q'+i]=el.value;});
+  [27,28,29,30,31].forEach(i=>{const r=document.querySelector('input[name="q'+i+'"]:checked');if(r)answers['q'+i]=r.value;});
+}
+function scoreAnswers(){
+  let total=0,p1=0,p2=0,p3=0;const results={};
+  function chk(q,passage){
+    const k='q'+q;const correct=ANSWER_KEY[k];const student=answers[k]||'';let ok=false;
+    if(Array.isArray(correct))ok=correct.some(c=>c.toLowerCase()===student.toLowerCase());
+    else ok=(correct||'').toLowerCase()===(student||'').toLowerCase();
+    results[q]={student,correct:Array.isArray(correct)?correct.join(' / '):correct,ok};
+    if(ok){total++;if(passage===1)p1++;else if(passage===2)p2++;else p3++;}
+  }
+  for(let i=1;i<=13;i++)chk(i,1);
+  for(let i=14;i<=26;i++)chk(i,2);
+  for(let i=27;i<=40;i++)chk(i,3);
+  return{total,p1,p2,p3,results};
+}
+function showResults(){
+  submitted=true;clearDraft();
+  const{total,p1,p2,p3,results}=scoreAnswers();const band=getBand(total);
+  window._results={total,p1,p2,p3,band,results};
+  document.getElementById('resultsScreen').style.display='block';
+  document.getElementById('resSubtitle').textContent=studentName+' · '+new Date().toLocaleDateString('en-GB');
+  setTimeout(()=>sendToTeacher(),1000);
+}
+function pdfSafe(s){if(!s)return '';return s
+  .replace(/[àáảãạăằắẳẵặâầấẩẫậ]/g,'a').replace(/[ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬ]/g,'A').replace(/đ/g,'d').replace(/Đ/g,'D')
+  .replace(/[èéẻẽẹêềếểễệ]/g,'e').replace(/[ÈÉẺẼẸÊỀẾỂỄỆ]/g,'E').replace(/[ìíỉĩị]/g,'i').replace(/[ÌÍỈĨỊ]/g,'I')
+  .replace(/[òóỏõọôồốổỗộơờớởỡợ]/g,'o').replace(/[ÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢ]/g,'O')
+  .replace(/[ùúủũụưừứửữự]/g,'u').replace(/[ÙÚỦŨỤƯỪỨỬỮỰ]/g,'U').replace(/[ỳýỷỹỵ]/g,'y').replace(/[ỲÝỶỸỴ]/g,'Y');}
+function formatDOB(d){return d?new Date(d).toLocaleDateString('en-GB'):'';}
+function buildPDFDoc(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,H=297,M=18,CW=W-M*2,safeName=pdfSafe(studentName);
+  doc.setFillColor(0,45,114);doc.rect(0,0,W,36,'F');doc.setFillColor(200,164,0);doc.rect(0,36,W,1.5,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text('IELTS Reading Mock - Oct 2026 Test 2',W/2,13,{align:'center'});
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Student Result Report  ·  Huong Stella Paradigm',W/2,22,{align:'center'});
+  doc.setFontSize(9);doc.text('Date: '+examStartTime,W/2,30,{align:'center'});
+  let y=45;doc.setFillColor(240,244,252);doc.setDrawColor(0,45,114);doc.setLineWidth(0.6);doc.roundedRect(M,y,CW,30,2,2,'FD');
+  doc.setTextColor(0,45,114);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CANDIDATE INFORMATION',M+5,y+7);
+  doc.setTextColor(40,40,40);doc.setFontSize(10);const half=CW/2;
+  [['Full Name',safeName],['Date of Birth',formatDOB(studentDOB)],['Test Date',examStartTime.split(',')[0]||examStartTime],['Test Name','IELTS Reading Mock - Oct 2026 Test 2']].forEach((r,i)=>{
+    const col=i<2?0:1,row=i%2,rx=M+5+col*half,ry=y+15+row*9;doc.setFont('helvetica','bold');doc.text(r[0]+': ',rx,ry);
+    const lw=doc.getTextWidth(r[0]+': ');doc.setFont('helvetica','normal');doc.text(r[1],rx+lw,ry);});
+  y+=38;const{total,p1,p2,p3,band}=window._results;const pct=Math.round(total/40*100);
+  doc.setFillColor(0,45,114);doc.roundedRect(M,y,CW,28,4,4,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(28);
+  doc.text('Score: '+total+' / 40',W/2,y+13,{align:'center'});doc.setFontSize(13);doc.text('Band: '+band+'  ·  '+pct+'%',W/2,y+23,{align:'center'});
+  y+=34;const parts=[{qs:13,lbl:'Passage 1 (Q1–13)',sc:p1},{qs:13,lbl:'Passage 2 (Q14–26)',sc:p2},{qs:14,lbl:'Passage 3 (Q27–40)',sc:p3}];
+  const colW=(CW-8)/3;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(0,51,102);doc.text('PASSAGE SCORES',M,y+6);y+=10;
+  parts.forEach((pt,i)=>{const x=M+i*(colW+4);doc.setFillColor(240,244,248);doc.roundedRect(x,y,colW,20,3,3,'F');doc.setFillColor(0,51,102);doc.rect(x,y,colW,4,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(7);doc.text(pt.lbl,x+colW/2,y+2.8,{align:'center'});doc.setTextColor(0,51,102);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(pt.sc+'/'+pt.qs,x+colW/2,y+14,{align:'center'});});
+  y+=26;const{results}=window._results;
+  const blocks=[{from:1,to:13,label:'Passage 1 – Q1–13'},{from:14,to:26,label:'Passage 2 – Q14–26'},{from:27,to:40,label:'Passage 3 – Q27–40'}];
+  blocks.forEach(({from,to,label})=>{
+    if(y>255){doc.addPage();y=15;}
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(0,51,102);doc.text(label,M,y);y+=6;
+    const rowH=9,cols=5,cw=(W-M*2)/cols;let idx=0;
+    for(let q=from;q<=to;q++){const d=results[q]||{student:'—',correct:'',ok:false};const col=idx%cols,row=Math.floor(idx/cols);const x=M+col*cw;
+      if(y+row*rowH>265&&col===0&&row>0){doc.addPage();y=15;}
+      const ady=y+row*rowH;doc.setFillColor(d.ok?232:255,d.ok?245:235,d.ok?232:235);doc.rect(x,ady-5,cw-1,rowH-1,'F');
+      doc.setTextColor(d.ok?30:180,d.ok?110:30,d.ok?40:30);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Q'+q+': '+(d.student||'—').substring(0,20),x+2,ady);
+      if(!d.ok){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('✓ '+(d.correct||'').substring(0,22),x+2,ady+3.5);}idx++;}
+    const rows=Math.ceil((to-from+1)/cols);y+=rows*rowH+6;
+  });
+  const tp=doc.internal.getNumberOfPages();for(let p=1;p<=tp;p++){doc.setPage(p);doc.setFillColor(0,45,114);doc.rect(0,H-11,W,11,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8);
+    doc.text('IELTS Reading Mock - Oct 2026 Test 2  ·  Huong Stella Paradigm  ·  '+safeName,M,H-4);doc.text('Page '+p+' of '+tp,W-M,H-4,{align:'right'});}
+  return doc;
+}
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
+function setEmailStatus(msg,color){const el=document.getElementById('emailStatus');if(el){el.textContent=msg;el.style.color=color||'#888';}}
+function sendToTeacher(){
+  if(!window._results)return;const{total,p1,p2,p3,band,results}=window._results;const details={};
+  for(let i=1;i<=40;i++){if(results[i])details[i]=results[i];}
+  const doc=buildPDFDoc();const pdfBase64=doc.output('datauristring').split(',')[1];
+  setEmailStatus('✉ Sending results to teacher…','#888');
+  fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({
+    name:studentName,dob:studentDOB,date:examStartTime,testName:'IELTS Reading Mock - Oct 2026 Test 2',
+    raw:total,band:String(band),pct:Math.round(total/40*100),scores:{1:p1,2:p2,3:p3,4:'—'},details,pdf:pdfBase64
+  })}).then(r=>r.json()).then(res=>{
+    if(res.status==='ok')setEmailStatus('✅ Results sent to teacher successfully.','#27ae60');
+    else setEmailStatus('❌ Send failed: '+res.message,'#c0392b');
+  }).catch(err=>setEmailStatus('❌ Could not connect: '+err,'#c0392b'));
+}
+
+// ── HIGHLIGHT ──
+let _savedRange=null;
+function showToast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>{t.style.display='none';},ms||2500);}
+function makeMarkListener(mark){mark.addEventListener('click',function(e){e.stopPropagation();const p=this.parentNode;while(this.firstChild)p.insertBefore(this.firstChild,this);p.removeChild(this);p.normalize();});}
+document.addEventListener('mouseup',e=>{
+  if(e.target.closest('#hlToolbar'))return;
+  if(!e.target.closest('.left-panel')){hideHL();return;}
+  const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.toString().trim()){hideHL();return;}
+  const range=sel.getRangeAt(0);_savedRange=range.cloneRange();const rect=range.getBoundingClientRect();
+  const bar=document.getElementById('hlToolbar');bar.style.display='flex';const barW=bar.offsetWidth||230;
+  let left=rect.left+rect.width/2-barW/2;left=Math.max(8,Math.min(left,window.innerWidth-barW-8));
+  let top=rect.top-52+window.scrollY;if(top<8)top=rect.bottom+10+window.scrollY;
+  bar.style.left=left+'px';bar.style.top=top+'px';
+});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#hlToolbar'))hideHL();});
+function hideHL(){document.getElementById('hlToolbar').style.display='none';_savedRange=null;}
+function applyHL(color){const range=_savedRange;if(!range)return;
+  try{const mark=document.createElement('mark');mark.className='hl-'+color;mark.title='Click to remove';makeMarkListener(mark);range.surroundContents(mark);}
+  catch(e){try{const frag=range.extractContents();const mark=document.createElement('mark');mark.className='hl-'+color;mark.title='Click to remove';makeMarkListener(mark);mark.appendChild(frag);range.insertNode(mark);}catch(e2){showToast('Please highlight within a single paragraph.',2500);}}
+  window.getSelection().removeAllRanges();hideHL();}
+function eraseHL(){if(_savedRange){const anc=_savedRange.commonAncestorContainer;const el=anc.nodeType===3?anc.parentElement:anc;const panel=el.closest('.left-panel');
+  if(panel){[...panel.querySelectorAll('mark[class^="hl-"]')].forEach(m=>{const mR=document.createRange();mR.selectNode(m);
+    if(_savedRange.compareBoundaryPoints(Range.END_TO_START,mR)<=0&&_savedRange.compareBoundaryPoints(Range.START_TO_END,mR)>=0){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}});}}
+  window.getSelection().removeAllRanges();hideHL();}
+
+// ── ANTI-CHEAT ──
+document.addEventListener('copy',e=>{if(!e.target.closest('.right-panel')&&!e.target.closest('#resultsScreen')){e.preventDefault();showToast('Text copying is disabled during the exam.',2000);}});
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.left-panel'))e.preventDefault();});
+document.addEventListener('keydown',e=>{const ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl&&(e.key==='f'||e.key==='F')){e.preventDefault();showToast('🔒 Search is disabled during the exam.',2500);return;}
+  if(ctrl&&e.shiftKey&&e.key.toUpperCase()==='R'){e.preventDefault();if(!confirm('Register "'+TEST_META.testName+'" in Test Map?'))return;
+    fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'registerTest'},TEST_META))}).then(r=>r.json()).then(res=>alert(res.status==='ok'?'✅ Registered':'❌ '+(res.message||'Error'))).catch(err=>alert('❌ '+err));}
+});
+const TEST_META={testName:"IELTS Reading Mock - Oct 2026 Test 2",skill:"Reading",mockNum:"RM-2026-10-2",file:"IELTS_Reading_Mock_2026-10-T2.html",source:"ieltsactualtests.com — Oct 2026 Test 2 (recall-based)",draftKey:"ielts_reading_mock_2026_10_t2",audio:"-"};
+</script>
+</body>
+</html>
