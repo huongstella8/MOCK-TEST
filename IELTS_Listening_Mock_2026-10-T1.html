@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening Mock Test – 2026-10 Test 1</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ielts-blue:#003366;--ielts-red:#C8102E;--ielts-gold:#F0A500;
+    --bg:#f4f6f8;--white:#ffffff;--border:#ccc;--text:#1a1a1a;
+    --correct:#2e7d32;--wrong:#c62828;--neutral:#666;
+  }
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  /* ===== LOGIN ===== */
+  #loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+    background:linear-gradient(145deg,#001a52 0%,#003fa3 60%,#005fc7 100%)}
+  .login-box{background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.35);
+    padding:44px 40px 36px;max-width:460px;width:100%;position:relative;z-index:1}
+  .login-title{font-size:21px;font-weight:800;color:#002d72;text-align:center;margin-bottom:4px;}
+  .login-sub{font-size:13px;color:#888;text-align:center;margin-bottom:28px;}
+  .form-group{margin-bottom:18px}
+  .form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;
+    text-transform:uppercase;color:#555;margin-bottom:6px}
+  .form-group input{width:100%;padding:13px 15px;border:2px solid #dde2ea;border-radius:9px;
+    font-size:15px;color:#222;outline:none;transition:border-color .2s,box-shadow .2s;font-family:inherit}
+  .form-group input:focus{border-color:#0057b7;box-shadow:0 0 0 3px rgba(0,87,183,.12)}
+  .btn-start{width:100%;padding:15px;background:#002d72;color:#fff;border:none;border-radius:9px;
+    font-size:15px;font-weight:800;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;
+    transition:background .2s,transform .1s;margin-top:6px}
+  .btn-start:hover{background:#0057b7}
+  .btn-start:active{transform:scale(.98)}
+  .login-note{font-size:12px;color:#bbb;text-align:center;margin-top:16px;line-height:1.6}
+  .login-note strong{color:#999}
+  /* ===== EXAM LAYOUT ===== */
+  #examScreen{display:none;flex-direction:column;min-height:100vh}
+  .exam-header{background:var(--ielts-blue);color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .exam-header .h-title{font-size:16px;font-weight:700;letter-spacing:1px}
+  .exam-header .h-candidate{font-size:13px;opacity:.85}
+  .status-bar{background:#1a3a5c;color:#fff;padding:8px 24px;display:flex;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}
+  .phase-badge{background:var(--ielts-gold);color:#000;padding:3px 12px;border-radius:12px;font-weight:700;font-size:12px}
+  .timer-display{display:flex;align-items:center;gap:8px}
+  .timer-circle{width:44px;height:44px;border-radius:50%;border:3px solid var(--ielts-gold);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ielts-gold);background:rgba(240,165,0,.1)}
+  .timer-circle.urgent{border-color:#ff6b6b;color:#ff6b6b;background:rgba(255,107,107,.1)}
+  .audio-indicator{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:5px 14px;border-radius:20px}
+  .audio-bars{display:flex;align-items:flex-end;gap:2px;height:18px}
+  .audio-bars span{width:3px;background:var(--ielts-gold);border-radius:1px;animation:none}
+  .audio-bars.playing span{animation:barBounce .6s infinite alternate}
+  .audio-bars span:nth-child(2){animation-delay:.1s}
+  .audio-bars span:nth-child(3){animation-delay:.2s}
+  .audio-bars span:nth-child(4){animation-delay:.15s}
+  @keyframes barBounce{0%{height:4px}100%{height:16px}}
+  /* ===== TABS ===== */
+  .tabs-nav{background:#e8eef5;border-bottom:1px solid #c5d0dd;display:flex;padding:0 24px;overflow-x:auto}
+  .tab-btn{padding:12px 22px;font-size:14px;font-weight:600;border:none;background:none;cursor:pointer;color:#556;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+  .tab-btn.active{color:var(--ielts-blue);border-bottom-color:var(--ielts-red);background:var(--white)}
+  .tab-btn.locked{cursor:not-allowed;opacity:.45}
+  .tab-btn:not(.locked):hover:not(.active){background:rgba(0,51,102,.05)}
+  .tab-content{display:none;padding:24px;max-width:980px;margin:0 auto;width:100%}
+  .tab-content.active{display:block}
+  /* ===== AUDIO SECTION ===== */
+  .audio-section{background:linear-gradient(135deg,#003366,#004a8f);color:#fff;border-radius:10px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .audio-section .a-info{font-size:14px;line-height:1.8}
+  .audio-section .a-info strong{font-size:16px;display:block;margin-bottom:4px}
+  .cb-group label,.mc-group label{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1px solid #d7dee8;border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff;transition:background .15s,border-color .15s}
+  .cb-group label:hover,.mc-group label:hover{background:#f2f6fc}
+  .cb-group label.selected,.mc-group label.selected{background:#e7f0ff;border-color:var(--ielts-blue)}
+  .cb-group input,.mc-group input{margin-top:3px}
+  .btn-play{background:var(--ielts-gold);color:#000;border:none;padding:11px 28px;border-radius:25px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:transform .1s,background .2s}
+  .btn-play:hover{background:#e09400;transform:scale(1.02)}
+  .btn-play:disabled{background:#999;cursor:not-allowed;transform:none}
+  .progress-bar-wrap{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:10px;overflow:hidden;width:100%}
+  .progress-bar-fill{height:100%;background:var(--ielts-gold);border-radius:3px;transition:width .5s linear;width:0}
+  .audio-time{font-size:12px;opacity:.75;margin-top:4px;text-align:right}
+  /* ===== QUESTIONS ===== */
+  .part-title{font-size:20px;font-weight:800;color:var(--ielts-blue);margin-bottom:4px}
+  .part-subtitle{font-size:14px;color:var(--neutral);margin-bottom:14px;font-style:italic}
+  .q-section{background:#fff;border:1px solid #dde3eb;border-radius:10px;padding:20px 24px;margin-bottom:20px}
+  .q-section-title{font-size:15px;font-weight:700;color:var(--ielts-blue);margin-bottom:6px}
+  .q-section-instruction{font-size:14px;font-style:italic;color:#444;margin-bottom:16px;padding:8px 12px;background:#f9fafc;border-left:3px solid var(--ielts-gold);border-radius:0 4px 4px 0;line-height:1.6}
+  .q-stem{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.5}
+  .q-hint{font-size:13px;color:var(--neutral);margin-top:4px}
+  .q-num{font-weight:700;color:var(--ielts-blue);margin-right:4px;min-width:26px;display:inline-block}
+  .q-input{padding:6px 10px;border:2px solid #c5d0dd;border-radius:6px;font-size:15px;width:150px;transition:border-color .2s;background:#fff;font-family:inherit}
+  .q-input:focus{outline:none;border-color:var(--ielts-blue)}
+  .q-input.wide{width:200px}
+  .mc-group{margin-bottom:12px}
+  .mc-group label{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:15px;color:#333;border:1px solid #e0e6ef;margin-bottom:6px;transition:background .15s;line-height:1.5}
+  .mc-group label:hover{background:#f0f5ff}
+  .mc-group label.selected{background:#e8f0fe;border-color:var(--ielts-blue)}
+  .mc-group input[type=radio]{accent-color:var(--ielts-blue);flex-shrink:0;margin-top:2px}
+  .mc-letter{font-weight:700;color:var(--ielts-blue);min-width:20px}
+  .q-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #eef0f4}
+  .q-row:last-child{border-bottom:none}
+  .q-num-cell{font-weight:700;color:var(--ielts-blue);min-width:32px;font-size:15px}
+  .q-label{font-size:15px;flex:1;color:#333;line-height:1.5}
+  .q-select{padding:6px 10px;border:2px solid #c5d0dd;border-radius:6px;font-size:15px;background:#fff;cursor:pointer;min-width:70px;font-family:inherit}
+  .q-select:focus{outline:none;border-color:var(--ielts-blue)}
+  /* form table */
+  .ielts-form{width:100%;border-collapse:collapse;border:1px solid #b8c4d0;margin-bottom:8px}
+  .ielts-form th,.ielts-form td{border:1px solid #b8c4d0;padding:9px 14px;font-size:14.5px;color:#333;vertical-align:top;line-height:1.7}
+  .ielts-form th{background:#eef2f7;font-weight:700;color:var(--ielts-blue);width:42%;text-align:left}
+  .ielts-form .example-row td{font-style:italic;background:#f8f9fc}
+  .notes-list{list-style:none;margin:0}
+  .notes-list li{position:relative;padding:6px 0 6px 18px;font-size:15px;line-height:1.7;color:#333}
+  .notes-list li::before{content:'•';position:absolute;left:2px;color:var(--ielts-blue);font-weight:700}
+  /* matching box */
+  .match-layout{display:flex;gap:24px;align-items:flex-start}
+  .match-questions{flex:0 0 46%;max-width:46%;min-width:0}
+  .match-options{flex:1;min-width:300px;background:#f4f6f8;border-radius:8px;padding:16px 20px;font-size:14.5px;line-height:1.9;color:#222}
+  .match-options .opt-row{display:flex;gap:10px;padding:4px 0;align-items:flex-start}
+  .match-options .opt-letter{font-weight:700;color:var(--ielts-blue);min-width:20px;flex-shrink:0}
+  @media(max-width:760px){.match-layout{flex-direction:column}.match-questions,.match-options{max-width:100%;width:100%;flex:none}}
+  /* flow chart */
+  .flow-box{width:100%}
+  .flow-step{border:2px solid #c5d0dd;border-radius:8px;padding:10px 14px;background:#f8fbff;font-size:14px;line-height:1.6}
+  .flow-step .fl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  /* drag & drop (Q26-30) */
+  .dd-layout{display:flex;gap:18px;align-items:flex-start}
+  .dd-questions{flex:1 1 58%;min-width:0}
+  .dd-box{flex:0 0 38%;min-width:180px;position:sticky;top:0;background:#f4f6f8;border-radius:8px;padding:12px 12px;border:1px solid #dde3ed}
+  @media(max-width:760px){.dd-layout{flex-direction:column}.dd-questions,.dd-box{flex:none;width:100%}}
+  .drop-slot{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;border:2px dashed #9fb2c8;border-radius:6px;background:#fff;color:#001840;font-weight:800;font-size:15px;vertical-align:middle;margin:0 3px;cursor:pointer;transition:all .12s}
+  .drop-slot.over{border-color:#0055a4;background:#eaf2ff;transform:scale(1.06)}
+  .drop-slot.filled{border-style:solid;border-color:#001840;background:#001840;color:#fff}
+  .drag-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid #cdd7e5;border-radius:6px;background:#fff;margin-bottom:6px;cursor:grab;font-size:13.5px;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .drag-chip:hover{border-color:#0055a4}
+  .drag-chip:active{cursor:grabbing}
+  .drag-chip.used{opacity:.38;background:#eef1f5;cursor:default}
+  .drag-chip .opt-letter{font-weight:800;color:#0055a4;min-width:18px}
+  .flow-arrow{text-align:center;color:#0055a4;font-size:18px;line-height:1;margin:5px 0}
+  /* ===== HIGHLIGHT ===== */
+  mark.hl-yellow{background:#fff176;color:inherit;border-radius:2px;cursor:pointer}
+  mark.hl-green{background:#b9f6ca;color:inherit;border-radius:2px;cursor:pointer}
+  mark.hl-pink{background:#fce4ec;color:inherit;border-radius:2px;cursor:pointer}
+  mark.hl-blue{background:#bbdefb;color:inherit;border-radius:2px;cursor:pointer}
+  mark[class^="hl-"]:hover{filter:brightness(.88)}
+  .hl-toolbar{position:fixed;background:#1a1a2e;border-radius:9px;padding:7px 10px;display:none;flex-direction:row;gap:7px;align-items:center;z-index:9000;box-shadow:0 6px 24px rgba(0,0,0,.45);user-select:none}
+  .hl-toolbar::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#1a1a2e;border-bottom:none}
+  .hl-color{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;flex-shrink:0;transition:transform .15s,border-color .15s}
+  .hl-color:hover{transform:scale(1.25);border-color:#fff}
+  .hl-sep{width:1px;height:18px;background:rgba(255,255,255,.2);flex-shrink:0}
+  .hl-label{font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap;letter-spacing:.3px}
+  .hl-erase-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}
+  .hl-erase-btn:hover{background:rgba(255,80,80,.4);border-color:rgba(255,100,100,.6)}
+  .hl-hint{background:#fffde7;border:1.5px solid #f9c333;border-radius:7px;padding:7px 12px;font-size:12px;color:#666;margin-bottom:14px;display:flex;align-items:center;gap:8px;line-height:1.5}
+  .hl-hint .hl-swatches{display:inline-flex;gap:4px;margin-left:4px}
+  .hl-hint .hl-swatch{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#001840;color:#fff;padding:12px 26px;border-radius:8px;font-size:13px;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none}
+  #resultScreen{display:none;min-height:100vh;background:var(--bg);padding:24px}
+  .btn-submit{background:var(--ielts-red);color:#fff;border:none;padding:8px 22px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:background .2s;display:none;margin-left:auto}
+  .btn-submit:hover{background:#a00d25}
+  .btn-submit.show{display:inline-block}
+</style>
+<style>
+#modalDraft{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;}
+.draft-modal{background:#fff;border-radius:14px;padding:36px 32px;max-width:420px;width:90%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,.25);}
+.draft-modal .dm-icon{font-size:50px;margin-bottom:12px;}
+.draft-modal h3{margin:0 0 10px;font-size:20px;color:#002d72;}
+.draft-modal p{color:#444;font-size:14.5px;line-height:1.6;margin:0 0 22px;}
+.draft-modal .dm-btns{display:flex;gap:12px;justify-content:center;}
+.draft-modal .dm-cancel{padding:10px 22px;border:2px solid #bbb;border-radius:8px;background:#fff;color:#555;font-size:14px;cursor:pointer;font-weight:600;}
+.draft-modal .dm-confirm{padding:10px 22px;border:none;border-radius:8px;background:#002d72;color:#fff;font-size:14px;cursor:pointer;font-weight:700;}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="hl-toolbar" id="hlToolbar">
+  <span class="hl-label">Highlight:</span>
+  <div class="hl-color" style="background:#fff176" onclick="applyHL('yellow')"></div>
+  <div class="hl-color" style="background:#b9f6ca" onclick="applyHL('green')"></div>
+  <div class="hl-color" style="background:#fce4ec" onclick="applyHL('pink')"></div>
+  <div class="hl-color" style="background:#bbdefb" onclick="applyHL('blue')"></div>
+  <div class="hl-sep"></div>
+  <button class="hl-erase-btn" onclick="eraseHL()">✕ Clear</button>
+</div>
+
+<div id="modalDraft">
+  <div class="draft-modal">
+    <div class="dm-icon">💾</div>
+    <h3>Unsaved answers found!</h3>
+    <p>Found an unfinished attempt by <strong id="draftName"></strong> saved at <strong id="draftTime"></strong>.<br>Would you like to continue from where you left off?</p>
+    <div class="dm-btns">
+      <button class="dm-cancel" onclick="discardListeningDraft()">Start Fresh</button>
+      <button class="dm-confirm" onclick="restoreDraft()">Restore Answers</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-title">IELTS LISTENING MOCK TEST · 2026-10 TEST 1</div>
+    <div class="login-sub">Huong Stella Paradigm</div>
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob">
+    </div>
+    <button class="btn-start" onclick="startExam()">Begin Test ›</button>
+    <p class="login-note">
+      <strong>Listening Module</strong> · 4 Parts · 40 Questions<br>
+      Read aloud by your browser voice (Chrome / Edge, sound on) · Plays once only · Results sent to teacher automatically
+    </p>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examScreen">
+  <div class="exam-header">
+    <div>
+      <div class="h-title">IELTS LISTENING MOCK TEST · 2026-10 TEST 1</div>
+      <div class="h-candidate" id="candidateName">Candidate: —</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:12px;opacity:.7" id="examDate">Date: —</div>
+      <div style="font-size:12px;opacity:.7">Huong Stella Paradigm</div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="phase-badge" id="phaseBadge">NOT STARTED</div>
+    <div class="timer-display" id="timerDisplay" style="display:none">
+      <div class="timer-circle" id="timerCircle">0:00</div>
+      <div style="font-size:12px;line-height:1.4" id="timerLabel">Time remaining</div>
+    </div>
+    <button class="btn-submit" id="submitBtn" onclick="submitEarly()">⬛ SUBMIT NOW</button>
+    <div class="audio-indicator" id="audioIndicator" style="display:none">
+      <div class="audio-bars" id="audioBars"><span style="height:6px"></span><span style="height:10px"></span><span style="height:14px"></span><span style="height:8px"></span></div>
+      <span style="font-size:12px" id="audioLabel">Audio playing</span>
+    </div>
+  </div>
+  <div class="tabs-nav">
+    <button class="tab-btn locked" id="tab1" onclick="switchTab(1)">Part 1 · Q1–10</button>
+    <button class="tab-btn locked" id="tab2" onclick="switchTab(2)">Part 2 · Q11–20</button>
+    <button class="tab-btn locked" id="tab3" onclick="switchTab(3)">Part 3 · Q21–30</button>
+    <button class="tab-btn locked" id="tab4" onclick="switchTab(4)">Part 4 · Q31–40</button>
+  </div>
+
+  <!-- ===== PART 1 ===== -->
+  <div class="tab-content" id="content1">
+    <div class="audio-section" id="audioSection1"><div class="a-info"><strong>PART 1 — Audio (browser voice)</strong>This test is read aloud by your browser's built-in voice. Turn your volume on. Once started, it cannot be paused, rewound or replayed. Use Google Chrome or Microsoft Edge on a computer for the clearest voice.<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress1"></div></div></div><button class="btn-play" id="playBtn1" onclick="startAudio(1)">▶ START PART 1</button></div>
+    <div class="part-title">PART 1 &nbsp;&nbsp; Questions 1–10</div>
+    <div class="part-subtitle">A phone enquiry about joining a film club (student membership)</div>
+    <div class="hl-hint">🖊 <strong>Highlight:</strong> select any text → pick a colour. Click a highlight to remove.<span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span></div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 1–10</div>
+      <div class="q-section-instruction">Complete the notes below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</div>
+      <div class="q-section-title" style="text-align:center;font-size:17px;margin-bottom:12px">FILM CLUB — STUDENT MEMBERSHIP</div>
+      <div class="q-subsection q-section-title" style="margin-top:6px">General information</div>
+      <ul class="notes-list">
+        <li>The name of the town: <span class="q-num">1</span><input class="q-input" id="q1" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+        <li>The special programme is only for <span class="q-num">2</span><input class="q-input" id="q2" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+        <li>The upper limit of age: <span class="q-num">3</span><input class="q-input" id="q3" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+        <li>Telephone number: <span class="q-num">4</span><input class="q-input" id="q4" type="text" placeholder="answer…" maxlength="25" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+        <li>The benefit of the membership includes free <span class="q-num">5</span><input class="q-input" id="q5" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+      </ul>
+      <div class="q-subsection q-section-title" style="margin-top:14px">Recommended programme types</div>
+      <ul class="notes-list">
+        <li>Monday: learn about the <span class="q-num">6</span><input class="q-input" id="q6" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> of the cinema</li>
+        <li>Wednesday: watch a <span class="q-num">7</span><input class="q-input" id="q7" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> film</li>
+        <li>Thursday: take part in a training course in <span class="q-num">8</span><input class="q-input" id="q8" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+        <li>Friday: read a <span class="q-num">9</span><input class="q-input" id="q9" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> in the class</li>
+        <li>Saturday: watch some special films for <span class="q-num">10</span><input class="q-input" id="q10" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== PART 2 ===== -->
+  <div class="tab-content" id="content2">
+    <div class="audio-section" id="audioSection2"><div class="a-info"><strong>PART 2 — Audio</strong>Plays automatically after Part 1.<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress2"></div></div></div><div id="part2Status" style="font-size:13px;opacity:.8">Waiting…</div></div>
+    <div class="part-title">PART 2 &nbsp;&nbsp; Questions 11–20</div>
+    <div class="part-subtitle">An induction talk to new temporary staff at an electronic toy company</div>
+    <div class="hl-hint">🖊 <strong>Highlight:</strong> select any text → pick a colour. Click a highlight to remove.<span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span></div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 11–15</div>
+      <div class="q-section-instruction">Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</div>
+      <div style="font-weight:700;text-align:center;color:var(--ielts-blue);margin-bottom:14px">An Electronic Toy Company</div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">11</span> What point is made about the history of the company?</div><div class="mc-group" id="group11"><label><input type="radio" name="q11" value="A" onchange="updateRadio(11)"><span class="mc-letter">A</span> It was quickly established.</label><label><input type="radio" name="q11" value="B" onchange="updateRadio(11)"><span class="mc-letter">B</span> It took a long time to establish.</label><label><input type="radio" name="q11" value="C" onchange="updateRadio(11)"><span class="mc-letter">C</span> It was set up by a relative.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">12</span> Why should the company recruit more temporary staff?</div><div class="mc-group" id="group12"><label><input type="radio" name="q12" value="A" onchange="updateRadio(12)"><span class="mc-letter">A</span> It plans to develop new products.</label><label><input type="radio" name="q12" value="B" onchange="updateRadio(12)"><span class="mc-letter">B</span> The old staff are having an illness.</label><label><input type="radio" name="q12" value="C" onchange="updateRadio(12)"><span class="mc-letter">C</span> It aims to meet the new demands of customers.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">13</span> How long will the employees work in the company?</div><div class="mc-group" id="group13"><label><input type="radio" name="q13" value="A" onchange="updateRadio(13)"><span class="mc-letter">A</span> a few weeks</label><label><input type="radio" name="q13" value="B" onchange="updateRadio(13)"><span class="mc-letter">B</span> half a year</label><label><input type="radio" name="q13" value="C" onchange="updateRadio(13)"><span class="mc-letter">C</span> indefinitely</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">14</span> The largest number of positions are in the department of</div><div class="mc-group" id="group14"><label><input type="radio" name="q14" value="A" onchange="updateRadio(14)"><span class="mc-letter">A</span> administration.</label><label><input type="radio" name="q14" value="B" onchange="updateRadio(14)"><span class="mc-letter">B</span> production.</label><label><input type="radio" name="q14" value="C" onchange="updateRadio(14)"><span class="mc-letter">C</span> package delivery.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">15</span> What is the current problem with the company?</div><div class="mc-group" id="group15"><label><input type="radio" name="q15" value="A" onchange="updateRadio(15)"><span class="mc-letter">A</span> outdated machines</label><label><input type="radio" name="q15" value="B" onchange="updateRadio(15)"><span class="mc-letter">B</span> inadequate skills</label><label><input type="radio" name="q15" value="C" onchange="updateRadio(15)"><span class="mc-letter">C</span> late payment</label></div></div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 16–20</div>
+      <div class="q-section-instruction">What is the responsibility of each temporary staff member? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</div>
+      <div class="match-box" style="border:1px solid #cdd7e5;background:#f6f9ff;border-radius:8px;padding:12px 16px;margin-bottom:16px">
+        <div style="font-weight:700;color:var(--ielts-blue);margin-bottom:6px">Responsibilities</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px">
+          <div><strong>A</strong>&nbsp; computer / software</div>
+          <div><strong>B</strong>&nbsp; wage / salary</div>
+          <div><strong>C</strong>&nbsp; production</div>
+          <div><strong>D</strong>&nbsp; maintenance</div>
+          <div><strong>E</strong>&nbsp; research and development</div>
+          <div><strong>F</strong>&nbsp; maintaining customer relationship</div>
+        </div>
+      </div>
+      <ul class="notes-list">
+        <li><span class="q-num">16</span> 1st person &nbsp; <select class="q-select" id="q16" onchange="saveDraftDebounced()"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></li>
+        <li><span class="q-num">17</span> 2nd person &nbsp; <select class="q-select" id="q17" onchange="saveDraftDebounced()"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></li>
+        <li><span class="q-num">18</span> 3rd person &nbsp; <select class="q-select" id="q18" onchange="saveDraftDebounced()"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></li>
+        <li><span class="q-num">19</span> 4th person &nbsp; <select class="q-select" id="q19" onchange="saveDraftDebounced()"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></li>
+        <li><span class="q-num">20</span> 5th person &nbsp; <select class="q-select" id="q20" onchange="saveDraftDebounced()"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== PART 3 ===== -->
+  <div class="tab-content" id="content3">
+    <div class="audio-section" id="audioSection3"><div class="a-info"><strong>PART 3 — Audio</strong>Plays automatically after Part 2.<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress3"></div></div></div><div id="part3Status" style="font-size:13px;opacity:.8">Waiting…</div></div>
+    <div class="part-title">PART 3 &nbsp;&nbsp; Questions 21–30</div>
+    <div class="part-subtitle">A tutorial about a student's class presentation on African (Ife) art</div>
+    <div class="hl-hint">🖊 <strong>Highlight:</strong> select any text → pick a colour. Click a highlight to remove.<span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span></div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 21–24</div>
+      <div class="q-section-instruction">Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">21</span> What first attracted Terence to the topic of Ife sculptures?</div><div class="mc-group" id="group21"><label><input type="radio" name="q21" value="A" onchange="updateRadio(21)"><span class="mc-letter">A</span> He read several journal articles.</label><label><input type="radio" name="q21" value="B" onchange="updateRadio(21)"><span class="mc-letter">B</span> He attended an exhibition.</label><label><input type="radio" name="q21" value="C" onchange="updateRadio(21)"><span class="mc-letter">C</span> He spent some time in Nigeria.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">22</span> In his presentation, Terence will focus on sculptures featuring</div><div class="mc-group" id="group22"><label><input type="radio" name="q22" value="A" onchange="updateRadio(22)"><span class="mc-letter">A</span> abstract designs.</label><label><input type="radio" name="q22" value="B" onchange="updateRadio(22)"><span class="mc-letter">B</span> fish and wild animals.</label><label><input type="radio" name="q22" value="C" onchange="updateRadio(22)"><span class="mc-letter">C</span> people.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">23</span> How did Terence finance his trip to Ife?</div><div class="mc-group" id="group23"><label><input type="radio" name="q23" value="A" onchange="updateRadio(23)"><span class="mc-letter">A</span> He received money from an arts organisation.</label><label><input type="radio" name="q23" value="B" onchange="updateRadio(23)"><span class="mc-letter">B</span> His mother and father paid for him.</label><label><input type="radio" name="q23" value="C" onchange="updateRadio(23)"><span class="mc-letter">C</span> He wrote about the trip for a newspaper.</label></div></div>
+      <div style="margin-bottom:18px"><div class="q-stem"><span class="q-num">24</span> What was most memorable for Terence about his trip?</div><div class="mc-group" id="group24"><label><input type="radio" name="q24" value="A" onchange="updateRadio(24)"><span class="mc-letter">A</span> helping at an archaeological site</label><label><input type="radio" name="q24" value="B" onchange="updateRadio(24)"><span class="mc-letter">B</span> the professor he met</label><label><input type="radio" name="q24" value="C" onchange="updateRadio(24)"><span class="mc-letter">C</span> the artists he got to know</label></div></div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 25–26</div>
+      <div class="q-section-instruction">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</div>
+      <div class="q-stem">Which TWO additions will Terence make to the part of the presentation on the sculptures?</div>
+      <div class="cb-group" id="q25_26"><label><input type="checkbox" name="q25_26" value="A" onchange="cbLimit('q25_26',2)"><span class="mc-letter">A</span> enlarged pictures of the sculptures</label><label><input type="checkbox" name="q25_26" value="B" onchange="cbLimit('q25_26',2)"><span class="mc-letter">B</span> more material about the subjects</label><label><input type="checkbox" name="q25_26" value="C" onchange="cbLimit('q25_26',2)"><span class="mc-letter">C</span> more about his personal opinion of the art works</label><label><input type="checkbox" name="q25_26" value="D" onchange="cbLimit('q25_26',2)"><span class="mc-letter">D</span> extra information about the techniques used</label><label><input type="checkbox" name="q25_26" value="E" onchange="cbLimit('q25_26',2)"><span class="mc-letter">E</span> additional information about the artists</label></div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 27–28</div>
+      <div class="q-section-instruction">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</div>
+      <div class="q-stem">Which TWO additions will Terence make to the section on history?</div>
+      <div class="cb-group" id="q27_28"><label><input type="checkbox" name="q27_28" value="A" onchange="cbLimit('q27_28',2)"><span class="mc-letter">A</span> data about the kings in the Ife area</label><label><input type="checkbox" name="q27_28" value="B" onchange="cbLimit('q27_28',2)"><span class="mc-letter">B</span> extra information about the surrounding region</label><label><input type="checkbox" name="q27_28" value="C" onchange="cbLimit('q27_28',2)"><span class="mc-letter">C</span> examination of the beliefs of the Ife people</label><label><input type="checkbox" name="q27_28" value="D" onchange="cbLimit('q27_28',2)"><span class="mc-letter">D</span> an explanation of the development of modern Ife</label><label><input type="checkbox" name="q27_28" value="E" onchange="cbLimit('q27_28',2)"><span class="mc-letter">E</span> more details of past activities of the Ife people</label></div>
+    </div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 29–30</div>
+      <div class="q-section-instruction">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</div>
+      <div class="q-stem">Which TWO features of his research in Nigeria will Terence discuss in his presentation?</div>
+      <div class="cb-group" id="q29_30"><label><input type="checkbox" name="q29_30" value="A" onchange="cbLimit('q29_30',2)"><span class="mc-letter">A</span> the influence of the sculptures on western artists</label><label><input type="checkbox" name="q29_30" value="B" onchange="cbLimit('q29_30',2)"><span class="mc-letter">B</span> the uncertainty over who made the sculptures</label><label><input type="checkbox" name="q29_30" value="C" onchange="cbLimit('q29_30',2)"><span class="mc-letter">C</span> the sources of the materials used for the sculptures</label><label><input type="checkbox" name="q29_30" value="D" onchange="cbLimit('q29_30',2)"><span class="mc-letter">D</span> the problems he faced in collecting information</label><label><input type="checkbox" name="q29_30" value="E" onchange="cbLimit('q29_30',2)"><span class="mc-letter">E</span> the original discovery of the sculptures</label></div>
+    </div>
+  </div>
+
+  <!-- ===== PART 4 ===== -->
+  <div class="tab-content" id="content4">
+    <div class="audio-section" id="audioSection4"><div class="a-info"><strong>PART 4 — Audio</strong>Plays automatically after Part 3.<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress4"></div></div></div><div id="part4Status" style="font-size:13px;opacity:.8">Waiting…</div></div>
+    <div class="part-title">PART 4 &nbsp;&nbsp; Questions 31–40</div>
+    <div class="part-subtitle">A lecture: a case study on fumigants</div>
+    <div class="hl-hint">🖊 <strong>Highlight:</strong> select any text → pick a colour. Click a highlight to remove.<span class="hl-swatches"><span class="hl-swatch" style="background:#fff176"></span><span class="hl-swatch" style="background:#b9f6ca"></span><span class="hl-swatch" style="background:#fce4ec"></span><span class="hl-swatch" style="background:#bbdefb"></span></span></div>
+    <div class="q-section">
+      <div class="q-section-title">Questions 31–40</div>
+      <div class="q-section-instruction">Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</div>
+      <div class="q-section-title" style="text-align:center;font-size:17px;margin-bottom:12px">A CASE STUDY ON FUMIGANTS</div>
+      <div class="q-subsection q-section-title" style="margin-top:6px">Problems with traditional fumigation</div>
+      <ul class="notes-list">
+        <li>Some chemicals released during fumigation may damage the Earth's <span class="q-num">31</span><input class="q-input" id="q31" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> layer.</li>
+        <li>After methyl bromide treatment, paintings may lose some of their original <span class="q-num">32</span><input class="q-input" id="q32" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">.</li>
+        <li>To prevent dangerous gas from escaping, food can be placed inside a sealed <span class="q-num">33</span><input class="q-input" id="q33" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">.</li>
+        <li>In countries with humid conditions, the treatment is often more <span class="q-num">34</span><input class="q-input" id="q34" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> because additional equipment is required.</li>
+      </ul>
+      <div class="q-subsection q-section-title" style="margin-top:14px">An alternative treatment</div>
+      <ul class="notes-list">
+        <li>Researchers created an environment containing almost no oxygen.</li>
+        <li>The total <span class="q-num">35</span><input class="q-input" id="q35" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> period used in the experiment lasted fourteen days.</li>
+        <li>Air was removed from the sealed space and replaced with <span class="q-num">36</span><input class="q-input" id="q36" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">.</li>
+        <li>The new method was tested on an old wooden <span class="q-num">37</span><input class="q-input" id="q37" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"> that had been attacked by insects.</li>
+      </ul>
+      <div class="q-subsection q-section-title" style="margin-top:14px">A possible biological solution</div>
+      <ul class="notes-list">
+        <li>Scientists have examined protective substances found in the skin of certain <span class="q-num">38</span><input class="q-input" id="q38" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">.</li>
+        <li>These natural chemicals behave in a similar way to <span class="q-num">39</span><input class="q-input" id="q39" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">, as they destroy harmful organisms.</li>
+        <li>One current limitation is that the substances become less effective when exposed to <span class="q-num">40</span><input class="q-input" id="q40" type="text" placeholder="answer…" maxlength="20" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">.</li>
+      </ul>
+    </div>
+  </div>
+
+<div id="resultScreen">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px">
+    <div style="background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.12);max-width:520px;width:100%;text-align:center;padding:48px 40px">
+      <div style="font-size:64px;margin-bottom:16px">✅</div>
+      <h2 style="font-size:24px;font-weight:700;color:var(--ielts-blue);margin-bottom:10px">Test Completed!</h2>
+      <p id="resultCandidateInfo" style="font-size:15px;color:#555;margin-bottom:24px"></p>
+      <div style="background:#f0f7ff;border-radius:10px;padding:18px 24px;margin-bottom:24px;font-size:15px;color:#333;line-height:1.8">
+        Your results have been recorded and<br><strong>automatically sent to your teacher</strong>.<br>You will receive feedback as soon as possible.
+      </div>
+      <div id="emailStatus" style="font-size:14px;color:var(--neutral);margin-top:4px">✉ Sending results to teacher…</div>
+    </div>
+  </div>
+  <div style="display:none"><span id="bandScore"></span><span id="rawScore"></span><span id="pctScore"></span><span id="p1score"></span><span id="p2score"></span><span id="p3score"></span><span id="p4score"></span></div>
+</div>
+
+<script>
+let candidateName='',candidateDOB='',examStartTime='';
+let phase='login';
+let audios={};
+let timerInterval=null,progressInterval=null;
+let resultData={};
+let submitted=false;
+const DRAFT_KEY='ielts_listening_mock_2026_10_t1';
+let draftSaveTimer=null;
+
+// ── DRAFT ──
+function saveDraft(){
+  if(submitted||phase==='login'||phase==='done') return;
+  try{
+    const answers={};
+    for(let i=1;i<=40;i++){const el=document.getElementById('q'+i);if(el) answers['q'+i]=el.value;}
+    [11,12,13,14,15,21,22,23,24].forEach(i=>{const r=document.querySelector('input[name="q'+i+'"]:checked');answers['q'+i]=r?r.value:'';});
+    ['q25_26','q27_28','q29_30'].forEach(nm=>{answers[nm]=[...document.querySelectorAll('input[name="'+nm+'"]:checked')].map(c=>c.value).join(',');});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({name:candidateName,dob:candidateDOB,answers,savedAt:new Date().toISOString()}));
+  }catch(e){}
+}
+function saveDraftDebounced(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(saveDraft,2000);}
+function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+function checkDraft(){
+  try{const raw=localStorage.getItem(DRAFT_KEY);if(!raw) return;const d=JSON.parse(raw);if(!d||!d.name) return;
+    const t=new Date(d.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('draftName').textContent=d.name;document.getElementById('draftTime').textContent=t;
+    document.getElementById('modalDraft').style.display='flex';}catch(e){}
+}
+function restoreDraft(){
+  try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY));if(!d){document.getElementById('modalDraft').style.display='none';return;}
+    document.getElementById('fullName').value=d.name||'';document.getElementById('dob').value=d.dob||'';
+    document.getElementById('modalDraft').style.display='none';startExam();
+    if(d.answers){Object.entries(d.answers).forEach(([id,val])=>{
+      if(id==='q25_26'||id==='q27_28'||id==='q29_30'){if(val){val.split(',').filter(Boolean).forEach(v=>{const cb=document.querySelector('input[name="'+id+'"][value="'+v+'"]');if(cb)cb.checked=true;});cbLimit(id,2);}return;}
+      const el=document.getElementById(id);if(el){el.value=val;return;}
+      if(val){const r=document.querySelector('input[name="'+id+'"][value="'+val+'"]');if(r){r.checked=true;updateRadio(+id.slice(1));}}
+    });}
+  }catch(e){document.getElementById('modalDraft').style.display='none';}
+}
+function discardListeningDraft(){clearDraft();document.getElementById('modalDraft').style.display='none';}
+document.addEventListener('input',e=>{if(e.target.classList.contains('q-input')) saveDraftDebounced();});
+document.addEventListener('change',e=>{if(e.target.classList.contains('q-select')||e.target.type==='radio') saveDraftDebounced();});
+window.addEventListener('beforeunload',e=>{if(candidateName&&!submitted){saveDraft();e.preventDefault();return e.returnValue='';}});
+window.addEventListener('load',()=>{checkDraft();setInterval(saveDraft,30000);});
+
+// ── ANSWER KEY ──
+const ANSWER_KEY={
+  1:'Holbrook',2:'students',3:'22',4:'8946 0733',5:'parking',6:'history',7:'horror',8:'software',9:'biography',10:'teenagers',
+  11:'A',12:'A',13:'B',14:'C',15:'C',
+  16:'B',17:'C',18:'D',19:'A',20:'F',
+  21:'B',22:'C',23:'A',24:'B',
+  25:'A,D',26:'A,D',27:'B,C',28:'B,C',29:'B,E',30:'B,E',
+  31:'ozone',32:'colour',33:'bag',34:'expensive',35:'exposure',36:'nitrogen',37:'sculpture',38:'frogs',39:'pesticides',40:'moisture'
+};
+// Choose-TWO groups (either order). Scored specially in scoreAll().
+const CHOOSE_TWO={'q25_26':['A','D'],'q27_28':['B','C'],'q29_30':['B','E']};
+const ALTERNATE_KEY={
+  2:['students','student'],
+  3:['22','twenty-two','twenty two'],
+  4:['8946 0733','89460733'],
+  32:['colour','color'],
+  38:['frogs','frog'],
+  39:['pesticides','pesticide']
+};
+const BAND_TABLE=[[39,40,9.0],[37,38,8.5],[35,36,8.0],[33,34,7.5],[30,32,7.0],[27,29,6.5],[23,26,6.0],[20,22,5.5],[16,19,5.0],[13,15,4.5],[10,12,4.0],[7,9,3.5],[5,6,3.0],[3,4,2.5]];
+function getBand(raw){for(const[lo,hi,b]of BAND_TABLE){if(raw>=lo&&raw<=hi) return b;}return raw<=2?2.0:9.0;}
+
+// ── LOGIN ──
+function startExam(){
+  const name=document.getElementById('fullName').value.trim();
+  const dob=document.getElementById('dob').value;
+  if(!name){alert('Please enter your full name.');return;}
+  if(!dob){alert('Please enter your date of birth.');return;}
+  candidateName=name;candidateDOB=dob;examStartTime=new Date().toLocaleString('en-GB');
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('examScreen').style.display='flex';
+  document.getElementById('candidateName').textContent='Candidate: '+name;
+  document.getElementById('examDate').textContent='Date: '+new Date().toLocaleDateString('en-GB');
+  [1,2,3,4].forEach(unlockTab);
+  switchTab(1);
+  document.getElementById('phaseBadge').textContent='READY · PART 1';
+  phase='ready';
+}
+function unlockTab(n){document.getElementById('tab'+n).classList.remove('locked');}
+function switchTab(n){
+  const btn=document.getElementById('tab'+n);if(btn.classList.contains('locked')) return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');document.getElementById('content'+n).classList.add('active');
+}
+// ── AUDIO (browser text-to-speech / Web Speech API) ──
+// The four parts are read aloud by the student's browser voice, preserving the
+// Cambridge framing already written into each transcript (intro, "Now listen and
+// answer questions…", and the end-of-part check pauses). Once started a part
+// cannot be paused, rewound or replayed.
+const TRANSCRIPTS=["Part one. You will hear a person phoning a film club to inquire about a student membership and its activities. First, you will have some time to look at questions one to ten. Now listen carefully and answer questions one to ten. Hello, Amherst Film Club. This is Daniel speaking. How can I help you today? Hi there. Um, I'd like to apply for the student membership. I actually live in a little town called Holbrook. That's H-O-L-B-R-O-O-K. Right, Holbrook. Thanks for spelling that. So you're asking about the student option? Yeah, I wasn't sure. You've got family and community memberships too, right? We do. But just to be clear, this package is specifically for students, no other groups. Oh, okay, great. By the way, I'm twenty-one. Do I still qualify? Yes, you're fine. Up until last year, the cutoff was twenty, but we raised the maximum to twenty-two this year. That's a relief. Uh, if you need to reach me, could you use my home phone? My mobile's broken at the moment. The number is eight nine four six zero seven three three. Got it. And here's a nice bonus. Members can leave their cars on site without paying anything at all, so parking is completely free. Oh, that'll save me some money. Could you, um, tell me what happens during the week? Sure thing. On Monday, we run a session on the history of the cinema. Basically, how movies have developed, you know, from the silent black and white days through to today's digital era. Sounds fascinating. What about midweek? Let me think. Some people suggested a comedy, but no. On Wednesday, we'll actually show a horror film. Oh, okay. That's fine. Thursday is more practical. It's about software, showing you how to develop things like a simple captioning program or a storyboard tool. That could be useful. Friday, we sit down with a biography of a famous director. Next month, though, we might swap that for sessions on performing skills. I'll let everyone know once I have the details. Great, and what's on at the weekend? On Saturday, we run a set of screenings designed especially for teenagers, so mostly young people around thirteen to seventeen years old. Perfect. That's exactly the kind of info I was looking for. Thanks so much. No problem at all. Welcome aboard. That is the end of part one. You now have one minute to check your answers to part one.", "Part two. You will hear an electronic toy company manager talking to a small group of new temporary staff who are starting work at the company. First, you have some time to look at questions eleven to fifteen. Now listen carefully and answer questions eleven to fifteen. Good morning, everyone. My name's Janet Parker, and I'm the human resources manager of this company. Thank you for joining us and coming to this training session, which I hope will help you quickly learn about our company and know what you will do in your position. First, I'll briefly introduce the history of our company. We're quite an old company specializing in electric toys for more than thirty years. The founder, Ronald Stevenson, got the idea of establishing his own company when he finished his apprenticeship. With the support of his grandfather, he got enough startup capital, and the company was set up and succeeded in a short period. To satisfy the demands of customers, we've expanded the premises considerably over the past years, and the number of staff members has grown up on a regular basis. Recently, we found the sales of our products creeping up very slowly, and we've decided to introduce new electronic toys to give that a boost. So we have to look for more workers to help us, and that's the reason why you are here. The first week may be pretty challenging as there will be a lot of new information. But don't worry too much about trying to remember everything. The important thing is to check with someone if you're unsure what to do. According to the contract, you'll be expected to work here for six months. Some of you asked me if there is a possibility for you to be employed as our full- time member. I can't give you a definite answer now. It'll depend on your job performance during the employment and whether we have job vacancies then. About two hundred full-time staff members in our company, seventy percent of whom are responsible for sending out goods, while the minority of jobs are in the manufacturing line. You will work in different departments according to our needs, which I'll explain to you in detail later. Working in our company, you'll be impressed by our modern machinery and production methods, advanced skills, and friendly working atmosphere. However, I must tell you one thing which is not so pleasant. Because the manager of the payroll department is on sick leave these days, I'm afraid that you won't get paid on time this month. But don't worry too much, it'll be solved very soon. Before you hear the rest of the talk, you have some time to look at questions sixteen to twenty. Now listen and answer questions sixteen to twenty. In the second part of this training session, I'll explain what you will be responsible for in the following working days. There are five positions, and you'll be working in different departments. As I've mentioned before, we're in urgent need of someone who can deal with the salary problem, so our staff can get paid as soon as possible, and that's the primary job for the first person. Then the second of you will be working in the manufacturing line to help develop new products, and I'm sure you will be pretty busy in the following days. The third person will work on the sixth floor, and your main job is to look after the mechanical side. It includes checking equipment daily to ensure they are working correctly and doing some repair work if necessary. Without your help, many processes like manufacturing or packaging won't work well. Then the fourth person will work in the technology department to deal with problems related to software and hardware. We're getting new laptops next week, and you must install new programs. And the last of you will work in the after-sale service department. You are expected to keep a long-term relationship with customers, including collecting feedback regularly, dealing with customer complaints, enhancing customer satisfaction, et cetera. Okay, now that's all I want to share with you today. Are there any questions? That is the end of part two. You now have half a minute to check your answers to part two.", "Part three. You will hear a conversation between an art history student called Terence and his tutor about the student's plan for a class presentation. First, you have some time to look at questions twenty-one to twenty-four. Now listen carefully and answer questions twenty-one to twenty-four. Okay, Terence. Now, I've looked through your preliminary outline and notes for the presentation on the art of the Ife region in Africa. That's in Nigeria, right? Yes. I'm concentrating on Ife sculptures from the twelfth to the fifteenth century. How did you get interested in that? I know there have been some recent articles in the journals about African sculpture. Well, I've read most of those now, but initially, I got my introduction to this at a special display at the City Museum a few years ago. I just happened to be there and saw these works and thought they were fantastic, and I even went to Nigeria last summer to see more of them. I've seen the photos for your presentation, and I must say the sculptures are gorgeous portrayals of what appear to be kings and queens. Yes. I decided to concentrate on those as they're the most typical. They're interesting because they're so naturalistic, unlike the abstract figures we often associate with African art. There's also a lovely sculpture of a mudfish and one of the scaly crocodile, but I didn't get very good pictures of those, so I won't spend long on them. Right. So what was the city of Ife like when these works were made? It, it's on the Niger River, isn't it? Yeah. The boat traffic's what made it a center of commerce then, as it still is today, but nowadays it's better known as the home of a big university. Speaking of modern day Ife, tell me about your trip. [chuckles] I was incredibly lucky to be able to get enough money to go. My parents encouraged me, but they couldn't afford to send me. I applied for a grant from the Arts Council, and in the end, I got it. I also wrote a series of articles about my trip for the local newspaper, but I didn't get any money for that. I was just pleased to get them published. And the highlight of the trip? That had to be meeting a professor working on the site in Ife who had been a young boy when they first discovered the sculptures by accident at a building site in nineteen thirty- eight. He had been working at the site. Of course, I also got to talk to lots of artists who are working there today, and I got to try my hand at making a little sculpture myself. Before you hear the rest of the discussion, you have some time to look at questions twenty-five to thirty. Now listen and answer questions twenty-five to thirty. Well, let's see what you might do to improve what you're planning for your presentation. About the sculptures themselves, I think I need to add as much as possible about the details of the way they were made. Of course, I can't add anything about the artists who made them because nobody really knows anything about them. All good points, and you've certainly said enough about what the sculptures depict, uh, what the subjects are. That's well covered. But I'd make some bigger photos of them so you can clearly see the fine detail. Okay. And I would limit my personal reactions to these works of art if I were you. I know you think they're fantastic. [chuckles] You're right. I'll contain my enthusiasm. [chuckles] What about the section of the presentation which I call history? I'd like to go into more depth about the history of that whole area, you know, in the countries around Nigeria. That would make the presentation stronger, but I think you've covered the situation regarding the rulers of the country quite well, and you've got plenty already about what the Ife people were doing then and the way their society was structured. And in fact, I think you could cut out the bit about modern Nigerian history because it's not relevant. I agree. That doesn't fit. But perhaps I should concentrate more on the religious beliefs since all these sculptures do seem to have some kind of religious association. Good. I can lend you a book on that. Oh. Now, probably the part the class will find most interesting is the report of your trip to Nigeria and the research you did there. Uh, so I gather you managed to use the university library in Ife. Yes. As soon as I'd explained why I wanted the information, that was no problem. They couldn't have been more helpful. There were some interesting accounts of how the first sculptures were found and what happened to them, which I want to include. What struck me when I saw the sculptures in Nigeria is the extent to which twentieth-century European artists were influenced by them. But that's beyond the scope of my presentation, I think. Yes. What about the sources of the materials they used? You don't mention that anywhere. I didn't manage to find out much about that. I want to cover the theories about who the original sculptors were, though. Yes. The idea that a lot of them may have been made by the same person. That's very interesting. It is, isn't it? Right. Well, thanks for all the advice. Now I think I need to work- That is the end of part three. You now have thirty seconds to check your answers to part three.", "Part 4. You will hear a lecturer discussing the use of fumigants in food storage and the conservation of historical objects. 1st, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40. Good morning, everyone. In today's lecture, I'm gonna discuss a case study on fumigants. Fumigants are chemicals, usually gases, that destroy insects, bacteria, and other organisms. They're commonly used to protect stored food, but they can also be used in museums to prevent damage to paintings, furniture, and other historical objects. I'll begin by looking at some of the problems associated with traditional chemical fumigants. Then I'll describe a safer method that was tested on a museum object. Finally, we'll consider a possible biological alternative. Let's begin with the environmental effects of chemical fumigation. Although chemical fumigants can be highly effective, their use may have serious consequences for the atmosphere. In particular, some of the chemicals released during the process can affect the ozone layer. This is important because the ozone layer protects the Earth from harmful ultraviolet radiation. As a result, the use of traditional fumigants has now been restricted in many countries. One of the most common fumigants used in the past was methyl bromide. It was popular because it killed a wide range of insects in a relatively short time. However, it was later discovered that the chemical could cause damage to certain museum pieces. For example, if methyl bromide was used on a painting, it could reduce the strength of its color. In some cases, pigments became noticeably less bright after treatment. There were also health and safety concerns. Because the gas was dangerous to breathe, both the object and the chemical had to be completely contained. In the food industry, for example, food could be kept inside a sealed bag while the fumigant was introduced. This prevented the gas from escaping. However, the effectiveness and cost of fumigation depend on time and setting. Climate is crucial. In humid countries, extra equipment may be required to control the treatment conditions. That can make the process slower and more expensive. Now let's turn to an alternative method. Instead of using methyl bromide, researchers created an environment with almost no oxygen. The goal was to kill the insects without harming the objects. The total exposure time was 14 days. That's longer than some chemical treatments, but it was much safer, both for the objects and for the people carrying out the treatment. The object was placed in a sealed environment where air was removed and replaced with nitrogen. Since insects need oxygen, they eventually died. The method was tested on an old wooden sculpture that had been badly infested. At the end of the 14 days, the insects had been destroyed and the wood was unharmed. The study showed that nitrogen could be an effective alternative. However, the process requires careful control. Even a small leak could reduce its effectiveness. Finally, a different approach has been proposed by scientists. Some are studying chemicals found in the skins of certain frogs. These substances help protect the animals from infection. Researchers have found that they can destroy harmful microorganisms, so they act like natural pesticides, killing bacteria before they cause an infection. Scientists hope that similar compounds could one day protect food or artifacts without the environmental damage caused by traditional fumigants. However, they're not very effective in the presence of moisture. Water may dilute them or break them down, so more research is needed. To conclude, traditional fumigants work, but may harm the environment or the objects treated. Nitrogen treatment is safer, though slower, and natural chemicals could offer a new direction if we solve the moisture problem. That is the end of Part 4. You now have half a minute to check your answers."];
+let ttsVoice=null,ttsChunks=[],ttsIdx=0,ttsPart=0,ttsResumeTimer=null;
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  const vs=speechSynthesis.getVoices();if(!vs||!vs.length) return;
+  const pref=['Google UK English Female','Google UK English Male',
+    'Microsoft Libby Online (Natural) - English (United Kingdom)',
+    'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+    'Microsoft Ryan Online (Natural) - English (United Kingdom)',
+    'Daniel (Enhanced)','Daniel','Kate','Serena','Arthur'];
+  for(const p of pref){const v=vs.find(x=>x.name===p);if(v){ttsVoice=v;return;}}
+  let v=vs.find(x=>x.lang&&x.lang.toLowerCase().replace('_','-')==='en-gb');
+  if(!v)v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith('en'));
+  ttsVoice=v||null;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function chunkText(t){
+  const sents=t.replace(/\s+/g,' ').trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[t];
+  const out=[];let cur='';
+  sents.forEach(sraw=>{const sp=sraw.trim();if(!sp)return;
+    if((cur+' '+sp).length>190){if(cur)out.push(cur.trim());
+      if(sp.length>190){/* hard split very long sentence on commas */
+        let buf='';sp.split(/,\s*/).forEach(piece=>{if((buf+', '+piece).length>190){if(buf)out.push(buf.trim());buf=piece;}else buf=(buf?buf+', ':'')+piece;});
+        if(buf)out.push(buf.trim());cur='';
+      } else cur=sp;
+    } else cur=(cur?cur+' ':'')+sp;});
+  if(cur.trim())out.push(cur.trim());
+  return out;
+}
+function speakNext(){
+  if(ttsIdx>=ttsChunks.length){onPartEnd(ttsPart);return;}
+  const pb=document.getElementById('progress'+ttsPart);
+  if(pb)pb.style.width=Math.round((ttsIdx/ttsChunks.length)*100)+'%';
+  const u=new SpeechSynthesisUtterance(ttsChunks[ttsIdx]);
+  if(ttsVoice)u.voice=ttsVoice;
+  u.lang='en-GB';u.rate=0.96;u.pitch=1;u.volume=1;
+  u.onend=()=>{ttsIdx++;speakNext();};
+  u.onerror=()=>{ttsIdx++;speakNext();};
+  try{speechSynthesis.speak(u);}catch(err){ttsIdx++;setTimeout(speakNext,200);}
+}
+function startAudio(part){
+  if(!('speechSynthesis' in window)){ttsError(part);return;}
+  const playBtn=document.getElementById('playBtn'+part);
+  if(playBtn){playBtn.disabled=true;playBtn.textContent='▶ Reading…';}
+  const p2s=document.getElementById('part'+part+'Status');if(p2s)p2s.textContent='▶ Reading…';
+  phase='playing_'+part;
+  document.getElementById('phaseBadge').textContent='PLAYING PART '+part;
+  showAudioIndicator(true,'Part '+part+' playing');
+  // Chrome stops long queues after ~15s; nudge it to keep going.
+  if(!ttsResumeTimer)ttsResumeTimer=setInterval(()=>{try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}},8000);
+  if(part===1){try{speechSynthesis.cancel();}catch(e){}}
+  ttsPart=part;ttsIdx=0;ttsChunks=chunkText(TRANSCRIPTS[part-1]);
+  speakNext();
+}
+function onPartEnd(part){
+  const pb=document.getElementById('progress'+part);if(pb)pb.style.width='100%';
+  showAudioIndicator(false,'');
+  const ps=document.getElementById('part'+part+'Status');if(ps)ps.textContent='✓ Finished';
+  if(part<4){
+    const next=part+1;switchTab(next);
+    document.getElementById('phaseBadge').textContent='STARTING PART '+next+'…';
+    const ns=document.getElementById('part'+next+'Status');if(ns)ns.textContent='▶ Reading…';
+    setTimeout(()=>startAudio(next),1800);
+  } else {
+    if(ttsResumeTimer){clearInterval(ttsResumeTimer);ttsResumeTimer=null;}
+    startFinalReview();
+  }
+}
+function showAudioIndicator(show,label){
+  const ai=document.getElementById('audioIndicator'),ab=document.getElementById('audioBars'),al=document.getElementById('audioLabel');
+  if(show){ai.style.display='flex';ab.classList.add('playing');al.textContent=label;document.getElementById('timerDisplay').style.display='none';}
+  else{ai.style.display='none';ab.classList.remove('playing');}
+}
+function ttsError(part){
+  const sec=document.getElementById('audioSection'+part);
+  if(sec){sec.style.background='linear-gradient(135deg,#7a1020,#a3122e)';
+    sec.innerHTML='<div class="a-info" style="width:100%"><strong>⚠ Speech not available</strong>'
+      +'Your browser does not support spoken audio (Web Speech API). Please open this test in '
+      +'<b>Google Chrome</b> or <b>Microsoft Edge</b> on a desktop computer, turn the volume on, then reload and start again.</div>';}
+}
+// ── FINAL REVIEW (after Part 4; not between parts) ──
+function startFinalReview(){
+  phase='final_review';
+  document.getElementById('phaseBadge').textContent='FINAL REVIEW (2:00)';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('locked'));
+  switchTab(1);
+  document.getElementById('timerDisplay').style.display='flex';
+  document.getElementById('submitBtn').classList.add('show');
+  let t=120;updateTimerCircle(t);
+  timerInterval=setInterval(()=>{t--;updateTimerCircle(t);if(t<=0){clearInterval(timerInterval);finishExam();}},1000);
+}
+function submitEarly(){if(!confirm('Are you sure you want to submit now?'))return;clearInterval(timerInterval);finishExam();}
+function finishExam(){
+  document.getElementById('timerDisplay').style.display='none';
+  document.getElementById('submitBtn').classList.remove('show');
+  document.getElementById('phaseBadge').textContent='SCORING…';
+  setTimeout(showResults,800);
+}
+function updateTimerCircle(t){
+  const el=document.getElementById('timerCircle');const m=Math.floor(t/60),s=t%60;
+  el.textContent=m+':'+(s<10?'0':'')+s;
+  document.getElementById('timerLabel').textContent='Final review';
+  if(t<=10) el.classList.add('urgent'); else el.classList.remove('urgent');
+}
+function updateRadio(n){
+  const c=document.getElementById('group'+n);if(!c) return;
+  c.querySelectorAll('label').forEach(l=>l.classList.toggle('selected',l.querySelector('input').checked));
+  saveDraftDebounced();
+}
+// Choose-TWO checkbox groups: cap selections at max, highlight chosen labels
+function cbLimit(name,max){
+  const boxes=[...document.querySelectorAll('input[name="'+name+'"]')];
+  const n=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>{b.disabled=(!b.checked&&n>=max);b.closest('label').classList.toggle('selected',b.checked);});
+  saveDraftDebounced();
+}
+// ── DRAG & DROP (Q26-30) ──
+let _dragLetter=null;
+function dzStart(e,letter){_dragLetter=letter;try{e.dataTransfer.setData('text/plain',letter);e.dataTransfer.effectAllowed='move';}catch(err){}}
+function dzEnd(e){_dragLetter=null;}
+function dzOver(e){e.preventDefault();e.currentTarget.classList.add('over');try{e.dataTransfer.dropEffect='move';}catch(err){}}
+function dzLeave(e){e.currentTarget.classList.remove('over');}
+function dzDrop(e,q){e.preventDefault();e.currentTarget.classList.remove('over');
+  let letter='';try{letter=e.dataTransfer.getData('text/plain');}catch(err){}letter=letter||_dragLetter;if(!letter) return;
+  setDrop(q,letter);}
+function setDrop(q,letter){
+  // each letter used once — if it's already in another gap, move it
+  [26,27,28,29,30].forEach(n=>{if(n!==q && (document.getElementById('q'+n)||{}).value===letter) clearSlot(n,true);});
+  const slot=document.getElementById('slot'+q),inp=document.getElementById('q'+q);
+  inp.value=letter;slot.textContent=letter;slot.classList.add('filled');
+  refreshChips();saveDraftDebounced();updateBadge();
+}
+function clearSlot(q,silent){
+  const slot=document.getElementById('slot'+q),inp=document.getElementById('q'+q);
+  if(!inp.value) return;
+  inp.value='';slot.textContent='';slot.classList.remove('filled');
+  if(!silent){refreshChips();saveDraftDebounced();updateBadge();}
+}
+function refreshChips(){
+  const used=new Set([26,27,28,29,30].map(n=>(document.getElementById('q'+n)||{}).value).filter(Boolean));
+  ['A','B','C','D','E','F','G'].forEach(l=>{const c=document.getElementById('chip'+l);if(c)c.classList.toggle('used',used.has(l));});
+}
+// ── SCORING ──
+function getText(q){const el=document.getElementById('q'+q);return el?el.value.trim().toLowerCase().replace(/\s+/g,' '):'';}
+function getRadio(n){const el=document.querySelector('input[name="q'+n+'"]:checked');return el?el.value:'';}
+function getSel(q){const el=document.getElementById('q'+q);return el?el.value:'';}
+function checkText(q){
+  const ans=getText(q);const alts=ALTERNATE_KEY[q];
+  const correct=(ANSWER_KEY[q]||'').toLowerCase();
+  return alts?alts.map(s=>s.toLowerCase()).includes(ans):ans===correct;
+}
+function scoreAll(){
+  const scores={1:0,2:0,3:0,4:0};const details={};
+  for(let q=1;q<=10;q++){const ok=checkText(q);if(ok)scores[1]++;details[q]={student:getText(q),correct:ANSWER_KEY[q],ok};}
+  for(let q=11;q<=15;q++){const a=getRadio(q);const ok=a===ANSWER_KEY[q];if(ok)scores[2]++;details[q]={student:a,correct:ANSWER_KEY[q],ok};}
+  for(let q=16;q<=20;q++){const a=getSel(q);const ok=a===ANSWER_KEY[q];if(ok)scores[2]++;details[q]={student:a,correct:ANSWER_KEY[q],ok};}
+  for(let q=21;q<=24;q++){const a=getRadio(q);const ok=a===ANSWER_KEY[q];if(ok)scores[3]++;details[q]={student:a,correct:ANSWER_KEY[q],ok};}
+  // Q25-26, Q27-28, Q29-30: choose TWO (either order); over-selection (>2) scores 0
+  [['q25_26',25,26],['q27_28',27,28],['q29_30',29,30]].forEach(([nm,qa,qb])=>{
+    const picks=[...document.querySelectorAll('input[name="'+nm+'"]:checked')].map(c=>c.value);
+    const correct=CHOOSE_TWO[nm];const valid=picks.length<=2;
+    const okA=valid&&picks.includes(correct[0]);const okB=valid&&picks.includes(correct[1]);
+    if(okA)scores[3]++;if(okB)scores[3]++;
+    const disp=picks.join(', ')||'—';const cStr=correct.join(', ');
+    details[qa]={student:disp,correct:cStr,ok:okA};
+    details[qb]={student:disp,correct:cStr,ok:okB};
+  });
+  for(let q=31;q<=40;q++){const ok=checkText(q);if(ok)scores[4]++;details[q]={student:getText(q),correct:ANSWER_KEY[q],ok};}
+  return{scores,details};
+}
+function showResults(){
+  submitted=true;clearDraft();
+  const{scores,details}=scoreAll();
+  const raw=scores[1]+scores[2]+scores[3]+scores[4];const band=getBand(raw);
+  resultData={scores,details,raw,band};
+  document.getElementById('resultCandidateInfo').textContent=candidateName+' · '+examStartTime;
+  document.getElementById('bandScore').textContent=band.toFixed(1);
+  document.getElementById('rawScore').textContent=raw;
+  document.getElementById('pctScore').textContent=Math.round(raw/40*100)+'%';
+  [1,2,3,4].forEach(p=>document.getElementById('p'+p+'score').textContent=scores[p]);
+  document.getElementById('examScreen').style.display='none';
+  document.getElementById('resultScreen').style.display='block';
+  setTimeout(()=>sendToTeacher(),1500);
+}
+function formatDOB(dob){return dob?new Date(dob).toLocaleDateString('en-GB'):'';}
+// ── PDF ──
+function pdfSafe(s){if(!s)return '';return s
+  .replace(/[àáảãạăằắẳẵặâầấẩẫậ]/g,'a').replace(/[ÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬ]/g,'A').replace(/đ/g,'d').replace(/Đ/g,'D')
+  .replace(/[èéẻẽẹêềếểễệ]/g,'e').replace(/[ÈÉẺẼẸÊỀẾỂỄỆ]/g,'E').replace(/[ìíỉĩị]/g,'i').replace(/[ÌÍỈĨỊ]/g,'I')
+  .replace(/[òóỏõọôồốổỗộơờớởỡợ]/g,'o').replace(/[ÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢ]/g,'O')
+  .replace(/[ùúủũụưừứửữự]/g,'u').replace(/[ÙÚỦŨỤƯỪỨỬỮỰ]/g,'U').replace(/[ỳýỷỹỵ]/g,'y').replace(/[ỲÝỶỸỴ]/g,'Y');}
+function buildPDFDoc(){
+  const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const{scores,details,raw,band}=resultData;const W=210,H=297,M=18;const safeName=pdfSafe(candidateName);
+  doc.setFillColor(0,45,114);doc.rect(0,0,W,36,'F');doc.setFillColor(200,164,0);doc.rect(0,36,W,1.5,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(19);
+  doc.text('IELTS Listening Mock Test - 2026-10 Test 1',W/2,13,{align:'center'});
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Student Result Report  ·  Huong Stella Paradigm',W/2,22,{align:'center'});
+  doc.setFontSize(9);doc.text('Date: '+examStartTime,W/2,30,{align:'center'});
+  let y=45;const CW=W-M*2;
+  doc.setFillColor(240,244,252);doc.setDrawColor(0,45,114);doc.setLineWidth(0.6);doc.roundedRect(M,y,CW,30,2,2,'FD');
+  doc.setTextColor(0,45,114);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CANDIDATE INFORMATION',M+5,y+7);
+  doc.setTextColor(40,40,40);doc.setFontSize(10);const half=CW/2;
+  [['Full Name',safeName],['Date of Birth',formatDOB(candidateDOB)],['Test Date',examStartTime.split(',')[0]||examStartTime],['Test Name','IELTS Listening Mock Test - 2026-10 Test 1']].forEach((r,i)=>{
+    const col=i<2?0:1,row=i%2,rx=M+5+col*half,ry=y+15+row*9;
+    doc.setFont('helvetica','bold');doc.text(r[0]+': ',rx,ry);const lw=doc.getTextWidth(r[0]+': ');
+    doc.setFont('helvetica','normal');doc.text(r[1],rx+lw,ry);
+  });
+  y+=38;
+  doc.setFillColor(240,165,0);doc.roundedRect(M,y,CW,28,4,4,'F');doc.setTextColor(0,0,0);doc.setFont('helvetica','bold');doc.setFontSize(28);
+  doc.text('Band Score: '+band.toFixed(1),W/2,y+13,{align:'center'});
+  doc.setFontSize(13);doc.text('Raw Score: '+raw+' / 40   ('+Math.round(raw/40*100)+'%)',W/2,y+23,{align:'center'});
+  y+=34;
+  doc.setFontSize(11);doc.setFont('helvetica','bold');doc.setTextColor(0,51,102);doc.text('PART SCORES',M,y+6);y+=10;
+  const partLabels=['Part 1 (Q1–10)','Part 2 (Q11–20)','Part 3 (Q21–30)','Part 4 (Q31–40)'];const colW=(W-M*2-12)/4;
+  [1,2,3,4].forEach((p,i)=>{const x=M+i*(colW+4);doc.setFillColor(240,244,248);doc.roundedRect(x,y,colW,20,3,3,'F');
+    doc.setFillColor(0,51,102);doc.rect(x,y,colW,4,'F');doc.setTextColor(255,255,255);doc.setFontSize(7);doc.text(partLabels[i],x+colW/2,y+2.8,{align:'center'});
+    doc.setTextColor(0,51,102);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(scores[p]+'/10',x+colW/2,y+14,{align:'center'});});
+  y+=26;
+  const parts=[{from:1,to:10,label:'Part 1 – Q1–10'},{from:11,to:20,label:'Part 2 – Q11–20'},{from:21,to:30,label:'Part 3 – Q21–30'},{from:31,to:40,label:'Part 4 – Q31–40'}];
+  parts.forEach(({from,to,label})=>{
+    if(y>260){doc.addPage();y=15;}
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(0,51,102);doc.text(label,M,y);y+=6;
+    const rowH=9,cols=5,cw=(W-M*2)/cols;
+    for(let q=from;q<=to;q++){const d=details[q];const col=(q-from)%cols,row=Math.floor((q-from)/cols);const x=M+col*cw;
+      if(y+row*rowH>265&&col===0&&row>0){doc.addPage();y=15;}
+      const ady=y+row*rowH;doc.setFillColor(d.ok?232:255,d.ok?245:235,d.ok?232:235);doc.rect(x,ady-5,cw-1,rowH-1,'F');
+      doc.setTextColor(d.ok?30:180,d.ok?110:30,d.ok?40:30);doc.setFont('helvetica','bold');doc.setFontSize(8);
+      doc.text('Q'+q+': '+(d.student||'—').substring(0,20),x+2,ady);
+      if(!d.ok){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('Correct: '+(d.correct||'').substring(0,22),x+2,ady+3.5);}}
+    const rows=Math.ceil((to-from+1)/cols);y+=rows*rowH+6;
+  });
+  const tp=doc.internal.getNumberOfPages();
+  for(let p=1;p<=tp;p++){doc.setPage(p);doc.setFillColor(0,45,114);doc.rect(0,H-11,W,11,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8);
+    doc.text('IELTS Listening Mock Test - 2026-10 Test 1  ·  Huong Stella Paradigm  ·  '+safeName,M,H-4);doc.text('Page '+p+' of '+tp,W-M,H-4,{align:'right'});}
+  return doc;
+}
+// ── SEND ──
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbwXgN9lsPpTWRpxz09kG-OK8Zvb5I0yiugDdGvxzdghyEkqL6hs95p1JalHwNuSoG6ONw/exec';
+function sendToTeacher(){
+  if(!resultData) return;const{raw,band,scores,details}=resultData;
+  const doc=buildPDFDoc();const pdfBase64=doc.output('datauristring').split(',')[1];
+  setEmailStatus('✉ Sending results to teacher…','var(--neutral)');
+  fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify({
+    name:candidateName,dob:formatDOB(candidateDOB),date:examStartTime,
+    testName:'IELTS Listening Mock Test - 2026-10 Test 1',
+    raw,band:band.toFixed(1),pct:Math.round(raw/40*100),
+    scores:{1:scores[1],2:scores[2],3:scores[3],4:scores[4]},details,pdf:pdfBase64
+  })}).then(r=>r.json()).then(res=>{
+    if(res.status==='ok') setEmailStatus('✅ Results sent to teacher successfully.','#27ae60');
+    else setEmailStatus('❌ Send failed: '+res.message,'#c0392b');
+  }).catch(err=>setEmailStatus('❌ Connection error: '+err,'#c0392b'));
+}
+function setEmailStatus(msg,color){const el=document.getElementById('emailStatus');if(el){el.textContent=msg;el.style.color=color;}}
+
+// ── HIGHLIGHT (questions AND options) ──
+let _savedRange=null;
+function showToast(msg,ms){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>{t.style.display='none';},ms||2500);}
+function makeMarkListener(mark){mark.addEventListener('click',function(e){e.stopPropagation();const p=this.parentNode;while(this.firstChild)p.insertBefore(this.firstChild,this);p.removeChild(this);p.normalize();});}
+document.addEventListener('mouseup',(e)=>{
+  if(e.target.closest('#hlToolbar')) return;
+  if(!e.target.closest('.tab-content')){hideHL();return;}
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()){hideHL();return;}
+  const range=sel.getRangeAt(0);_savedRange=range.cloneRange();
+  const rect=range.getBoundingClientRect();const bar=document.getElementById('hlToolbar');bar.style.display='flex';
+  const barW=bar.offsetWidth||230;let left=rect.left+rect.width/2-barW/2;left=Math.max(8,Math.min(left,window.innerWidth-barW-8));
+  let top=rect.top-52+window.scrollY;if(top<8) top=rect.bottom+10+window.scrollY;
+  bar.style.left=left+'px';bar.style.top=top+'px';
+});
+document.addEventListener('mousedown',(e)=>{if(!e.target.closest('#hlToolbar')) hideHL();});
+function hideHL(){document.getElementById('hlToolbar').style.display='none';_savedRange=null;}
+function applyHL(color){
+  const range=_savedRange;if(!range) return;
+  // Highlight only the TEXT portions inside the selection, wrapping each text node
+  // individually. Form controls (inputs, radios, selects) are element nodes and are
+  // simply skipped, so a highlight can never touch an answer box and no block message
+  // is ever shown — students can colour 100% of the words every time.
+  const rootEl=range.commonAncestorContainer.nodeType===3?range.commonAncestorContainer.parentNode:range.commonAncestorContainer;
+  const walker=document.createTreeWalker(rootEl,NodeFilter.SHOW_TEXT,{
+    acceptNode(n){
+      if(!n.nodeValue||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if(n.parentNode&&n.parentNode.closest('input,select,textarea,button')) return NodeFilter.FILTER_REJECT;
+      const r=document.createRange();r.selectNodeContents(n);
+      const intersects=range.compareBoundaryPoints(Range.END_TO_START,r)<0 && range.compareBoundaryPoints(Range.START_TO_END,r)>0;
+      return intersects?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    let start=0,end=node.nodeValue.length;
+    if(node===range.startContainer)start=range.startOffset;
+    if(node===range.endContainer)end=range.endOffset;
+    if(start>=end) return;
+    const r=document.createRange();r.setStart(node,start);r.setEnd(node,end);
+    const mark=document.createElement('mark');mark.className='hl-'+color;mark.title='Click to remove highlight';makeMarkListener(mark);
+    try{r.surroundContents(mark);}catch(e){}
+  });
+  window.getSelection().removeAllRanges();hideHL();
+}
+function eraseHL(){
+  if(_savedRange){const anc=_savedRange.commonAncestorContainer;const el=anc.nodeType===3?anc.parentElement:anc;const panel=el.closest('.tab-content');
+    if(panel){[...panel.querySelectorAll('mark[class^="hl-"]')].forEach(m=>{const mR=document.createRange();mR.selectNode(m);
+      if(_savedRange.compareBoundaryPoints(Range.END_TO_START,mR)<=0&&_savedRange.compareBoundaryPoints(Range.START_TO_END,mR)>=0){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}});}}
+  window.getSelection().removeAllRanges();hideHL();
+}
+// block Ctrl+F search during exam
+document.addEventListener('keydown',e=>{const ctrl=e.ctrlKey||e.metaKey;if(ctrl&&(e.key==='f'||e.key==='F')){e.preventDefault();showToast('🔒 Search is disabled during the exam.');}});
+
+// ── TEST REGISTRATION (Ctrl+Shift+R) ──
+const TEST_META={testName:"IELTS Listening Mock Test - 2026-10 Test 1",skill:"Listening",mockNum:"MOCK-L-2026-10-T1",file:"IELTS_Listening_Mock_2026-10-T1.html",source:"ieltsactualtests.com — Oct 2026 Test 1 (exam recall; audio = browser Web Speech TTS)",draftKey:"ielts_listening_mock_2026_10_t1",audio:"browser Web Speech API (no mp3 files)"};
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey&&e.shiftKey&&e.key.toUpperCase()==='R'){e.preventDefault();
+    if(!confirm('Register "'+TEST_META.testName+'" in Test Map?')) return;
+    fetch(APPS_SCRIPT_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'registerTest'},TEST_META))})
+    .then(r=>r.json()).then(res=>alert(res.status==='ok'?'Registered successfully!':'Error: '+res.message)).catch(err=>alert('Error: '+err));
+  }
+});
+</script>
+</body>
+</html>
